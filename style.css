@@ -801,27 +801,32 @@ header.nav-wrap.nav-hidden {
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
-              box-shadow 0.25s ease;
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: left;
   cursor: pointer;
   text-decoration: none;
 }
 
 .proj-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 85, 0, 0.4);
-  box-shadow: 0 14px 34px -10px var(--accent-glow);
+  transform: translateY(-4px);
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
   opacity: 1;
+}
+
+[data-theme="dark"] .proj-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
 }
 
 .proj-card .proj-image {
   width: 100%;
-  aspect-ratio: 16 / 10.5;
+  aspect-ratio: 16 / 10;
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
@@ -833,16 +838,16 @@ header.nav-wrap.nav-hidden {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .proj-card:hover .proj-image img {
-  transform: scale(1.03);
+  transform: scale(1.025);
   opacity: 1;
 }
 
 .proj-card .proj-body {
-  padding: 20px 20px 18px;
+  padding: 22px 24px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
