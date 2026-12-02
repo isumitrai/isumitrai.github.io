@@ -1,76 +1,114 @@
 /* ============================================================
-   Sumit Rai Portfolio — Shahimim-Inspired Ultra-Clean Minimal Stylesheet
-   Design Philosophy: Extreme minimalism, generous whitespace, pristine typography
-   Palette: Pure White (#FFFFFF) / Deep Black (#0A0A0A), zero decorative noise
-   Typography: Inter (Universal Heading, Display & Body), Space Mono (Metadata/Tags)
+   Sumit Rai Portfolio — Editorial Design System & Tokens
+   Palette: Near-White (#FAFAFA) / Pure Black (#000000), single accent, greys
+   Typography: Plus Jakarta Sans (Headings & Body), JetBrains Mono (Metadata)
    ============================================================ */
 
 :root {
   /* ------------------------------------------------------------
-     Color System (Light Mode: Pristine Gallery White & Near-Black)
+     1. Colour Tokens (Light Mode: Near-White & Greys)
      ------------------------------------------------------------ */
-  --bg: #FFFFFF;
+  --bg: #FAFAFA;
   --surface: #FFFFFF;
-  --surface-subtle: #FAFAFA;
+  --surface-subtle: #F4F4F5;
   --surface-raised: #FFFFFF;
-  --ink: #111111;
-  --ink-soft: #666666;
-  --ink-faint: #999999;
-  --line: rgba(0, 0, 0, 0.08);
-  --line-strong: rgba(0, 0, 0, 0.16);
 
-  /* Signature Visual Pop Accent Color (Electric International Orange) */
+  --ink: #111111;
+  --ink-soft: #52525B;
+  --ink-muted: #71717A;
+  --ink-faint: #A1A1AA;
+
+  --line: rgba(17, 17, 17, 0.09);
+  --line-strong: rgba(17, 17, 17, 0.18);
+
+  /* Single Accent Colour (International Orange) */
   --accent: #FF5500;
-  --accent-dark: #E04800;
+  --accent-dark: #D94800;
   --accent-soft: rgba(255, 85, 0, 0.08);
   --accent-tint: #FFF4ED;
-  --accent-glow: rgba(255, 85, 0, 0.22);
+  --accent-glow: rgba(255, 85, 0, 0.14);
+  --highlight-bg: rgba(255, 85, 0, 0.14);
 
-  /* Shadows: Subtle accent-aware elevation */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 10px 24px -8px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 20px 40px -15px var(--accent-glow);
+  /* Shadows: Minimal, no heavy drop shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.05);
 
-  /* Radii: Crisp 4px-8px max (no rounded pills / 20px) */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
-  --radius-full: 999px;
+  /* ------------------------------------------------------------
+     2. Typography Scale
+     ------------------------------------------------------------ */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Layout: 1100px max width */
-  --wrap-max: 1100px;
+  --text-xs: 0.75rem;      /* 12px: monospace labels, dates, indices */
+  --text-sm: 0.875rem;     /* 14px: quiet metadata, nav links */
+  --text-base: 1rem;       /* 16px: body copy */
+  --text-lg: 1.125rem;     /* 18px: lead copy, card titles */
+  --text-xl: 1.375rem;     /* 22px: subheadings */
+  --text-2xl: 1.75rem;     /* 28px: section headings */
+  --text-hero: clamp(2.4rem, 5.5vw, 3.6rem);
 
-  /* Typography: Inter uniform across all elements */
-  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Space Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* ------------------------------------------------------------
+     3. Spacing & Layout Scale
+     ------------------------------------------------------------ */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+
+  --wrap-max: 760px;   /* Calm single-column editorial measure */
+
+  /* Soft Rounded Corners */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------
+     4. Motion Tokens (Small & Meaningful Only)
+     ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 480ms;
 }
 
 [data-theme="dark"] {
   /* ------------------------------------------------------------
-     Color System (Dark Mode: Deep Black & Off-White)
+     Colour Tokens (Dark Mode: Pure Black & Greys)
      ------------------------------------------------------------ */
-  --bg: #0A0A0A;
+  --bg: #000000;
   --surface: #0A0A0A;
-  --surface-subtle: #141414;
-  --surface-raised: #161616;
-  --ink: #E8E8E8;
-  --ink-soft: #888888;
-  --ink-faint: #555555;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --surface-subtle: #121214;
+  --surface-raised: #141416;
 
-  --accent: #FF661A;
-  --accent-dark: #FF7733;
-  --accent-soft: rgba(255, 102, 26, 0.12);
-  --accent-tint: #1C120C;
-  --accent-glow: rgba(255, 102, 26, 0.35);
+  --ink: #F4F4F5;
+  --ink-soft: #A1A1AA;
+  --ink-muted: #71717A;
+  --ink-faint: #52525B;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 24px -8px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 20px 40px -15px var(--accent-glow);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.20);
+
+  --accent: #FF6B2B;
+  --accent-dark: #FF824D;
+  --accent-soft: rgba(255, 107, 43, 0.12);
+  --accent-tint: #1A0E08;
+  --accent-glow: rgba(255, 107, 43, 0.20);
+  --highlight-bg: rgba(255, 107, 43, 0.22);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.6);
 }
 
 /* ============================================================
@@ -631,23 +669,12 @@ header.nav-wrap.nav-hidden {
    ============================================================ */
 .hero {
   position: relative;
-  padding: 96px 0 72px;
-  text-align: center;
+  padding: var(--space-16) 0 var(--space-12);
+  text-align: left;
 }
 
 .hero::before {
-  content: '';
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 760px;
-  height: 340px;
-  background: radial-gradient(circle at 50% 30%, var(--accent-soft) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-  filter: blur(50px);
+  display: none;
 }
 
 .status-pill {
@@ -4991,4 +5018,322 @@ button:hover .shahi-arrow,
   letter-spacing: 0.03em;
   display: block;
   margin-bottom: 6px;
+}
+
+
+/* ============================================================
+   Editorial Portfolio Layer — Calm Single-Column & Components
+   ============================================================ */
+
+/* 1. Single-Column Calm Measure */
+.wrap,
+.wrap-wide {
+  max-width: var(--wrap-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+.page-body {
+  padding: var(--space-12) 0 var(--space-24);
+}
+
+/* 2. Warm Conversational Hero + Small Avatar + Marker Highlight */
+.hero-editorial {
+  padding: var(--space-12) 0 var(--space-16);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-16);
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.hero-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+
+.hero-status-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.hero-editorial h1.hero-greeting {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 0 0 var(--space-4) 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+.hero-editorial .hero-intro {
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin: 0 0 var(--space-6) 0;
+  text-align: left;
+}
+
+/* Subtle Marker-Style Highlight */
+.marker-highlight {
+  background-color: var(--highlight-bg);
+  color: var(--ink);
+  padding: 0.08em 0.28em;
+  border-radius: var(--radius-xs);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 3. Section Headers with Monospace Label & [Key] Shortcut */
+.editorial-section {
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-section:last-of-type {
+  border-bottom: none;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-label-mono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2);
+}
+
+.shortcut-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 4. Content Cards — Big Media First, Title, One-Line Description */
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-bottom: var(--space-6);
+}
+
+.proj-card,
+.pg-card-rich,
+.shahi-card,
+.shahi-media-card,
+.writing-article-card,
+.resource-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out),
+              border-color var(--dur-fast) ease;
+}
+
+.proj-card:hover,
+.pg-card-rich:hover,
+.shahi-card:hover,
+.shahi-media-card:hover,
+.writing-article-card:hover,
+.resource-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.proj-card .proj-image,
+.pg-card-rich .pg-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.proj-card .proj-image img,
+.proj-card .proj-image video,
+.pg-card-rich .pg-preview img,
+.pg-card-rich .pg-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.proj-card .proj-body {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.proj-card .proj-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2);
+}
+
+.entry-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+.entry-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.proj-card h3.proj-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.proj-card p.proj-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 var(--space-4) 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 5. Single-Column Friendly Bento, Experience & Tools */
+.shahi-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .shahi-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* 6. Subtle Fade-and-Rise Scroll Motion */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .proj-card,
+  .pg-card-rich,
+  .shahi-card,
+  .shahi-media-card,
+  .writing-article-card,
+  .resource-card {
+    transition: none;
+  }
+}
+
+/* 7. Crafted Footer & Playful Colophon */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: var(--space-12) 0 var(--space-16);
+  background: var(--bg);
+}
+
+.footer-playful {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.footer-playful-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.footer-playful-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
 }

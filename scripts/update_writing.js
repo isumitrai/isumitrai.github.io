@@ -16,11 +16,15 @@ const articles = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
 function formatDate(isoStr) {
   const d = new Date(isoStr);
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${dd}.${mm}.${yy}`;
 }
 
 // ── Build article cards ───────────────────────────────────────────────────────
-const cards = articles.map(a => {
+const cards = articles.map((a, idx) => {
+  const entryNum = String(16 - idx).padStart(4, '0');
   const ctaHtml = a.externalUrl
     ? `<a href="${a.externalUrl}" target="_blank" rel="noopener" class="writing-article-cta">
             Read on Medium <span class="shahi-arrow">&nearr;</span>
@@ -34,8 +38,9 @@ const cards = articles.map(a => {
 
   return `      <a href="${href}"${target} class="writing-article-card" data-category="${a.category}" data-id="${a.id}">
         <div class="writing-article-top">
+          <span class="entry-index">${entryNum}</span>
           <span class="writing-article-cat">${a.category}</span>
-          <span class="writing-article-date">${formatDate(a.date)}</span>
+          <span class="writing-article-date entry-date">${formatDate(a.date)}</span>
           <span class="writing-article-read-time">${a.readTime}</span>
         </div>
         <h2 class="writing-article-title">${a.title}</h2>

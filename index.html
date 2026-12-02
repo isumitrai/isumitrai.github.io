@@ -66,39 +66,40 @@
   <div class="wrap-wide">
     
     <!-- SECTION 01 — HERO -->
-    <section class="hero" style="text-align: center; padding: 72px 0 56px;">
-      <div class="status-pill" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-bottom: 24px;">
-        <span class="dot" style="width: 8px; height: 8px; background: #10B981; border-radius: 50%; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);"></span>
-        <span>Senior Product Designer &middot; Independent Designer</span>
+    <section class="hero-editorial reveal-on-scroll is-visible" id="top">
+      <div class="hero-top-row">
+        <img src="./assets/avatar.jpg" alt="Sumit Rai" class="hero-avatar" />
+        <div class="hero-status-meta">
+          <div class="hero-status-line">
+            <span class="live-dot"></span>
+            <span>New Delhi &middot; Available for select work</span>
+          </div>
+          <span class="hero-status-line">Senior Product Designer &middot; Raimage Design</span>
+        </div>
       </div>
 
-      <h1 class="hero-greeting" style="font-size: clamp(3.2rem, 7.5vw, 5.8rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1.02; color: var(--ink); margin: 0 auto 18px;">
-        Sumit Rai
+      <h1 class="hero-greeting">
+        Hey there, I'm Sumit.
       </h1>
 
-      <p class="hero-statement" style="font-size: clamp(1.25rem, 2.3vw, 1.85rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.035em; color: var(--ink); max-width: 780px; margin: 0 auto 20px;">
-        Designing thoughtful digital experiences at the intersection of product, creativity, and AI.
-      </p>
-      
-      <p class="hero-description" style="font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); max-width: 660px; margin: 0 auto 32px;">
-        Senior Product Designer with 8+ years product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms. Founding Designer at Raimage Design.
+      <p class="hero-intro">
+        I'm a <span class="marker-highlight">senior product designer</span> who's spent 8+ years turning messy SaaS, AI, and EdTech problems into <span class="marker-highlight">calm software</span> &mdash; and yes, I still nudge buttons 1px to the left until they feel right.
       </p>
 
-      <div class="cta-row" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="#work" class="btn btn-primary">Selected Work <span class="btn-key">[W]</span></a>
-        <a href="about.html" class="btn btn-secondary">About Me <span class="btn-key">[A]</span></a>
-        <a href="playground.html" class="btn btn-secondary">Playground <span class="btn-key">[P]</span></a>
-        <a href="contact.html" class="btn btn-secondary">Get in Touch <span class="btn-key">[C]</span></a>
+      <div class="cta-row" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="#work" class="btn btn-primary">Selected work <span class="shortcut-badge">[W]</span></a>
+        <a href="#bento" class="btn btn-secondary">Writing <span class="shortcut-badge">[B]</span></a>
+        <a href="#siteFooter" class="btn btn-secondary">Contact <span class="shortcut-badge">[S]</span></a>
       </div>
     </section>
 
     <!-- SECTION 02 — WORK I'M PROUD OF -->
-    <section class="home-work-section" id="work">
+    <section class="home-work-section editorial-section reveal-on-scroll" id="work">
       <div class="section-header-row">
         <div class="section-title-wrap">
-          <span class="eyebrow"><span class="dot"></span> Selected Projects</span>
+          <span class="section-label-mono">Selected work <span class="shortcut-badge">[W]</span></span>
           <h2>Work I'm Proud Of</h2>
-          <p>Selected digital products shaped across SaaS, EdTech, mobile apps, and marketplace platforms.</p>
+          <p>Digital products shaped across SaaS, EdTech, mobile apps, and marketplaces.</p>
         </div>
         <a href="projects.html" class="section-header-link">All Work <span class="shahi-arrow">&nearr;</span></a>
       </div>
@@ -106,14 +107,14 @@
       <div class="proj-grid">
         
 <!-- PROJECTS_PLACEHOLDER_START -->
-      <article class="proj-card" onclick="window.location.href='projects.html#edumanage'" role="button" tabindex="0" aria-label="View case study for EduManage">
+      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#edumanage'" role="button" tabindex="0" aria-label="View case study for EduManage">
         <div class="proj-image">
           <img src="./assets/proj_edumanage.png" alt="EduManage" loading="lazy" />
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-category">SaaS Product • CMS</span>
-            <span class="proj-year">2026</span>
+            <span class="entry-index">0016 &middot; SaaS Product • CMS</span>
+            <span class="entry-date">01.01.26</span>
           </div>
           <h3 class="proj-title">EduManage</h3>
           <p class="proj-desc">A modern institution dashboard shaped around academic operations, content management, and day-to-day school workflows.</p>
@@ -126,14 +127,14 @@
         </div>
       </article>
 
-      <article class="proj-card" onclick="window.location.href='projects.html#quayo'" role="button" tabindex="0" aria-label="View case study for Quayo Basket">
+      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#quayo'" role="button" tabindex="0" aria-label="View case study for Quayo Basket">
         <div class="proj-image">
           <img src="./assets/proj_quayo.png" alt="Quayo Basket" loading="lazy" />
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-category">Grocery App • Branding</span>
-            <span class="proj-year">2026</span>
+            <span class="entry-index">0015 &middot; Grocery App • Branding</span>
+            <span class="entry-date">01.01.26</span>
           </div>
           <h3 class="proj-title">Quayo Basket</h3>
           <p class="proj-desc">A grocery mobile app paired with a brand identity system for a clearer, friendlier shopping and rapid checkout experience.</p>
@@ -146,14 +147,14 @@
         </div>
       </article>
 
-      <article class="proj-card" onclick="window.location.href='projects.html#musafir'" role="button" tabindex="0" aria-label="View case study for Musafir">
+      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#musafir'" role="button" tabindex="0" aria-label="View case study for Musafir">
         <div class="proj-image">
           <img src="./assets/proj_musafir.png" alt="Musafir" loading="lazy" />
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-category">Travel • Marketplace</span>
-            <span class="proj-year">2026</span>
+            <span class="entry-index">0014 &middot; Travel • Marketplace</span>
+            <span class="entry-date">01.01.26</span>
           </div>
           <h3 class="proj-title">Musafir</h3>
           <p class="proj-desc">A travel marketplace landing page redesigned for stronger conversion paths, destination storytelling, and clearer decision‑making.</p>
@@ -166,14 +167,14 @@
         </div>
       </article>
 
-      <article class="proj-card" onclick="window.location.href='projects.html#community'" role="button" tabindex="0" aria-label="View case study for Community">
+      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#community'" role="button" tabindex="0" aria-label="View case study for Community">
         <div class="proj-image">
           <img src="./assets/proj_community.png" alt="Community" loading="lazy" />
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-category">Community Platform • EdTech</span>
-            <span class="proj-year">2026</span>
+            <span class="entry-index">0013 &middot; Community Platform • EdTech</span>
+            <span class="entry-date">01.01.26</span>
           </div>
           <h3 class="proj-title">Community</h3>
           <p class="proj-desc">A student learning hub built around peer growth, shared course resources, and platform‑led learner engagement.</p>
@@ -190,9 +191,9 @@
     </section>
 
     <!-- SECTION 03 — MY APPROACH -->
-    <section class="approach-section">
+    <section class="approach-section editorial-section reveal-on-scroll" id="approach">
       <div class="approach-quote-box">
-        <span class="eyebrow"><span class="dot"></span> Design Philosophy</span>
+        <span class="section-label-mono">How I work <span class="shortcut-badge">[H]</span></span>
         <h2>&ldquo;Good design starts with understanding.&rdquo;</h2>
         <p class="approach-lead">
           I explore the problem, question assumptions, connect ideas and turn them into experiences that make sense for people and businesses.
@@ -219,10 +220,10 @@
     </section>
 
     <!-- SECTION 04 — SELECTED EXPERIENCE (REVERSE CHRONOLOGICAL ORDER) -->
-    <section class="experience-section">
+    <section class="experience-section editorial-section reveal-on-scroll" id="experience">
       <div class="section-header-row">
         <div class="section-title-wrap">
-          <span class="eyebrow"><span class="dot"></span> Career Path</span>
+          <span class="section-label-mono">Experience <span class="shortcut-badge">[E]</span></span>
           <h2>Selected Experience</h2>
           <p>Proven track record of designing, shipping, and scaling products across key tech companies (latest first).</p>
         </div>
@@ -291,10 +292,10 @@
     </section>
 
     <!-- SECTION 05 — SOFTWARE & DESIGN STACK -->
-    <section class="tools-section">
+    <section class="tools-section editorial-section reveal-on-scroll" id="tools">
       <div class="section-header-row">
         <div class="section-title-wrap">
-          <span class="eyebrow"><span class="dot"></span> Systems &amp; Toolkit</span>
+          <span class="section-label-mono">Toolkit <span class="shortcut-badge">[K]</span></span>
           <h2>Software &amp; Design Stack</h2>
           <p>My daily instruments for product strategy, UI design, generative prototyping, and code production.</p>
         </div>
@@ -400,8 +401,15 @@
       </div>
     </section>
 
-    <!-- SECTION 06 — BENTO BOX AT BOTTOM (Exact Match to User's Uploaded Screenshot) -->
-    <section class="bento-section" id="bento" style="padding-top:40px; border-top:1px solid var(--line);">
+    <!-- SECTION 06 — WRITING & MORE -->
+    <section class="bento-section editorial-section reveal-on-scroll" id="bento">
+      <div class="section-header-row">
+        <div class="section-title-wrap">
+          <span class="section-label-mono">Writing &amp; more <span class="shortcut-badge">[B]</span></span>
+          <h2>Notes, Essays &amp; Shelf</h2>
+        </div>
+        <a href="writing.html" class="section-header-link">All Writing <span class="shahi-arrow">&nearr;</span></a>
+      </div>
       <div class="shahi-bento-grid">
         <!-- Card 1: Media Card with pill (Top Left) -->
         <a href="playground.html" class="shahi-media-card" aria-label="Bootstrapping Raimage Lab">
@@ -488,8 +496,9 @@
   </div>
 </main>
 
-<footer class="site-footer" id="siteFooter">
+<footer class="site-footer reveal-on-scroll" id="siteFooter">
   <div class="wrap-wide">
+    <div class="section-label-mono" style="margin-bottom: var(--space-4);">Contact <span class="shortcut-badge">[S]</span></div>
     <div class="footer-four-cols">
       <div class="footer-col-item">
         <span class="f-col-header">LINKEDIN</span>
@@ -516,6 +525,14 @@
         <span class="live-dot"></span>
         <span>New Delhi, India &middot; <strong id="liveClockText">--:-- -- IST</strong> &middot; Available for select roles</span>
       </div>
+    </div>
+
+    <div class="footer-playful">
+      <span>Crafted with calm typography &amp; too much filter coffee.</span>
+      <button type="button" class="footer-playful-btn" id="pixelNudgeBtn" aria-label="Nudge pixel counter">
+        <span>Nudge 1px left</span>
+        <span id="pixelNudgeCount">0px</span>
+      </button>
     </div>
   </div>
 </footer>
@@ -829,6 +846,26 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
 
     const key = e.key.toLowerCase();
+    const isHome = document.body.dataset.page === 'index';
+    const sectionMap = {
+      w: '#work',
+      h: '#approach',
+      e: '#experience',
+      k: '#tools',
+      b: '#bento',
+      s: '#siteFooter'
+    };
+
+    if (isHome && sectionMap[key]) {
+      const targetEl = document.querySelector(sectionMap[key]);
+      if (targetEl) {
+        e.preventDefault();
+        AudioEngine.playTick(820, 0.03);
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+
     if (key === 'w') {
       AudioEngine.playTick(820, 0.03);
       window.location.href = 'projects.html';
@@ -855,6 +892,35 @@
       localStorage.setItem('folio_theme', nxt);
     }
   });
+
+  /* Subtle Fade-and-Rise on Scroll */
+  const revealEls = document.querySelectorAll('.reveal-on-scroll');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* Playful Footer Pixel Nudge */
+  const nudgeBtn = document.getElementById('pixelNudgeBtn');
+  const nudgeCount = document.getElementById('pixelNudgeCount');
+  let nudges = 0;
+  if (nudgeBtn && nudgeCount) {
+    nudgeBtn.addEventListener('click', () => {
+      nudges += 1;
+      AudioEngine.playTick(1050, 0.025);
+      nudgeCount.textContent = `-${nudges}px`;
+      nudgeBtn.style.transform = `translateX(${-Math.min(nudges, 6)}px)`;
+    });
+  }
 })();
 
 window.GARDEN_DATA = [{"id": "g-1", "title": "Is the design we practice worth saving?", "topic": "Design Philosophy", "date": "26.05.26", "read": "6 min read", "hook": "Every think piece about restructuring design teams for AI starts with a false premise.", "content": "<p>Every think piece about restructuring design teams for AI starts with a false premise: that the value of a designer was in generating production variants. In reality, the craft of product design has always been about reduction, taste, and resolving human friction before a line of code is written.</p><p>As generative models make code and UI assets infinitely cheap, the scarcity shifts to judgment: knowing what <em>not</em> to build. The design we practice is worth saving only if we elevate from component assemblers to systems architects with a moral compass for human attention.</p>"}, {"id": "g-2", "title": "Stop adding confetti to your product", "topic": "Product Craft", "date": "12.10.25", "read": "8 min read", "hook": "We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti, sounds, or cosmetic polish over broken fundamentals.", "content": "<p>We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti animations, synthetic sounds, or celebratory illustrations over broken fundamentals.</p><p>Real delight in software is not a celebratory illustration after jumping through six confusing hurdles. Real delight is an application that loads instantaneously, remembers my context, anticipates my next move, and lets me finish my job in 15 seconds without making me think.</p><p><strong>Principle:</strong> Solve reliability, speed, and cognitive clarity first. Never use confetti to compensate for friction.</p>"}, {"id": "g-3", "title": "The Illusion of Productivity", "topic": "Product Strategy", "date": "19.04.26", "read": "5 min read", "hook": "I've been thinking about the tech industry lately. And why all of a sudden everyone is building.", "content": "<p>In high-growth tech teams, busyness is routinely conflated with progress. Velocity charts tick upward, PRs merge daily, and design files fill up with dozens of polished flows. Yet, month after month, customer churn remains stagnant.</p><p>True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome. When teams optimize for output rather than outcome, they build complex software that solves imaginary problems at extraordinary speed.</p>"}, {"id": "g-4", "title": "The Engagement Paradox", "topic": "UX Ethics", "date": "22.10.25", "read": "4 min read", "hook": "Separating efficiency from effectiveness in user interaction models.", "content": "<p>When a product team measures health exclusively through session duration and daily opens, the user experience invariably deteriorates. Notifications become urgent, red badges proliferate, and algorithmic feeds hijack attention.</p><p>Great software respects human attention. It enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way so they can return to their real lives.</p>"}, {"id": "g-5", "title": "Dogfooding: You Can't Outsource Empathy", "topic": "Design Craft", "date": "15.06.25", "read": "3 min read", "hook": "User research shows what users say; using your own software shows where it actually hurts.", "content": "<p>To understand software at an instinctual level, designers must live inside their own systems under genuine pressure. Experience the exact latency, broken edge states, and clunky form fields that real users endure every day.</p>"}, {"id": "g-6", "title": "Interface Clarity Is Subtracted Decisions", "topic": "Systems", "date": "12.04.25", "read": "4 min read", "hook": "Great software is not made of features added, but cognitive friction removed before the user notices.", "content": "<p>Every redundant configuration dropdown and modal toggle is an outsourced decision. Make the interface feel intuitive by solving complexity internally rather than offloading it to the user.</p>"}];

@@ -14,15 +14,19 @@ const htmlPath = path.join(__dirname, '..', 'index.html');
 
 const { projects } = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
-// ── Build project cards matching Sumit Rai's design language ──────────────────
-const cards = projects.map(p => `      <article class="proj-card" onclick="window.location.href='${p.url}'" role="button" tabindex="0" aria-label="View case study for ${p.title}">
+// ── Build project cards matching editorial design language ────────────────────
+const total = projects.length;
+const cards = projects.map((p, idx) => {
+  const entryNum = String(16 - idx).padStart(4, '0');
+  const dateStr = p.date || `01.01.${String(p.year).slice(-2)}`;
+  return `      <article class="proj-card reveal-on-scroll" onclick="window.location.href='${p.url}'" role="button" tabindex="0" aria-label="View case study for ${p.title}">
         <div class="proj-image">
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-category">${p.category}</span>
-            <span class="proj-year">${p.year}</span>
+            <span class="entry-index">${entryNum} &middot; ${p.category}</span>
+            <span class="entry-date">${dateStr}</span>
           </div>
           <h3 class="proj-title">${p.title}</h3>
           <p class="proj-desc">${p.description}</p>
@@ -33,7 +37,8 @@ const cards = projects.map(p => `      <article class="proj-card" onclick="windo
             </div>
           </div>
         </div>
-      </article>`).join('\n\n');
+      </article>`;
+}).join('\n\n');
 
 // ── Inject into HTML ──────────────────────────────────────────────────────────
 let html = fs.readFileSync(htmlPath, 'utf8');
