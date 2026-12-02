@@ -67,9 +67,9 @@ window.SITE_CONFIG = {
           <span class="cs-label">SUBSTACK</span>
           <span class="cs-val">@isumitrai <span>&nearr;</span></span>
         </a>
-        <a href="mailto:${cfg.email}" class="contact-strip-cell">
-          <span class="cs-label">EMAIL</span>
-          <span class="cs-val">${cfg.email} <span>&nearr;</span></span>
+        <a href="${cfg.handles.x.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+          <span class="cs-label">X / TWITTER</span>
+          <span class="cs-val">@isumitrai <span>&nearr;</span></span>
         </a>
       `;
     });
