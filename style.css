@@ -5337,3 +5337,197 @@ button:hover .shahi-arrow,
   color: var(--accent);
   transform: translateY(-1px);
 }
+
+/* ============================================================
+   Fresh Editorial UX Enhancements
+   ============================================================ */
+
+/* 1. Hero Lens Switcher (Founders / Teams / Humans) */
+.hero-lens-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-6);
+}
+
+.hero-lens-btn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.hero-lens-btn:hover {
+  color: var(--ink);
+}
+
+.hero-lens-btn.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 2. Spotlight Experience Hover (focuses hovered item, softens siblings) */
+.timeline-clean:hover .exp-flat-item:not(:hover) {
+  opacity: 0.52;
+}
+
+.exp-flat-item {
+  transition: opacity var(--dur-base) var(--ease-out),
+              border-color var(--dur-fast) ease,
+              transform var(--dur-base) var(--ease-out);
+}
+
+/* 3. Calm Toolkit Tiles (monochrome-first, colour on hover) */
+.tool-tile-new .tool-logo-wrap {
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--line);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.tool-tile-new .tool-logo-img {
+  filter: grayscale(100%) contrast(1.05);
+  opacity: 0.82;
+  transition: filter var(--dur-base) ease, opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out);
+}
+
+.tool-tile-new:hover .tool-logo-wrap {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.tool-tile-new:hover .tool-logo-img {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* 4. Floating Section Index Rail (Desktop 1180px+) */
+.section-rail {
+  position: fixed;
+  left: max(20px, calc(50% - 540px));
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 40;
+}
+
+@media (min-width: 1180px) {
+  .section-rail {
+    display: flex;
+  }
+}
+
+.rail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.rail-link::before {
+  content: '';
+  width: 12px;
+  height: 1px;
+  background: var(--line-strong);
+  transition: width var(--dur-fast) var(--ease-out), background var(--dur-fast) ease;
+}
+
+.rail-link:hover,
+.rail-link.is-active {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.rail-link.is-active::before {
+  width: 22px;
+  background: var(--accent);
+}
+
+.rail-link.is-active .rail-key {
+  color: var(--accent);
+}
+
+/* 5. Bottom Keyboard Shortcut Dock */
+.key-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  z-index: 45;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .key-dock {
+    display: none;
+  }
+}
+
+.key-dock-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+
+.key-dock-item:hover,
+.key-dock-item.is-flash {
+  color: var(--accent);
+}
+
+.key-dock kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+/* 6. Copy Email Pill */
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.copy-email-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

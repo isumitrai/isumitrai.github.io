@@ -63,6 +63,17 @@
 </button>
 
 <main class="page-body">
+  <!-- Floating Section Index Rail (Desktop) -->
+  <nav class="section-rail" aria-label="Section index">
+    <a href="#top" class="rail-link is-active" data-section="top">01 Intro</a>
+    <a href="#work" class="rail-link" data-section="work">02 Work <span class="rail-key">[W]</span></a>
+    <a href="#approach" class="rail-link" data-section="approach">03 Craft <span class="rail-key">[H]</span></a>
+    <a href="#experience" class="rail-link" data-section="experience">04 Path <span class="rail-key">[E]</span></a>
+    <a href="#tools" class="rail-link" data-section="tools">05 Stack <span class="rail-key">[K]</span></a>
+    <a href="#bento" class="rail-link" data-section="bento">06 Notes <span class="rail-key">[B]</span></a>
+    <a href="#siteFooter" class="rail-link" data-section="siteFooter">07 Say Hi <span class="rail-key">[S]</span></a>
+  </nav>
+
   <div class="wrap-wide">
     
     <!-- SECTION 01 — HERO -->
@@ -82,7 +93,13 @@
         Hey there, I'm Sumit.
       </h1>
 
-      <p class="hero-intro">
+      <div class="hero-lens-bar" role="tablist" aria-label="Choose intro perspective">
+        <button type="button" class="hero-lens-btn is-active" role="tab" aria-selected="true" data-lens="default">For Everyone</button>
+        <button type="button" class="hero-lens-btn" role="tab" aria-selected="false" data-lens="founders">For Founders</button>
+        <button type="button" class="hero-lens-btn" role="tab" aria-selected="false" data-lens="teams">For Design Teams</button>
+      </div>
+
+      <p class="hero-intro" id="heroIntroText">
         I'm a <span class="marker-highlight">senior product designer</span> who's spent 8+ years turning messy SaaS, AI, and EdTech problems into <span class="marker-highlight">calm software</span> &mdash; and yes, I still nudge buttons 1px to the left until they feel right.
       </p>
 
@@ -509,7 +526,10 @@
         <a href="https://isumitrai.substack.com/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>      </div>
       <div class="footer-col-item">
         <span class="f-col-header">EMAIL</span>
-        <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+          <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
+          <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
+        </div>
       </div>
       <div class="footer-col-item">
         <span class="f-col-header">X / TWITTER</span>
@@ -536,6 +556,15 @@
     </div>
   </div>
 </footer>
+
+<!-- Bottom Keyboard Shortcut Dock -->
+<div class="key-dock" id="keyDock" aria-label="Keyboard shortcuts">
+  <button type="button" class="key-dock-item" data-jump="#work" data-key="w"><kbd>W</kbd> Work</button>
+  <button type="button" class="key-dock-item" data-jump="#bento" data-key="b"><kbd>B</kbd> Writing</button>
+  <button type="button" class="key-dock-item" data-jump="#siteFooter" data-key="s"><kbd>S</kbd> Contact</button>
+  <button type="button" class="key-dock-item" id="dockThemeBtn" data-key="t"><kbd>T</kbd> Theme</button>
+  <button type="button" class="key-dock-item" id="dockCmdBtn"><kbd>⌘K</kbd> Menu</button>
+</div>
 
 <!-- Command + K Navigation Modal -->
 <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
@@ -921,6 +950,97 @@
       nudgeBtn.style.transform = `translateX(${-Math.min(nudges, 6)}px)`;
     });
   }
+
+  /* Hero Lens Switcher */
+  const lensCopy = {
+    default: 'I\'m a <span class="marker-highlight">senior product designer</span> who\'s spent 8+ years turning messy SaaS, AI, and EdTech problems into <span class="marker-highlight">calm software</span> &mdash; and yes, I still nudge buttons 1px to the left until they feel right.',
+    founders: 'I help <span class="marker-highlight">early-stage &amp; scaling founders</span> turn ambiguous 0-to-1 ideas into <span class="marker-highlight">shippable, high-trust products</span> &mdash; bridging product strategy, crisp UI systems, and frontend code without the agency bloat.',
+    teams: 'I partner with <span class="marker-highlight">product &amp; engineering teams</span> to untangle complex workflows, ship <span class="marker-highlight">scalable design tokens</span>, and raise the bar on everyday interaction craft.'
+  };
+  const introEl = document.getElementById('heroIntroText');
+  document.querySelectorAll('.hero-lens-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      AudioEngine.playTick(920, 0.02);
+      document.querySelectorAll('.hero-lens-btn').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      if (introEl && lensCopy[btn.dataset.lens]) {
+        introEl.innerHTML = lensCopy[btn.dataset.lens];
+      }
+    });
+  });
+
+  /* Section Rail Scroll-Spy */
+  const railLinks = document.querySelectorAll('.rail-link');
+  const spySections = ['top', 'work', 'approach', 'experience', 'tools', 'bento', 'siteFooter']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && railLinks.length && spySections.length) {
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          railLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.dataset.section === id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    spySections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  /* Bottom Shortcut Dock Interactions */
+  document.querySelectorAll('.key-dock-item[data-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.querySelector(btn.dataset.jump);
+      if (target) {
+        AudioEngine.playTick(820, 0.03);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  const dockThemeBtn = document.getElementById('dockThemeBtn');
+  if (dockThemeBtn && themeToggle) {
+    dockThemeBtn.addEventListener('click', () => themeToggle.click());
+  }
+  const dockCmdBtn = document.getElementById('dockCmdBtn');
+  if (dockCmdBtn) {
+    dockCmdBtn.addEventListener('click', openCmd);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+    const dockItem = document.querySelector(`.key-dock-item[data-key="${e.key.toLowerCase()}"]`);
+    if (dockItem) {
+      dockItem.classList.add('is-flash');
+      setTimeout(() => dockItem.classList.remove('is-flash'), 260);
+    }
+  });
+
+  /* Copy Email Pill */
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('sumitraiworks@gmail.com');
+      AudioEngine.playTick(1100, 0.025);
+      copyEmailBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
+    });
+  }
+
+  /* Keyboard Enter/Space on project cards */
+  document.querySelectorAll('.proj-card[role="button"]').forEach((card) => {
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
 })();
 
 window.GARDEN_DATA = [{"id": "g-1", "title": "Is the design we practice worth saving?", "topic": "Design Philosophy", "date": "26.05.26", "read": "6 min read", "hook": "Every think piece about restructuring design teams for AI starts with a false premise.", "content": "<p>Every think piece about restructuring design teams for AI starts with a false premise: that the value of a designer was in generating production variants. In reality, the craft of product design has always been about reduction, taste, and resolving human friction before a line of code is written.</p><p>As generative models make code and UI assets infinitely cheap, the scarcity shifts to judgment: knowing what <em>not</em> to build. The design we practice is worth saving only if we elevate from component assemblers to systems architects with a moral compass for human attention.</p>"}, {"id": "g-2", "title": "Stop adding confetti to your product", "topic": "Product Craft", "date": "12.10.25", "read": "8 min read", "hook": "We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti, sounds, or cosmetic polish over broken fundamentals.", "content": "<p>We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti animations, synthetic sounds, or celebratory illustrations over broken fundamentals.</p><p>Real delight in software is not a celebratory illustration after jumping through six confusing hurdles. Real delight is an application that loads instantaneously, remembers my context, anticipates my next move, and lets me finish my job in 15 seconds without making me think.</p><p><strong>Principle:</strong> Solve reliability, speed, and cognitive clarity first. Never use confetti to compensate for friction.</p>"}, {"id": "g-3", "title": "The Illusion of Productivity", "topic": "Product Strategy", "date": "19.04.26", "read": "5 min read", "hook": "I've been thinking about the tech industry lately. And why all of a sudden everyone is building.", "content": "<p>In high-growth tech teams, busyness is routinely conflated with progress. Velocity charts tick upward, PRs merge daily, and design files fill up with dozens of polished flows. Yet, month after month, customer churn remains stagnant.</p><p>True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome. When teams optimize for output rather than outcome, they build complex software that solves imaginary problems at extraordinary speed.</p>"}, {"id": "g-4", "title": "The Engagement Paradox", "topic": "UX Ethics", "date": "22.10.25", "read": "4 min read", "hook": "Separating efficiency from effectiveness in user interaction models.", "content": "<p>When a product team measures health exclusively through session duration and daily opens, the user experience invariably deteriorates. Notifications become urgent, red badges proliferate, and algorithmic feeds hijack attention.</p><p>Great software respects human attention. It enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way so they can return to their real lives.</p>"}, {"id": "g-5", "title": "Dogfooding: You Can't Outsource Empathy", "topic": "Design Craft", "date": "15.06.25", "read": "3 min read", "hook": "User research shows what users say; using your own software shows where it actually hurts.", "content": "<p>To understand software at an instinctual level, designers must live inside their own systems under genuine pressure. Experience the exact latency, broken edge states, and clunky form fields that real users endure every day.</p>"}, {"id": "g-6", "title": "Interface Clarity Is Subtracted Decisions", "topic": "Systems", "date": "12.04.25", "read": "4 min read", "hook": "Great software is not made of features added, but cognitive friction removed before the user notices.", "content": "<p>Every redundant configuration dropdown and modal toggle is an outsourced decision. Make the interface feel intuitive by solving complexity internally rather than offloading it to the user.</p>"}];
