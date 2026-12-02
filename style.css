@@ -48,7 +48,7 @@
   /* ------------------------------------------------------------
      2. Typography Scale
      ------------------------------------------------------------ */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -5757,18 +5757,19 @@ body {
 }
 
 .home-intro-titles h1 {
-  font-size: var(--text-hero);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   color: var(--ink);
   margin: 0;
 }
 
 .home-intro-subtitle {
-  font-size: 16px;
+  font-size: 14.5px;
   color: var(--ink-muted);
-  margin-top: 4px;
+  margin-top: 2px;
+  line-height: 1.4;
 }
 
 .home-intro-body {
@@ -6470,4 +6471,99 @@ body {
   font-size: 15px;
   line-height: 1.75;
   color: var(--ink-soft);
+}
+
+/* ============================================================
+   RESPONSIVE POLISH (Mobile & Tablet)
+   ============================================================ */
+html, body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 680px) {
+  .theme-pill-top {
+    top: 14px;
+    right: 16px;
+    padding: 6px 12px;
+  }
+
+  .home-shell {
+    padding: 68px 18px 72px;
+  }
+
+  .home-intro-header {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .home-avatar-sq {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .home-intro-body {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .inner-shell {
+    padding: 20px 18px 72px;
+    gap: 24px;
+  }
+
+  .offer-card-top,
+  .offer-title,
+  .offer-body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .offer-title {
+    font-size: 20px;
+  }
+
+  .offer-foot {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-foot-cell {
+    padding: 12px 18px;
+  }
+
+  .offer-foot-cell:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ticket-stub {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-main {
+    padding: 18px;
+  }
+
+  .ticket-tear {
+    border-left: none;
+    border-top: 1px dashed var(--line-strong);
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-strip-cell {
+    border-right: none;
+  }
+
+  .garden-modal-box,
+  .cmd-box {
+    width: calc(100% - 24px);
+    max-width: none;
+    margin: 12px;
+  }
 }

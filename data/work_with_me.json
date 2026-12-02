@@ -2,46 +2,46 @@
   {
     "id": "offer-01",
     "number": "01",
-    "audience": "[WRITE YOUR OWN — e.g. For Founders & Early Teams]",
-    "title": "[WRITE YOUR OWN — Offer 01 Title]",
-    "pitch": "[WRITE YOUR OWN — Bold one-line pitch]",
-    "subline": "[WRITE YOUR OWN — Muted supporting line]",
+    "audience": "For Founders & Product Teams",
+    "title": "End-to-End Product Design",
+    "pitch": "From discovery and information architecture to production-ready UI.",
+    "subline": "Across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps.",
     "bullets": [
-      "[WRITE YOUR OWN — Deliverable or focus 1]",
-      "[WRITE YOUR OWN — Deliverable or focus 2]",
-      "[WRITE YOUR OWN — Deliverable or focus 3]"
+      "Product strategy, discovery & user research",
+      "Information architecture, flows & interactive prototypes",
+      "Usability testing & developer handoff in Figma"
     ],
-    "format": "[WRITE YOUR OWN — e.g. Sprint / Retainer]",
-    "bestFor": "[WRITE YOUR OWN — Ideal stage or team]"
+    "format": "Full-time role or studio sprint",
+    "bestFor": "0-to-1 products & core feature launches"
   },
   {
     "id": "offer-02",
     "number": "02",
-    "audience": "[WRITE YOUR OWN — e.g. For Product Teams]",
-    "title": "[WRITE YOUR OWN — Offer 02 Title]",
-    "pitch": "[WRITE YOUR OWN — Bold one-line pitch]",
-    "subline": "[WRITE YOUR OWN — Muted supporting line]",
+    "audience": "For Scaling Design & Engineering Teams",
+    "title": "Design Systems & Leadership",
+    "pitch": "Reusable component libraries and clear team workflows that hold up at scale.",
+    "subline": "Informed by leading an 8-member design team across 7+ products.",
     "bullets": [
-      "[WRITE YOUR OWN — Deliverable or focus 1]",
-      "[WRITE YOUR OWN — Deliverable or focus 2]",
-      "[WRITE YOUR OWN — Deliverable or focus 3]"
+      "Reusable Figma component libraries & tokens",
+      "Cross-product UI consistency & UX audits",
+      "Design critique, mentorship & team alignment"
     ],
-    "format": "[WRITE YOUR OWN — e.g. Workshop / Audit]",
-    "bestFor": "[WRITE YOUR OWN — Ideal stage or team]"
+    "format": "Full-time lead or advisory",
+    "bestFor": "Multi-product teams unifying their UI"
   },
   {
     "id": "offer-03",
     "number": "03",
-    "audience": "[WRITE YOUR OWN — e.g. For Designers & Builders]",
-    "title": "[WRITE YOUR OWN — Offer 03 Title]",
-    "pitch": "[WRITE YOUR OWN — Bold one-line pitch]",
-    "subline": "[WRITE YOUR OWN — Muted supporting line]",
+    "audience": "For AI-First Products & Brands",
+    "title": "AI-Augmented UX & Brand Systems",
+    "pitch": "Designing clear interfaces for AI-powered platforms and brand-led products.",
+    "subline": "Combining ChatGPT & OpenAI API workflows with Framer, Webflow, and visual craft.",
     "bullets": [
-      "[WRITE YOUR OWN — Deliverable or focus 1]",
-      "[WRITE YOUR OWN — Deliverable or focus 2]",
-      "[WRITE YOUR OWN — Deliverable or focus 3]"
+      "AI-powered product UX & gamified engagement loops",
+      "Rapid interactive prototypes in Framer & Webflow",
+      "Brand identity & visual communication systems"
     ],
-    "format": "[WRITE YOUR OWN — e.g. 1:1 Session / Review]",
-    "bestFor": "[WRITE YOUR OWN — Ideal stage or team]"
+    "format": "Project engagement via Raimage Design",
+    "bestFor": "AI tools, EdTech & brand launches"
   }
 ]
