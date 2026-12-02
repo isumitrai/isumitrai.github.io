@@ -1,18 +1,9 @@
 [
   {
     "id": "w-1",
-    "title": "Stop adding confetti to your product",
-    "intro": "We talk about delight a lot in product meetings, but most of the time it means cosmetic polish layered over broken fundamentals.",
-    "date": "2025-10-12",
-    "readTime": "8 min read",
-    "category": "Product Craft",
-    "image": "",
-    "externalUrl": ""
-  },
-  {
-    "id": "w-2",
-    "title": "AI-augmented design is a mindset shift, not a tool swap",
-    "intro": "Using AI tools in design is easy. Rethinking your entire design process around AI capabilities is the actual challenge.",
+    "serial": "0003",
+    "title": "[WRITE YOUR OWN — Essay 0003 Title]",
+    "intro": "[WRITE YOUR OWN — 1–2 line summary of your own essay.]",
     "date": "2026-04-01",
     "readTime": "6 min read",
     "category": "AI & Design",
@@ -20,12 +11,24 @@
     "externalUrl": ""
   },
   {
-    "id": "w-3",
-    "title": "What eight years of product design actually taught me",
-    "intro": "A honest look at the lessons that never make it into design talks — the uncomfortable ones that change how you work.",
+    "id": "w-2",
+    "serial": "0002",
+    "title": "AI-augmented design is a mindset shift, not a tool swap",
+    "intro": "Using AI tools in design is easy. Rethinking your entire design process around AI capabilities is the actual challenge.",
     "date": "2026-02-14",
-    "readTime": "10 min read",
-    "category": "Design Perspective",
+    "readTime": "6 min read",
+    "category": "AI & Design",
+    "image": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "w-3",
+    "serial": "0001",
+    "title": "What five years of product design actually taught me",
+    "intro": "An honest look at the lessons that never make it into design talks — the uncomfortable ones that change how you work.",
+    "date": "2025-10-12",
+    "readTime": "8 min read",
+    "category": "Design",
     "image": "",
     "externalUrl": ""
   }

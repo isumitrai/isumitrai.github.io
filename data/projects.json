@@ -1,21 +1,35 @@
 {
   "projects": [
     {
-      "id": "edumanage",
-      "title": "EduManage",
-      "category": "SaaS Product • CMS",
-      "year": 2026,
-      "image": "./assets/proj_edumanage.png",
-      "description": "A modern institution dashboard shaped around academic operations, content management, and day-to-day school workflows.",
-      "tags": ["CMS", "Dashboard"],
-      "url": "projects.html#edumanage",
+      "id": "factapp",
+      "title": "FactApp",
+      "category": "AI EdTech Platform",
+      "year": 2025,
+      "date": "14.03.25",
+      "image": "./assets/proj_community.png",
+      "description": "AI-powered education platform for JEE students — 35% higher click-through, 25% higher learning hours, and 20% higher active usage.",
+      "tags": ["AI EdTech", "Gamification", "Design System"],
+      "url": "projects.html#factapp",
+      "featured": true
+    },
+    {
+      "id": "community",
+      "title": "Community",
+      "category": "Community Platform • EdTech",
+      "year": 2025,
+      "date": "10.01.25",
+      "image": "./assets/proj_community.png",
+      "description": "A student learning hub built around peer growth, shared course resources, and platform-led learner engagement.",
+      "tags": ["EdTech", "Platform"],
+      "url": "projects.html#community",
       "featured": true
     },
     {
       "id": "quayo",
       "title": "Quayo Basket",
       "category": "Grocery App • Branding",
-      "year": 2026,
+      "year": 2024,
+      "date": "18.08.24",
       "image": "./assets/proj_quayo.png",
       "description": "A grocery mobile app paired with a brand identity system for a clearer, friendlier shopping and rapid checkout experience.",
       "tags": ["Mobile App", "UI/UX"],
@@ -23,25 +37,27 @@
       "featured": true
     },
     {
+      "id": "edumanage",
+      "title": "EduManage",
+      "category": "SaaS Product • CMS",
+      "year": 2024,
+      "date": "05.05.24",
+      "image": "./assets/proj_edumanage.png",
+      "description": "A modern institution dashboard shaped around academic operations, content management, and day-to-day school workflows.",
+      "tags": ["CMS", "Dashboard"],
+      "url": "projects.html#edumanage",
+      "featured": true
+    },
+    {
       "id": "musafir",
       "title": "Musafir",
       "category": "Travel • Marketplace",
-      "year": 2026,
+      "year": 2023,
+      "date": "22.11.23",
       "image": "./assets/proj_musafir.png",
-      "description": "A travel marketplace landing page redesigned for stronger conversion paths, destination storytelling, and clearer decision‑making.",
+      "description": "A travel marketplace landing page redesigned for stronger conversion paths, destination storytelling, and clearer decision-making.",
       "tags": ["Travel", "Web Design"],
       "url": "projects.html#musafir",
-      "featured": false
-    },
-    {
-      "id": "community",
-      "title": "Community",
-      "category": "Community Platform • EdTech",
-      "year": 2026,
-      "image": "./assets/proj_community.png",
-      "description": "A student learning hub built around peer growth, shared course resources, and platform‑led learner engagement.",
-      "tags": ["EdTech", "Platform"],
-      "url": "projects.html#community",
       "featured": false
     }
   ]

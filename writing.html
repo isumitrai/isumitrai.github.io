@@ -1,278 +1,129 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Writing — Sumit Rai</title>
-  <meta name="description" content="Articles, essays, and design perspectives by Sumit Rai — Senior Product Designer." />
-  <meta name="author" content="Sumit Rai" />
+  <meta name="description" content="Essays and long-form writing on product design, AI workflows, and design systems." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
-  <style>
-    /* ── Writing page styles ─────────────────────────────────────────────── */
-    .writing-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 48px;
-    }
-    .writing-article-card {
-      background: var(--surface);
-      padding: 28px 32px;
-      border-bottom: 1px solid var(--line);
-      transition: background 0.15s ease;
-      cursor: pointer;
-      text-decoration: none;
-      display: block;
-      color: inherit;
-    }
-    .writing-article-card:last-child { border-bottom: none; }
-    .writing-article-card:hover { background: var(--surface-subtle); }
-    .writing-article-card:hover .writing-article-title { color: var(--accent); }
-
-    .writing-article-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .writing-article-cat {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-subtle, rgba(0,0,0,0.05));
-      padding: 2px 8px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .writing-article-date {
-      font-size: 12px;
-      color: var(--ink-muted, var(--ink-soft));
-    }
-    .writing-article-read-time {
-      font-size: 12px;
-      color: var(--ink-muted, var(--ink-soft));
-      margin-left: auto;
-    }
-    .writing-article-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0 0 8px;
-      line-height: 1.3;
-      transition: color 0.15s ease;
-    }
-    .writing-article-intro {
-      font-size: 14px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-      margin: 0 0 16px;
-      max-width: 680px;
-    }
-    .writing-article-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .writing-article-cta:hover { color: var(--accent); }
-
-    /* ── Filter row ──────────────────────────────────────────────────────── */
-    .writing-filter-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    /* ── Empty state ─────────────────────────────────────────────────────── */
-    .writing-empty {
-      padding: 64px 32px;
-      text-align: center;
-      color: var(--ink-soft);
-      font-size: 14px;
-    }
-  </style>
+  <script src="./js/site.js" defer></script>
 </head>
 <body data-page="writing">
 
-<header class="inner-page-header">
-  <div class="wrap-wide inner-header-row">
-    <a href="index.html" class="inner-back-btn" title="Back to Home [Esc]">
-      <span class="back-arrow">&larr;</span>
-      <span class="back-text">Back</span>
-      <span class="nav-key">[Esc]</span>
+<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span>[T]</span>
+</button>
+
+<div class="inner-shell">
+  <aside class="inner-sidebar">
+    <a href="index.html" class="back-pill" title="Back to Home [Esc]">
+      <span aria-hidden="true">&larr;</span>
+      <span>Back</span>
     </a>
 
-    <div class="inner-right-actions">
-      <button class="nav-action-pill" id="soundToggleBtn" aria-label="Toggle haptic sounds" title="Toggle audio feedback">
-        <span id="soundIcon">🔊</span>
-      </button>
-      <button class="nav-action-pill" id="cmdPaletteTrigger" aria-label="Quick navigation (Cmd+K)" title="Quick Command Palette (Cmd+K)">
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle-inline" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main class="page-body">
-  <div class="wrap-wide">
-
-    <!-- Hero -->
-    <div style="margin-bottom:40px;">
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-        <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--accent);">[W]</span>
-        <h1 style="font-size:32px; font-weight:700; letter-spacing:-0.03em; margin:0; color:var(--ink);">Writing</h1>
-      </div>
-      <p style="font-size:15px; color:var(--ink-soft); max-width:650px; line-height:1.6; margin:0;">
-        Articles, essays, and design perspectives on product thinking, AI, and the craft of building thoughtful experiences.
-      </p>
+    <div class="sidebar-preview-card">
+      <div class="sidebar-preview-thumb">[B] WRITING</div>
     </div>
 
-    <!-- Category filters -->
-    <div class="writing-filter-row" id="writingFilterRow">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="Product Craft">Product Craft</button>
-      <button class="filter-btn" data-filter="AI &amp; Design">AI &amp; Design</button>
-      <button class="filter-btn" data-filter="Design Perspective">Design Perspective</button>
+    <div class="sidebar-title-row">
+      <span class="sidebar-shortcut-label">[B] Writing</span>
+      <h1 class="sidebar-page-title">Writing</h1>
     </div>
 
-    <!-- Article grid — injected by scripts/update_writing.js -->
-    <div class="writing-grid" id="writingGrid">
+    <p class="sidebar-desc">
+      Longer essays on AI-augmented design workflows, product clarity, and lessons from building digital products.
+    </p>
+  </aside>
+
+  <main class="inner-main">
+    <div class="note-grid" id="writingGrid">
       <!-- WRITING_PLACEHOLDER_START -->
-      <a href="#" class="writing-article-card" data-category="Product Craft" data-id="w-1">
-        <div class="writing-article-top">
-          <span class="entry-index">0016</span>
-          <span class="writing-article-cat">Product Craft</span>
-          <span class="writing-article-date entry-date">12.10.25</span>
-          <span class="writing-article-read-time">8 min read</span>
+      <button type="button" class="note-card" onclick="openGardenNote('w-1')">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">01.04.26</span>
+            <span class="note-card-serial">0003</span>
+          </div>
+          <h2 class="note-card-title" style="margin-top: 10px;">[WRITE YOUR OWN — Essay 0003 Title]</h2>
         </div>
-        <h2 class="writing-article-title">Stop adding confetti to your product</h2>
-        <p class="writing-article-intro">We talk about delight a lot in product meetings, but most of the time it means cosmetic polish layered over broken fundamentals.</p>
-        <span class="writing-article-cta">
-            Read Article <span class="shahi-arrow">&rarr;</span>
-          </span>
-      </a>
+        <div>
+          <div class="note-card-divider">
+            <p class="note-card-summary">[WRITE YOUR OWN — 1–2 line summary of your own essay.]</p>
+          </div>
+          <div class="note-cat-row" style="margin-top: 14px;">
+            <span class="note-cat-cell">Design</span>
+            <span class="note-cat-cell is-active">AI &amp; Design</span>
+            <span class="note-cat-cell">Craft</span>
+          </div>
+        </div>
+      </button>
 
-      <a href="#" class="writing-article-card" data-category="AI & Design" data-id="w-2">
-        <div class="writing-article-top">
-          <span class="entry-index">0015</span>
-          <span class="writing-article-cat">AI & Design</span>
-          <span class="writing-article-date entry-date">01.04.26</span>
-          <span class="writing-article-read-time">6 min read</span>
+      <button type="button" class="note-card" onclick="openGardenNote('w-2')">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">14.02.26</span>
+            <span class="note-card-serial">0002</span>
+          </div>
+          <h2 class="note-card-title" style="margin-top: 10px;">AI-augmented design is a mindset shift, not a tool swap</h2>
         </div>
-        <h2 class="writing-article-title">AI-augmented design is a mindset shift, not a tool swap</h2>
-        <p class="writing-article-intro">Using AI tools in design is easy. Rethinking your entire design process around AI capabilities is the actual challenge.</p>
-        <span class="writing-article-cta">
-            Read Article <span class="shahi-arrow">&rarr;</span>
-          </span>
-      </a>
+        <div>
+          <div class="note-card-divider">
+            <p class="note-card-summary">Using AI tools in design is easy. Rethinking your entire design process around AI capabilities is the actual challenge.</p>
+          </div>
+          <div class="note-cat-row" style="margin-top: 14px;">
+            <span class="note-cat-cell">Design</span>
+            <span class="note-cat-cell is-active">AI &amp; Design</span>
+            <span class="note-cat-cell">Craft</span>
+          </div>
+        </div>
+      </button>
 
-      <a href="#" class="writing-article-card" data-category="Design Perspective" data-id="w-3">
-        <div class="writing-article-top">
-          <span class="entry-index">0014</span>
-          <span class="writing-article-cat">Design Perspective</span>
-          <span class="writing-article-date entry-date">14.02.26</span>
-          <span class="writing-article-read-time">10 min read</span>
+      <button type="button" class="note-card" onclick="openGardenNote('w-3')">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">12.10.25</span>
+            <span class="note-card-serial">0001</span>
+          </div>
+          <h2 class="note-card-title" style="margin-top: 10px;">What five years of product design actually taught me</h2>
         </div>
-        <h2 class="writing-article-title">What eight years of product design actually taught me</h2>
-        <p class="writing-article-intro">A honest look at the lessons that never make it into design talks — the uncomfortable ones that change how you work.</p>
-        <span class="writing-article-cta">
-            Read Article <span class="shahi-arrow">&rarr;</span>
-          </span>
-      </a>
+        <div>
+          <div class="note-card-divider">
+            <p class="note-card-summary">An honest look at the lessons that never make it into design talks — the uncomfortable ones that change how you work.</p>
+          </div>
+          <div class="note-cat-row" style="margin-top: 14px;">
+            <span class="note-cat-cell is-active">Design</span>
+            <span class="note-cat-cell">AI &amp; Design</span>
+            <span class="note-cat-cell">Craft</span>
+          </div>
+        </div>
+      </button>
       <!-- WRITING_PLACEHOLDER_END -->
     </div>
 
-  </div>
-</main>
+    <div class="contact-strip" data-contact-strip></div>
+  </main>
+</div>
 
-<footer class="site-footer" id="siteFooter">
-  <div class="wrap-wide">
-    <div class="footer-four-cols">
-      <div class="footer-col-item">
-        <span class="f-col-header">LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">SUBSTACK</span>
-        <a href="https://isumitrai.substack.com/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">RAIMAGE DESIGN</span>
-        <a href="https://www.raimagedesign.com/" target="_blank" rel="noopener" class="f-col-link">raimagedesign.com <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">CONTACT</span>
-        <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-    </div>
-    <div class="footer-bottom-row">
-      <span>&copy; 2026 Sumit Rai. All rights reserved.</span>
-      <a href="index.html" class="footer-home-link">Back to Home</a>
-    </div>
+<!-- Essay Reader Modal -->
+<div class="garden-modal" id="gardenModal" role="dialog" aria-modal="true" aria-label="Essay Reader">
+  <div class="garden-modal-box">
+    <button class="garden-modal-close" onclick="closeGardenNote()" aria-label="Close essay">&times;</button>
+    <div id="gardenModalBody"></div>
   </div>
-</footer>
+</div>
 
 <script>
-  // ── Theme toggle ────────────────────────────────────────────────────────────
-  const themeToggle = document.getElementById('themeToggle');
-  const root = document.documentElement;
-  const saved = localStorage.getItem('theme') || 'light';
-  root.setAttribute('data-theme', saved);
-  themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  });
-
-  // ── Sound toggle ────────────────────────────────────────────────────────────
-  const soundToggleBtn = document.getElementById('soundToggleBtn');
-  const soundIcon = document.getElementById('soundIcon');
-  let soundEnabled = localStorage.getItem('sound') !== 'off';
-  soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-  soundToggleBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-    localStorage.setItem('sound', soundEnabled ? 'on' : 'off');
-  });
-
-  // ── Category filter ─────────────────────────────────────────────────────────
-  const filterRow = document.getElementById('writingFilterRow');
-  const grid      = document.getElementById('writingGrid');
-
-  filterRow.addEventListener('click', e => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-    filterRow.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    grid.querySelectorAll('.writing-article-card').forEach(card => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.style.display = match ? '' : 'none';
-    });
-  });
-
-  // ── Keyboard: Esc → back ────────────────────────────────────────────────────
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') window.location.href = 'index.html';
-  });
+window.GARDEN_DATA = [
+  { id: 'w-1', title: '[WRITE YOUR OWN — Essay 0003 Title]', topic: 'AI & Design', date: '01.04.26', read: '6 min read', content: '<p>[WRITE YOUR OWN — Full essay body or Substack link.]</p>' },
+  { id: 'w-2', title: 'AI-augmented design is a mindset shift, not a tool swap', topic: 'AI & Design', date: '14.02.26', read: '6 min read', content: '<p>Using AI tools like ChatGPT and the OpenAI API in design is easy. Rethinking your discovery, prototyping, and system workflows around AI capabilities is the actual challenge.</p><p>[WRITE YOUR OWN — Expand with your full essay.]</p>' },
+  { id: 'w-3', title: 'What five years of product design actually taught me', topic: 'Design', date: '12.10.25', read: '8 min read', content: '<p>An honest look at the lessons from shipping across EdTech, FinTech, HealthTech, SaaS, and consumer apps.</p><p>[WRITE YOUR OWN — Expand with your full essay.]</p>' }
+];
 </script>
-
 </body>
 </html>

@@ -1,17 +1,25 @@
 {
   "name": "Sumit Rai",
-  "title": "Senior Product Designer",
-  "subtitle": "8+ years product design • 12+ years design craft • New Delhi, India",
+  "title": "Senior Product Designer | UX Designer",
+  "subtitle": "10+ years in design • 5+ years in digital product design • New Delhi, India",
+  "availability": "Available to join immediately",
   "email": "sumitraiworks@gmail.com",
+  "phone": "+91 88003 60899",
   "location": "New Delhi, India",
-  "summary": "Senior Product Designer with 8+ years of product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms. Focused on product strategy, user experience, interaction design, visual design systems, and building thoughtful digital experiences.",
+  "summary": "Senior Product Designer with 10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps. Designed and launched FactApp (AI-powered education platform for JEE students), led product design across 7+ products at Edfora Infotech, and mentored an 8-member team. Uses ChatGPT and the OpenAI API in design workflows.",
   "pdfPath": "assets/Sumit_Rai_Resume.pdf",
   "selectedProjects": [
     {
-      "name": "EduManage",
-      "category": "SaaS Educational CMS",
-      "summary": "Unified student, staff & institutional dashboard workflows.",
-      "url": "projects.html#edumanage"
+      "name": "FactApp",
+      "category": "AI-Powered EdTech Platform",
+      "summary": "AI-powered education platform for JEE students; 35% higher click-through, 25% higher learning hours, and 20% higher active usage through gamification.",
+      "url": "projects.html#factapp"
+    },
+    {
+      "name": "Community",
+      "category": "Student Learning Hub",
+      "summary": "Peer learning workflows, engagement channels & resource sharing.",
+      "url": "projects.html#community"
     },
     {
       "name": "Quayo Basket",
@@ -20,53 +28,54 @@
       "url": "projects.html#quayo"
     },
     {
+      "name": "EduManage",
+      "category": "SaaS Educational CMS",
+      "summary": "Unified student, staff & institutional dashboard workflows.",
+      "url": "projects.html#edumanage"
+    },
+    {
       "name": "Musafir",
       "category": "Travel Marketplace",
       "summary": "High-converting destination booking & itinerary discovery platform.",
       "url": "projects.html#musafir"
-    },
-    {
-      "name": "Community",
-      "category": "Student Learning Hub",
-      "summary": "Peer learning workflows, engagement channels & resource sharing.",
-      "url": "projects.html#community"
     }
   ],
   "skills": [
     {
-      "group": "Product Design",
-      "items": "User Experience Strategy, Interaction Design, User Research, Journey Mapping, Information Architecture, Usability Testing"
+      "group": "Product & UX",
+      "items": "Product Strategy & Discovery, UX/UI, Information Architecture, User Research, Usability Testing, Prototyping, Design Leadership"
     },
     {
-      "group": "Design Systems",
-      "items": "Design Tokens, Component Libraries, Multi-Brand Theming, WCAG AAA Accessibility, Figma Variants, Developer Handoff"
+      "group": "Design & Code Tools",
+      "items": "Figma, Framer, Webflow, Adobe XD, Adobe CC, Design Systems"
     },
     {
-      "group": "Technical & AI Craft",
-      "items": "AI-Augmented Workflows, Prompt Engineering, Rapid Prototyping, HTML5/CSS3, JavaScript, Tailwind, Git / GitHub"
-    },
-    {
-      "group": "Tools & Software",
-      "items": "Figma, FigJam, Framer, Webflow, Cursor, Adobe Illustrator, Adobe Photoshop, Midjourney"
+      "group": "Workflow & AI",
+      "items": "Jira, Notion, ChatGPT, OpenAI API"
     }
   ],
   "education": [
     {
-      "degree": "Bachelor of Fine Arts (Applied Art / Design)",
-      "institution": "University / College of Art",
-      "period": "Foundational Design Degree"
+      "degree": "Design & Visual Communication",
+      "institution": "Maya Academy of Advanced Creativity",
+      "period": "2016–2018"
+    },
+    {
+      "degree": "B.Com",
+      "institution": "Delhi University",
+      "period": "2012–2016"
     }
   ],
   "certifications": [
     {
-      "title": "Interaction Design & Human-Computer Interaction",
-      "issuer": "Specialized Training & Professional Practice",
-      "year": "Professional"
+      "title": "Foundations of UX Design",
+      "issuer": "Coursera",
+      "year": "2025"
     },
     {
-      "title": "AI-Augmented Design Systems & Computational UX",
-      "issuer": "Independent Research & Studio Practice",
-      "year": "Recent"
+      "title": "Adobe Certified Associate (Photoshop & Premiere Pro)",
+      "issuer": "Adobe",
+      "year": "2016–2017"
     }
   ]
 }

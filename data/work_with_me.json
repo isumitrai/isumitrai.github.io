@@ -1,44 +1,47 @@
 [
   {
-    "id": "work-product-design",
-    "title": "Product Design",
-    "description": "End-to-end UX/UI design for SaaS platforms, mobile apps, and digital products. From discovery and research through production-ready Figma handoff.",
-    "tags": ["UX Research", "Wireframing", "Prototyping", "Figma"],
-    "featured": true
+    "id": "offer-01",
+    "number": "01",
+    "audience": "[WRITE YOUR OWN — e.g. For Founders & Early Teams]",
+    "title": "[WRITE YOUR OWN — Offer 01 Title]",
+    "pitch": "[WRITE YOUR OWN — Bold one-line pitch]",
+    "subline": "[WRITE YOUR OWN — Muted supporting line]",
+    "bullets": [
+      "[WRITE YOUR OWN — Deliverable or focus 1]",
+      "[WRITE YOUR OWN — Deliverable or focus 2]",
+      "[WRITE YOUR OWN — Deliverable or focus 3]"
+    ],
+    "format": "[WRITE YOUR OWN — e.g. Sprint / Retainer]",
+    "bestFor": "[WRITE YOUR OWN — Ideal stage or team]"
   },
   {
-    "id": "work-design-systems",
-    "title": "Design Systems",
-    "description": "Component libraries, tokens, documentation, and governance frameworks that keep teams building consistently at scale.",
-    "tags": ["Tokens", "Components", "Documentation"],
-    "featured": true
+    "id": "offer-02",
+    "number": "02",
+    "audience": "[WRITE YOUR OWN — e.g. For Product Teams]",
+    "title": "[WRITE YOUR OWN — Offer 02 Title]",
+    "pitch": "[WRITE YOUR OWN — Bold one-line pitch]",
+    "subline": "[WRITE YOUR OWN — Muted supporting line]",
+    "bullets": [
+      "[WRITE YOUR OWN — Deliverable or focus 1]",
+      "[WRITE YOUR OWN — Deliverable or focus 2]",
+      "[WRITE YOUR OWN — Deliverable or focus 3]"
+    ],
+    "format": "[WRITE YOUR OWN — e.g. Workshop / Audit]",
+    "bestFor": "[WRITE YOUR OWN — Ideal stage or team]"
   },
   {
-    "id": "work-ai-experiences",
-    "title": "AI-Powered Experiences",
-    "description": "Designing interfaces and interaction patterns for AI-native products — from intelligent dashboards to conversational UI flows.",
-    "tags": ["AI/ML UI", "Conversational UX", "LLM Interfaces"],
-    "featured": true
-  },
-  {
-    "id": "work-branding",
-    "title": "Branding & Identity",
-    "description": "Brand strategy, visual identity, logo systems, and brand guidelines for startups and growing businesses.",
-    "tags": ["Logo Design", "Brand Strategy", "Style Guides"],
-    "featured": false
-  },
-  {
-    "id": "work-packaging",
-    "title": "Packaging Design",
-    "description": "Retail and product packaging that communicates clearly on shelf — from dielines and structural design to print-ready artwork.",
-    "tags": ["Retail Packaging", "Print Design", "Dielines"],
-    "featured": false
-  },
-  {
-    "id": "work-consultation",
-    "title": "Design Consultation",
-    "description": "Strategic design reviews, design process audits, and collaboration on difficult product and experience problems.",
-    "tags": ["Design Audit", "Strategy", "Advisory"],
-    "featured": false
+    "id": "offer-03",
+    "number": "03",
+    "audience": "[WRITE YOUR OWN — e.g. For Designers & Builders]",
+    "title": "[WRITE YOUR OWN — Offer 03 Title]",
+    "pitch": "[WRITE YOUR OWN — Bold one-line pitch]",
+    "subline": "[WRITE YOUR OWN — Muted supporting line]",
+    "bullets": [
+      "[WRITE YOUR OWN — Deliverable or focus 1]",
+      "[WRITE YOUR OWN — Deliverable or focus 2]",
+      "[WRITE YOUR OWN — Deliverable or focus 3]"
+    ],
+    "format": "[WRITE YOUR OWN — e.g. 1:1 Session / Review]",
+    "bestFor": "[WRITE YOUR OWN — Ideal stage or team]"
   }
 ]

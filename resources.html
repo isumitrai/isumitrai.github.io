@@ -1,883 +1,120 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Resources & Gear — Sumit Rai</title>
-  <meta name="description" content="Sumit Rai — Senior Product Designer with 8+ years product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms." />
-  <meta name="author" content="Sumit Rai" />
+  <title>Resources — Sumit Rai</title>
+  <meta name="description" content="Curated books, desk setup, and tools Sumit Rai uses daily." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
+  <script src="./js/site.js" defer></script>
 </head>
 <body data-page="resources">
 
-<header class="inner-page-header">
-  <div class="wrap-wide inner-header-row">
-    <a href="index.html" class="inner-back-btn" title="Back to Home [Esc]">
-      <span class="back-arrow">&larr;</span>
-      <span class="back-text">Back</span>
-      <span class="nav-key">[Esc]</span>
+<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span>[T]</span>
+</button>
+
+<div class="inner-shell">
+  <aside class="inner-sidebar">
+    <a href="index.html" class="back-pill" title="Back to Home [Esc]">
+      <span aria-hidden="true">&larr;</span>
+      <span>Back</span>
     </a>
 
-    <div class="inner-right-actions">
-      <button class="nav-action-pill" id="soundToggleBtn" aria-label="Toggle haptic sounds" title="Toggle audio feedback">
-        <span id="soundIcon">🔊</span>
+    <div class="sidebar-preview-card">
+      <div class="sidebar-preview-thumb">[R] RESOURCES</div>
+    </div>
+
+    <div class="sidebar-title-row">
+      <span class="sidebar-shortcut-label">[R] Resources</span>
+      <h1 class="sidebar-page-title">Resources</h1>
+    </div>
+
+    <p class="sidebar-desc">
+      Books worth reading, hardware I use every day, and references that shaped how I think about design and software.
+    </p>
+  </aside>
+
+  <main class="inner-main">
+    <div class="res-tab-bar" role="tablist" aria-label="Resource categories">
+      <button type="button" class="res-tab-btn is-active" role="tab" aria-selected="true" data-tab="setup">
+        Setup <span class="res-tab-count" id="countSetup">6</span>
       </button>
-      <button class="nav-action-pill" id="cmdPaletteTrigger" aria-label="Quick navigation (Cmd+K)" title="Quick Command Palette (Cmd+K)">
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle-inline" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <button type="button" class="res-tab-btn" role="tab" aria-selected="false" data-tab="books">
+        Books <span class="res-tab-count" id="countBooks">12</span>
       </button>
     </div>
-  </div>
-</header>
 
-<main class="page-body">
-  <div class="wrap-wide">
-    
-    <!-- HERO (Matching Image 4) -->
-    <div style="margin-bottom:40px;">
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-        <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--accent);">[R]</span>
-        <h1 style="font-size:32px; font-weight:700; letter-spacing:-0.03em; margin:0; color:var(--ink);">Resources &amp; Gear</h1>
-      </div>
-      <p style="font-size:15px; color:var(--ink-soft); max-width:650px; line-height:1.6; margin:0;">
-        Well-designed things worth owning, books worth reading, tools worth keeping, links worth saving. Curated by Sumit Rai.
-      </p>
-
+    <div id="resSectionHead" style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 20px;">
+      <h2 id="resSectionTitle" style="font-size: 18px; font-weight: 600; color: var(--ink);">My setup</h2>
+      <span id="resSectionCount" style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">6 items</span>
     </div>
 
-    <!-- Filter Buttons & Search -->
-    <div class="resources-filter-row" id="resFilterRow" style="margin-bottom:32px;">
-      <button class="filter-btn active" data-tab="setup">My Setup &amp; Gear (6)</button>
-      <button class="filter-btn" data-tab="books">Curated Books (12)</button>
-      <button class="filter-btn" data-tab="garden">Digital Garden (6 Notes)</button>
-    </div>
+    <div class="res-grid-3" id="resGrid"></div>
 
-    <!-- TAB 1: SETUP & GEAR (Matching Image 4) -->
-    <div id="tabSetup" class="res-tab-pane">
-      <div style="margin-bottom:16px;">
-        <h3 style="font-size:18px; font-weight:600; color:var(--ink); margin:0;">My Setup</h3>
-        <p style="font-size:13.5px; color:var(--ink-soft); margin:4px 0 0;">Hardware and daily instruments for industrial craft and software design.</p>
-      </div>
-      <div class="setup-grid">
-        
-      <a href="https://www.hermanmiller.com/products/seating/office-chairs/aeron-chairs/" target="_blank" rel="noopener" class="setup-card" title="View Aeron Chair">
-        <span class="setup-hover-pill">Visit <span class="shahi-arrow">&nearr;</span></span>
-        <div class="setup-img-wrap">
-          <img src="https://images.unsplash.com/photo-1580481077148-52b34a66d035?auto=format&fit=crop&w=500&q=80" alt="Aeron Chair" loading="lazy" />
-        </div>
-        <div class="setup-card-name">Aeron Chair</div>
-        <div class="setup-card-brand">Herman Miller &middot; Ergonomics</div>
-      </a>
-
-      <a href="https://www.apple.com/studio-display/" target="_blank" rel="noopener" class="setup-card" title="View Studio Display 27″">
-        <span class="setup-hover-pill">Visit <span class="shahi-arrow">&nearr;</span></span>
-        <div class="setup-img-wrap">
-          <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=80" alt="Studio Display 27″" loading="lazy" />
-        </div>
-        <div class="setup-card-name">Studio Display 27″</div>
-        <div class="setup-card-brand">Apple &middot; Display</div>
-      </a>
-
-      <a href="https://www.apple.com/airpods-max/" target="_blank" rel="noopener" class="setup-card" title="View AirPods Max">
-        <span class="setup-hover-pill">Visit <span class="shahi-arrow">&nearr;</span></span>
-        <div class="setup-img-wrap">
-          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80" alt="AirPods Max" loading="lazy" />
-        </div>
-        <div class="setup-card-name">AirPods Max</div>
-        <div class="setup-card-brand">Apple &middot; Audio</div>
-      </a>
-
-      <a href="https://www.logitech.com/en-us/products/mice/mx-master-3s.html" target="_blank" rel="noopener" class="setup-card" title="View MX Master 3S">
-        <span class="setup-hover-pill">Visit <span class="shahi-arrow">&nearr;</span></span>
-        <div class="setup-img-wrap">
-          <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=500&q=80" alt="MX Master 3S" loading="lazy" />
-        </div>
-        <div class="setup-card-name">MX Master 3S</div>
-        <div class="setup-card-brand">Logitech &middot; Peripherals</div>
-      </a>
-
-      <a href="https://www.apple.com/macbook-pro/" target="_blank" rel="noopener" class="setup-card" title="View MacBook Pro 16″ M3 Max">
-        <span class="setup-hover-pill">Visit <span class="shahi-arrow">&nearr;</span></span>
-        <div class="setup-img-wrap">
-          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" alt="MacBook Pro 16″ M3 Max" loading="lazy" />
-        </div>
-        <div class="setup-card-name">MacBook Pro 16″ M3 Max</div>
-        <div class="setup-card-brand">Apple &middot; Workstation</div>
-      </a>
-
-      <a href="https://teenage.engineering/products/op-1" target="_blank" rel="noopener" class="setup-card" title="View OP-1 Field Synthesizer">
-        <span class="setup-hover-pill">Visit <span class="shahi-arrow">&nearr;</span></span>
-        <div class="setup-img-wrap">
-          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=500&q=80" alt="OP-1 Field Synthesizer" loading="lazy" />
-        </div>
-        <div class="setup-card-name">OP-1 Field Synthesizer</div>
-        <div class="setup-card-brand">Teenage Engineering &middot; Audio & Industrial Design</div>
-      </a>
-
-      </div>
-    </div>
-
-    <!-- TAB 2: CURATED BOOKS (Matching shahimim.com/#resources) -->
-    <div id="tabBooks" class="res-tab-pane" style="display:none;">
-      <div style="margin-bottom:16px;">
-        <h3 style="font-size:18px; font-weight:600; color:var(--ink); margin:0;">Reading Shelf</h3>
-        <p style="font-size:13.5px; color:var(--ink-soft); margin:4px 0 0;">12+ foundational texts on software architecture, design craft, and cognitive ergonomics.</p>
-      </div>
-      <div class="resources-grid" id="resGrid">
-      <!-- RESOURCES_PLACEHOLDER_START -->
-      <article class="resource-card" data-category="Design Craft">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Design Craft</span>
-          <span class="resource-format-tag">Digital & Hardcover</span>
-        </div>
-        <h3 class="resource-title">Refactoring UI</h3>
-        <div class="resource-author">Adam Wathan & Steve Schoger</div>
-        <p class="resource-desc">The most pragmatic guide to designing clean, high-conversion interfaces from a developer and designer perspective.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Design with visual hierarchy and intentional spacing before decorative chrome.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/B08M3S6W8R" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Refactoring UI on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Product Strategy">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Product Strategy</span>
-          <span class="resource-format-tag">Classic Hardcover</span>
-        </div>
-        <h3 class="resource-title">The Design of Everyday Things</h3>
-        <div class="resource-author">Don Norman</div>
-        <p class="resource-desc">The definitive bible on cognitive ergonomics, affordances, signifiers, and designing products that humans intuitively understand.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> When users fail, it is not user error — it is faulty interface design.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/0465050654" target="_blank" rel="noopener" class="resource-amazon-btn" title="View The Design of Everyday Things on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Design Craft">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Design Craft</span>
-          <span class="resource-format-tag">Reference Book</span>
-        </div>
-        <h3 class="resource-title">The Elements of Typographic Style</h3>
-        <div class="resource-author">Robert Bringhurst</div>
-        <p class="resource-desc">Widely revered as the definitive text on typographic craft, rhythm, proportional scales, and the architecture of the printed page.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Typography exists to honor content and guide human comprehension.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/0881792128" target="_blank" rel="noopener" class="resource-amazon-btn" title="View The Elements of Typographic Style on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Systems & Tech">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Systems & Tech</span>
-          <span class="resource-format-tag">Technical Book</span>
-        </div>
-        <h3 class="resource-title">A Philosophy of Software Design</h3>
-        <div class="resource-author">John Ousterhout</div>
-        <p class="resource-desc">A masterclass on managing system complexity, modular interfaces, and why shallow modules ruin large systems.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Modules should be deep: simple interfaces hiding profound internal power.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/1732102201" target="_blank" rel="noopener" class="resource-amazon-btn" title="View A Philosophy of Software Design on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Design Craft">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Design Craft</span>
-          <span class="resource-format-tag">Visual Reference</span>
-        </div>
-        <h3 class="resource-title">Universal Principles of Design</h3>
-        <div class="resource-author">William Lidwell et al.</div>
-        <p class="resource-desc">An authoritative encyclopedia of 125 cognitive, perceptual, and structural laws governing human interaction.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Master Fitts' Law, Hick's Law, and progressive disclosure to reduce cognitive load.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/1592535879" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Universal Principles of Design on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Product Strategy">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Product Strategy</span>
-          <span class="resource-format-tag">Product Methodology</span>
-        </div>
-        <h3 class="resource-title">Shape Up</h3>
-        <div class="resource-author">Ryan Singer (Basecamp)</div>
-        <p class="resource-desc">A revolutionary framework for product teams: fixed time, variable scope, 6-week cycles, and building with shaped appetites.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Never start building until problems are shaped with clear boundaries.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/B081N4R3G9" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Shape Up on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Product Strategy">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Product Strategy</span>
-          <span class="resource-format-tag">Management Guide</span>
-        </div>
-        <h3 class="resource-title">Inspired: How to Create Tech Products</h3>
-        <div class="resource-author">Marty Cagan</div>
-        <p class="resource-desc">The gold standard for product discovery, continuous customer validation, and building empowered product teams.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Validate value, usability, feasibility, and viability before writing code.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/1119387507" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Inspired: How to Create Tech Products on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Systems & Tech">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Systems & Tech</span>
-          <span class="resource-format-tag">Engineering Architecture</span>
-        </div>
-        <h3 class="resource-title">Designing Data-Intensive Applications</h3>
-        <div class="resource-author">Martin Kleppmann</div>
-        <p class="resource-desc">The definitive exploration of storage engines, distributed consensus, data models, and scalable systems reliability.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> A designer who understands backend latency and data models designs 10x better products.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/1449373321" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Designing Data-Intensive Applications on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Design Craft">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Design Craft</span>
-          <span class="resource-format-tag">Classic Monograph</span>
-        </div>
-        <h3 class="resource-title">Grid Systems in Graphic Design</h3>
-        <div class="resource-author">Josef Müller-Brockmann</div>
-        <p class="resource-desc">The Swiss design masterwork outlining mathematical grid systems for layout, typography, and architectural coherence.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> The grid is a structural aid, not a straightjacket — it creates rhythm and order.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/3721201450" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Grid Systems in Graphic Design on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Mindset & Craft">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Mindset & Craft</span>
-          <span class="resource-format-tag">Illustrated Essay</span>
-        </div>
-        <h3 class="resource-title">Show Your Work!</h3>
-        <div class="resource-author">Austin Kleon</div>
-        <p class="resource-desc">A punchy guide to working in public, building a digital garden, and sharing your creative process openly.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Become a documentarian of what you do every day; generosity builds lasting influence.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/076117897X" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Show Your Work! on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Systems & Tech">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Systems & Tech</span>
-          <span class="resource-format-tag">Architectural Classic</span>
-        </div>
-        <h3 class="resource-title">A Pattern Language</h3>
-        <div class="resource-author">Christopher Alexander</div>
-        <p class="resource-desc">The seminal architectural philosophy that directly inspired object-oriented programming, design systems, and modular components.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Reusable patterns solve recurring spatial and informational tensions.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/0195019199" target="_blank" rel="noopener" class="resource-amazon-btn" title="View A Pattern Language on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-
-      <article class="resource-card" data-category="Mindset & Craft">
-        <div class="resource-card-header">
-          <span class="resource-cat-tag">Mindset & Craft</span>
-          <span class="resource-format-tag">Hardcover Memoir</span>
-        </div>
-        <h3 class="resource-title">Creativity, Inc.</h3>
-        <div class="resource-author">Ed Catmull & Amy Wallace</div>
-        <p class="resource-desc">The Pixar co-founder's masterclass on creative culture, candid feedback (Braintrust), and protecting early fragile ideas.</p>
-        <div class="resource-takeaway">
-          <strong>Key insight:</strong> Early drafts are never great; psychological safety allows teams to turn raw ideas into masterpieces.
-        </div>
-        <div class="resource-action-row">
-          <a href="https://www.amazon.com/dp/0812993015" target="_blank" rel="noopener" class="resource-amazon-btn" title="View Creativity, Inc. on Amazon">
-            <span>Get on Amazon</span>
-            <span class="arrow shahi-arrow">&nearr;</span>
-          </a>
-          <span class="resource-format-tag">Curated Read</span>
-        </div>
-      </article>
-      <!-- RESOURCES_PLACEHOLDER_END -->
-
-      </div>
-    </div>
-
-    <!-- TAB 3: DIGITAL GARDEN (Matching Image 5) -->
-    <div id="tabGarden" class="res-tab-pane" style="display:none;">
-      <div style="margin-bottom:16px;">
-        <h3 style="font-size:18px; font-weight:600; color:var(--ink); margin:0;">Digital Garden &amp; Notes</h3>
-        <p style="font-size:13.5px; color:var(--ink-soft); margin:4px 0 0;">Atomic essays on product thinking, design systems, and interface craft.</p>
-      </div>
-      <div class="garden-list">
-        <!-- GARDEN_LIST_PLACEHOLDER_START -->
-        <div class="garden-item" onclick="openGardenNote('g-1')" role="button" tabindex="0" aria-label="Read Is the design we practice worth saving?">
-          <div class="garden-left-meta">
-            <span class="garden-tag">Design Philosophy</span>
-            <span class="garden-date">26.05.26</span>
-          </div>
-          <div class="garden-main-body">
-            <h3 class="garden-title">Is the design we practice worth saving?</h3>
-            <p class="garden-snippet">Every think piece about restructuring design teams for AI starts with a false premise.</p>
-          </div>
-          <div class="garden-right-meta">
-            <span class="garden-read-time">6 min read</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </div>
-        </div>
-
-        <div class="garden-item" onclick="openGardenNote('g-2')" role="button" tabindex="0" aria-label="Read Stop adding confetti to your product">
-          <div class="garden-left-meta">
-            <span class="garden-tag">Product Craft</span>
-            <span class="garden-date">12.10.25</span>
-          </div>
-          <div class="garden-main-body">
-            <h3 class="garden-title">Stop adding confetti to your product</h3>
-            <p class="garden-snippet">We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti, sounds, or cosmetic polish over broken fundamentals.</p>
-          </div>
-          <div class="garden-right-meta">
-            <span class="garden-read-time">8 min read</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </div>
-        </div>
-
-        <div class="garden-item" onclick="openGardenNote('g-3')" role="button" tabindex="0" aria-label="Read The Illusion of Productivity">
-          <div class="garden-left-meta">
-            <span class="garden-tag">Product Strategy</span>
-            <span class="garden-date">19.04.26</span>
-          </div>
-          <div class="garden-main-body">
-            <h3 class="garden-title">The Illusion of Productivity</h3>
-            <p class="garden-snippet">I've been thinking about the tech industry lately. And why all of a sudden everyone is building.</p>
-          </div>
-          <div class="garden-right-meta">
-            <span class="garden-read-time">5 min read</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </div>
-        </div>
-
-        <div class="garden-item" onclick="openGardenNote('g-4')" role="button" tabindex="0" aria-label="Read The Engagement Paradox">
-          <div class="garden-left-meta">
-            <span class="garden-tag">UX Ethics</span>
-            <span class="garden-date">22.10.25</span>
-          </div>
-          <div class="garden-main-body">
-            <h3 class="garden-title">The Engagement Paradox</h3>
-            <p class="garden-snippet">Separating efficiency from effectiveness in user interaction models.</p>
-          </div>
-          <div class="garden-right-meta">
-            <span class="garden-read-time">4 min read</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </div>
-        </div>
-
-        <div class="garden-item" onclick="openGardenNote('g-5')" role="button" tabindex="0" aria-label="Read Dogfooding: You Can't Outsource Empathy">
-          <div class="garden-left-meta">
-            <span class="garden-tag">Design Craft</span>
-            <span class="garden-date">15.06.25</span>
-          </div>
-          <div class="garden-main-body">
-            <h3 class="garden-title">Dogfooding: You Can't Outsource Empathy</h3>
-            <p class="garden-snippet">User research shows what users say; using your own software shows where it actually hurts.</p>
-          </div>
-          <div class="garden-right-meta">
-            <span class="garden-read-time">3 min read</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </div>
-        </div>
-
-        <div class="garden-item" onclick="openGardenNote('g-6')" role="button" tabindex="0" aria-label="Read Interface Clarity Is Subtracted Decisions">
-          <div class="garden-left-meta">
-            <span class="garden-tag">Systems</span>
-            <span class="garden-date">12.04.25</span>
-          </div>
-          <div class="garden-main-body">
-            <h3 class="garden-title">Interface Clarity Is Subtracted Decisions</h3>
-            <p class="garden-snippet">Great software is not made of features added, but cognitive friction removed before the user notices.</p>
-          </div>
-          <div class="garden-right-meta">
-            <span class="garden-read-time">4 min read</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </div>
-        </div>
-        <!-- GARDEN_LIST_PLACEHOLDER_END -->
-      </div>
-    </div>
-
-  </div>
-</main>
-
-<footer class="site-footer" id="siteFooter">
-  <div class="wrap-wide">
-    <div class="footer-four-cols">
-      <div class="footer-col-item">
-        <span class="f-col-header">LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">SUBSTACK</span>
-        <a href="https://isumitrai.substack.com/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">EMAIL</span>
-        <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">X / TWITTER</span>
-        <a href="https://x.com/isumitrai" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-    </div>
-
-    <div class="footer-sub-meta">
-      <div>
-        <span>&copy; 2026 Sumit Rai &middot; Senior Product Designer &middot; 8+ yrs product, 12+ yrs craft</span>
-      </div>
-      <div>
-        <span class="live-dot"></span>
-        <span>New Delhi, India &middot; <strong id="liveClockText">--:-- -- IST</strong> &middot; Available for select roles</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Command + K Navigation Modal -->
-<div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
-  <div class="cmd-box">
-    <div class="cmd-header">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a destination or action..." autocomplete="off" />
-      <span class="cmd-esc">ESC</span>
-    </div>
-    <div class="cmd-list" id="cmdList">
-      <a href="index.html" class="cmd-item">
-        <span class="item-left"><span>Home</span></span>
-        <span class="cmd-shortcut">H</span>
-      </a>
-      <a href="projects.html" class="cmd-item">
-        <span class="item-left"><span>Selected Work</span></span>
-        <span class="cmd-shortcut">W</span>
-      </a>
-      <a href="about.html" class="cmd-item">
-        <span class="item-left"><span>About Sumit</span></span>
-        <span class="cmd-shortcut">A</span>
-      </a>
-      <a href="resume.html" class="cmd-item">
-        <span class="item-left"><span>Resume &amp; Credentials</span></span>
-        <span class="cmd-shortcut">R</span>
-      </a>
-      <a href="resources.html" class="cmd-item">
-        <span class="item-left"><span>Resources &amp; Gear</span></span>
-        <span class="cmd-shortcut">B</span>
-      </a>
-      <a href="playground.html" class="cmd-item">
-        <span class="item-left"><span>Playground (Design &amp; Shop)</span></span>
-        <span class="cmd-shortcut">P</span>
-      </a>
-      <a href="contact.html" class="cmd-item">
-        <span class="item-left"><span>Contact</span></span>
-        <span class="cmd-shortcut">C</span>
-      </a>
-      <a href="assets/Sumit_Rai_Resume.pdf" download class="cmd-item">
-        <span class="item-left"><span>Download Resume PDF</span></span>
-        <span class="cmd-shortcut">PDF</span>
-      </a>
-      <div class="cmd-item" id="cmdToggleTheme">
-        <span class="item-left"><span>Toggle Dark / Light Mode</span></span>
-        <span class="cmd-shortcut">T</span>
-      </div>
-    </div>
-  </div>
+    <div class="contact-strip" data-contact-strip></div>
+  </main>
 </div>
 
-<!-- Garden Note Reader Modal -->
-<div class="garden-modal" id="gardenModal" role="dialog" aria-modal="true" aria-label="Digital Garden Note">
-  <div class="garden-modal-box">
-    <button class="garden-modal-close" onclick="closeGardenNote()" aria-label="Close note">&times;</button>
-    <div id="gardenModalBody"></div>
-  </div>
-</div>
 <script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const grid = document.getElementById('resGrid');
+  const titleEl = document.getElementById('resSectionTitle');
+  const countEl = document.getElementById('resSectionCount');
+  let data = { setup: [], books: [] };
 
-(function(){
-  /* ================================================================
-     CUSTOM CURSOR — Red square, shahimim.com inspired
-     Only active on devices with a fine pointer (mouse / trackpad)
-     ================================================================ */
-  const hasFineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  try {
+    const res = await fetch('./data/resources.json');
+    data = await res.json();
+  } catch (e) {}
 
-  if (hasFineMouse) {
-    const cursor = document.createElement('div');
-    cursor.id = 'custom-cursor';
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
+  const countSetup = document.getElementById('countSetup');
+  const countBooks = document.getElementById('countBooks');
+  if (countSetup) countSetup.textContent = (data.setup || []).length;
+  if (countBooks) countBooks.textContent = (data.books || []).length;
 
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let rafId = null;
+  function render(tab) {
+    const items = tab === 'books' ? (data.books || []) : (data.setup || []);
+    if (titleEl) titleEl.textContent = tab === 'books' ? 'Reading shelf' : 'My setup';
+    if (countEl) countEl.textContent = `${items.length} items`;
 
-    // Smooth spring-follow cursor
-    function animateCursor() {
-      // Spring coefficient: 0.10 = slow/smooth, 0.18 = snappier
-      cursorX += (mouseX - cursorX) * 0.14;
-      cursorY += (mouseY - cursorY) * 0.14;
-      cursor.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
-      rafId = requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.addEventListener('mousemove', function(e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.style.opacity = '1';
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', function() {
-      cursor.style.opacity = '0';
-    });
-
-    // Hover: enlarge on interactive elements
-    function addHover(selector) {
-      document.querySelectorAll(selector).forEach(function(el) {
-        el.addEventListener('mouseenter', function() {
-          cursor.classList.add('cursor-hover');
-          cursor.classList.remove('cursor-text', 'cursor-click');
-        });
-        el.addEventListener('mouseleave', function() {
-          cursor.classList.remove('cursor-hover', 'cursor-text', 'cursor-click');
-        });
-      });
-    }
-
-    addHover('a, button, [role="button"], .shahi-card, .shahi-media-card, .proj-card, .editorial-proj-card, .editorial-exp-card, .garden-item, .setup-card, .resource-card, .pg-card-rich, label, select');
-
-    // Text cursor on inputs
-    document.querySelectorAll('input, textarea, [contenteditable]').forEach(function(el) {
-      el.addEventListener('mouseenter', function() {
-        cursor.classList.add('cursor-text');
-        cursor.classList.remove('cursor-hover', 'cursor-click');
-      });
-      el.addEventListener('mouseleave', function() {
-        cursor.classList.remove('cursor-text', 'cursor-hover', 'cursor-click');
-      });
-    });
-
-    // Click flash
-    document.addEventListener('mousedown', function() {
-      cursor.classList.add('cursor-click');
-    });
-    document.addEventListener('mouseup', function() {
-      cursor.classList.remove('cursor-click');
-    });
+    grid.innerHTML = items.map((item) => {
+      const media = item.image
+        ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
+        : `<div class="res-typo-cover">${item.title}</div>`;
+      const sub = item.brand || item.author || item.category || '';
+      return `
+        <a href="${item.link || '#'}" target="_blank" rel="noopener" class="res-card">
+          <div class="res-card-square">${media}</div>
+          <div>
+            <h3 class="res-card-name">${item.title}</h3>
+            <span class="res-card-brand">${sub}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
   }
 
-  /* ================================================================
-     AUDIO ENGINE
-     ================================================================ */
-  const AudioEngine = {
-    enabled: true,
-    init() {
-      if (!this.ctx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) this.ctx = new AudioContext();
-      }
-    },
-    playTick(freq = 900, dur = 0.02) {
-      if (!this.enabled) return;
-      try {
-        this.init();
-        if (!this.ctx) return;
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + dur);
-      } catch(e){}
-    }
-  };
-
-  const soundBtn = document.getElementById('soundToggleBtn');
-  const soundIcon = document.getElementById('soundIcon');
-  const soundLabel = document.getElementById('soundLabel');
-  if (soundBtn) {
-    soundBtn.addEventListener('click', function(){
-      AudioEngine.enabled = !AudioEngine.enabled;
-      if (soundIcon) soundIcon.textContent = AudioEngine.enabled ? '🔊' : '🔇';
-      if (soundLabel) soundLabel.textContent = AudioEngine.enabled ? 'Sound' : 'Mute';
-      if (AudioEngine.enabled) AudioEngine.playTick(1000, 0.03);
-    });
-  }
-
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
-  const savedTheme = localStorage.getItem('folio_theme') || 'light';
-  htmlEl.setAttribute('data-theme', savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    });
-  }
-
-  const menuToggle = document.getElementById('navMenuToggle');
-  const drawer = document.getElementById('mobileNavDrawer');
-  if (menuToggle && drawer) {
-    menuToggle.addEventListener('click', () => {
-      AudioEngine.playTick(750, 0.03);
-      const open = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !open);
-      drawer.setAttribute('aria-hidden', open);
-      drawer.classList.toggle('active', !open);
-    });
-  }
-
-  function updateDelhiClock() {
-    const el = document.getElementById('liveClockText');
-    if (!el) return;
-    try {
-      const now = new Date();
-      const options = {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      };
-      el.textContent = now.toLocaleTimeString('en-US', options) + ' IST';
-    } catch(e) {
-      el.textContent = '17:40 IST';
-    }
-  }
-  setInterval(updateDelhiClock, 1000);
-  updateDelhiClock();
-
-  const cmdModal = document.getElementById('cmdModal');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdTrigger = document.getElementById('cmdPaletteTrigger');
-
-  function openCmd() {
-    AudioEngine.playTick(950, 0.03);
-    if (cmdModal) {
-      cmdModal.classList.add('active');
-      if (cmdInput) {
-        cmdInput.value = '';
-        cmdInput.focus();
-      }
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeCmd() {
-    if (cmdModal) {
-      cmdModal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-
-  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
-  if (cmdModal) {
-    cmdModal.addEventListener('click', (e) => {
-      if (e.target === cmdModal) closeCmd();
-    });
-  }
-
-  window.openGardenNote = function(noteId) {
-    const note = (window.GARDEN_DATA || []).find(n => n.id === noteId);
-    if (!note) return;
-    const body = document.getElementById('gardenModalBody');
-    const modal = document.getElementById('gardenModal');
-    if (!body || !modal) return;
-    body.innerHTML = `
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
-        <span class="garden-tag">${note.topic}</span>
-        <span class="garden-date">${note.date} &middot; ${note.read}</span>
-      </div>
-      <h2 style="font-size:24px; font-weight:700; letter-spacing:-0.025em; margin-bottom:20px; line-height:1.25; color:var(--ink);">${note.title}</h2>
-      <div style="font-size:15px; line-height:1.7; color:var(--ink-soft);">${note.content}</div>
-      <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <span style="font-size:12px; color:var(--ink-muted); font-family:var(--font-mono);">From Sumit Rai's Digital Garden</span>
-      </div>
-    `;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    AudioEngine.playTick(880, 0.03);
-  };
-
-  window.closeGardenNote = function() {
-    const modal = document.getElementById('gardenModal');
-    if (modal) modal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  document.addEventListener('keydown', function(e){
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdModal && cmdModal.classList.contains('active')) closeCmd();
-      else openCmd();
-      return;
-    }
-
-    if (e.key === 'Escape') {
-      const gModal = document.getElementById('gardenModal');
-      if (gModal && gModal.classList.contains('active')) {
-        closeGardenNote();
-        return;
-      }
-      if (cmdModal && cmdModal.classList.contains('active')) {
-        closeCmd();
-        return;
-      }
-      const curPage = document.body.dataset.page;
-      if (curPage && curPage !== 'index') {
-        AudioEngine.playTick(820, 0.03);
-        window.location.href = 'index.html';
-        return;
-      }
-    }
-
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-    const key = e.key.toLowerCase();
-    if (key === 'w') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'projects.html';
-    } else if (key === 'a') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'about.html';
-    } else if (key === 'r') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resume.html';
-    } else if (key === 'b') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resources.html';
-    } else if (key === 'p') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'playground.html';
-    } else if (key === 'c') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'contact.html';
-    } else if (key === 't') {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    }
-  });
-})();
-
-
-  window.GARDEN_DATA = [{"id":"g-1","title":"Is the design we practice worth saving?","topic":"Design Philosophy","date":"26.05.26","read":"6 min read","hook":"Every think piece about restructuring design teams for AI starts with a false premise.","content":"<p>Every think piece about restructuring design teams for AI starts with a false premise: that the value of a designer was in generating production variants. In reality, the craft of product design has always been about reduction, taste, and resolving human friction before a line of code is written.</p><p>As generative models make code and UI assets infinitely cheap, the scarcity shifts to judgment: knowing what <em>not</em> to build. The design we practice is worth saving only if we elevate from component assemblers to systems architects with a moral compass for human attention.</p>"},{"id":"g-2","title":"Stop adding confetti to your product","topic":"Product Craft","date":"12.10.25","read":"8 min read","hook":"We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti, sounds, or cosmetic polish over broken fundamentals.","content":"<p>We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti animations, synthetic sounds, or celebratory illustrations over broken fundamentals.</p><p>Real delight in software is not a celebratory illustration after jumping through six confusing hurdles. Real delight is an application that loads instantaneously, remembers my context, anticipates my next move, and lets me finish my job in 15 seconds without making me think.</p><p><strong>Principle:</strong> Solve reliability, speed, and cognitive clarity first. Never use confetti to compensate for friction.</p>"},{"id":"g-3","title":"The Illusion of Productivity","topic":"Product Strategy","date":"19.04.26","read":"5 min read","hook":"I've been thinking about the tech industry lately. And why all of a sudden everyone is building.","content":"<p>In high-growth tech teams, busyness is routinely conflated with progress. Velocity charts tick upward, PRs merge daily, and design files fill up with dozens of polished flows. Yet, month after month, customer churn remains stagnant.</p><p>True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome. When teams optimize for output rather than outcome, they build complex software that solves imaginary problems at extraordinary speed.</p>"},{"id":"g-4","title":"The Engagement Paradox","topic":"UX Ethics","date":"22.10.25","read":"4 min read","hook":"Separating efficiency from effectiveness in user interaction models.","content":"<p>When a product team measures health exclusively through session duration and daily opens, the user experience invariably deteriorates. Notifications become urgent, red badges proliferate, and algorithmic feeds hijack attention.</p><p>Great software respects human attention. It enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way so they can return to their real lives.</p>"},{"id":"g-5","title":"Dogfooding: You Can't Outsource Empathy","topic":"Design Craft","date":"15.06.25","read":"3 min read","hook":"User research shows what users say; using your own software shows where it actually hurts.","content":"<p>To understand software at an instinctual level, designers must live inside their own systems under genuine pressure. Experience the exact latency, broken edge states, and clunky form fields that real users endure every day.</p>"},{"id":"g-6","title":"Interface Clarity Is Subtracted Decisions","topic":"Systems","date":"12.04.25","read":"4 min read","hook":"Great software is not made of features added, but cognitive friction removed before the user notices.","content":"<p>Every redundant configuration dropdown and modal toggle is an outsourced decision. Make the interface feel intuitive by solving complexity internally rather than offloading it to the user.</p>"}];
-
-  const tabBtns = document.querySelectorAll('#resFilterRow .filter-btn');
-  const tabSetup = document.getElementById('tabSetup');
-  const tabBooks = document.getElementById('tabBooks');
-  const tabGarden = document.getElementById('tabGarden');
-
-  function showTab(tabName) {
-    tabBtns.forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
-    });
-    if (tabSetup) tabSetup.style.display = tabName === 'setup' ? 'block' : 'none';
-    if (tabBooks) tabBooks.style.display = tabName === 'books' ? 'block' : 'none';
-    if (tabGarden) tabGarden.style.display = tabName === 'garden' ? 'block' : 'none';
-  }
-
-  tabBtns.forEach(btn => {
+  document.querySelectorAll('.res-tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      showTab(btn.dataset.tab);
+      document.querySelectorAll('.res-tab-btn').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      render(btn.dataset.tab);
     });
   });
 
-  if (window.location.hash === '#garden') {
-    showTab('garden');
-  } else if (window.location.hash === '#books') {
-    showTab('books');
-  }
-
+  render('setup');
+});
 </script>
 </body>
 </html>

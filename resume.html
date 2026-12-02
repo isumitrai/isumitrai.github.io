@@ -1,638 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Resume — Sumit Rai</title>
-  <meta name="description" content="Sumit Rai — Senior Product Designer with 8+ years product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms." />
-  <meta name="author" content="Sumit Rai" />
+  <meta name="description" content="Resume of Sumit Rai — Senior Product Designer | UX Designer, New Delhi, India." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
+  <script src="./js/site.js" defer></script>
 </head>
 <body data-page="resume">
 
-<header class="inner-page-header">
-  <div class="wrap-wide inner-header-row">
-    <a href="index.html" class="inner-back-btn" title="Back to Home [Esc]">
-      <span class="back-arrow">&larr;</span>
-      <span class="back-text">Back</span>
-      <span class="nav-key">[Esc]</span>
+<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span>[T]</span>
+</button>
+
+<div class="inner-shell">
+  <aside class="inner-sidebar">
+    <a href="index.html" class="back-pill" title="Back to Home [Esc]">
+      <span aria-hidden="true">&larr;</span>
+      <span>Back</span>
     </a>
 
-    <div class="inner-right-actions">
-      <button class="nav-action-pill" id="soundToggleBtn" aria-label="Toggle haptic sounds" title="Toggle audio feedback">
-        <span id="soundIcon">🔊</span>
-      </button>
-      <button class="nav-action-pill" id="cmdPaletteTrigger" aria-label="Quick navigation (Cmd+K)" title="Quick Command Palette (Cmd+K)">
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle-inline" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <div class="sidebar-preview-card">
+      <div class="sidebar-preview-thumb">[CV] RESUME</div>
+    </div>
+
+    <div class="sidebar-title-row">
+      <span class="sidebar-shortcut-label">[CV] Resume</span>
+      <h1 class="sidebar-page-title">Sumit Rai</h1>
+    </div>
+
+    <p class="sidebar-desc">
+      Senior Product Designer | UX Designer &middot; Delhi, India &middot; Available to join immediately.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="assets/Sumit_Rai_Resume.pdf" download class="back-pill" style="background: var(--accent); color: #111111; border-color: var(--accent); font-weight: 600;">
+        Download resume (PDF) &darr;
+      </a>
+      <button type="button" id="downloadWordBtn" class="back-pill">
+        Download resume (Word) &darr;
       </button>
     </div>
-  </div>
-</header>
+  </aside>
 
-<main class="page-body">
-  <div class="wrap-wide">
-    
-                            <div class="resume-view-wrap">
-      <div class="resume-top-bar">
-        <div>
-          <span class="eyebrow"><span class="dot"></span> Curriculum Vitae</span>
-          <h1>Sumit Rai</h1>
-          <p class="resume-subhead">8+ years product design • 12+ years design craft • New Delhi, India</p>
-        </div>
-        <div class="resume-actions" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <a href="assets/Sumit_Rai_Resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
-            <span>View PDF</span>
-            <span class="shahi-arrow">&nearr;</span>
-          </a>
-          <a href="assets/Sumit_Rai_Resume.pdf" download class="btn btn-primary">
-            <span>Download PDF</span>
-            <span class="shahi-arrow">&darr;</span>
-          </a>
-        </div>
-      </div>
+  <main class="inner-main" id="resumeContent">
+    <div class="offer-stack">
 
-      <div class="resume-section-block">
-        <h2 class="resume-sec-title">Professional Summary</h2>
-        <p style="font-size: 15px; line-height: 1.7; color: var(--ink-soft); max-width: 780px; margin: 0;">
-          Senior Product Designer with 8+ years of product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms. Focused on product strategy, user experience, interaction design, visual design systems, and building thoughtful digital experiences.
+      <!-- Summary -->
+      <section class="offer-card" style="padding: 24px;">
+        <div class="offer-card-top" style="padding: 0 0 12px;">
+          <span class="offer-audience">SUMMARY</span>
+          <span class="offer-number">01</span>
+        </div>
+        <p style="font-size: 15.5px; line-height: 1.7; color: var(--ink-soft);">
+          Senior Product Designer with 10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps. Designed and launched FactApp (AI-powered education platform for JEE students), led product design across 7+ products at Edfora Infotech, and mentored an 8-member team. Uses ChatGPT and the OpenAI API in design workflows.
         </p>
-      </div>
+      </section>
 
-      <div class="resume-section-block">
-        <h2 class="resume-sec-title">Professional Experience (Career Timeline)</h2>
-        <div class="resume-entry" data-id="raimage-design">
-          <div class="entry-header">
-            <div>
-              <h3 class="entry-role">Founding Designer</h3>
-              <div class="entry-org">Raimage Design &middot; Founding</div>
-            </div>
-            <span class="entry-date">April 2025 – Present</span>
-          </div>
-          <p class="entry-desc">Founded and lead an independent design studio delivering brand identity, packaging, UI/UX, and digital design for clients across India and globally.</p>
-          
-          <ul class="entry-highlights" style="margin: 8px 0 0 18px; padding: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;">
-            <li>Built Raimage Design from zero to an active studio practice</li>
-            <li>Led end-to-end branding, packaging, and product design engagements</li>
-            <li>Shipped AI-augmented design workflows for faster, higher-quality output</li>
-          </ul>
+      <!-- Experience -->
+      <section class="offer-card" style="padding: 24px;">
+        <div class="offer-card-top" style="padding: 0 0 16px;">
+          <span class="offer-audience">EXPERIENCE</span>
+          <span class="offer-number">02</span>
         </div>
 
-        <div class="resume-entry" data-id="edfora">
-          <div class="entry-header">
-            <div>
-              <h3 class="entry-role">Senior Product Designer</h3>
-              <div class="entry-org">Edfora Infotech Pvt Ltd &middot; Full-Time</div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
+            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <strong style="font-size: 16px; color: var(--ink);">Founding Designer &mdash; Raimage Design</strong>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--accent);">Apr 2025 – Present</span>
             </div>
-            <span class="entry-date">March 2023 – April 2025</span>
+            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Independent design studio delivering product design, brand identity, and AI-augmented workflows.</p>
           </div>
-          <p class="entry-desc">Led product design across EdTech platforms, owning end-to-end UX from research and wireframing through production handoff.</p>
-          
-          <ul class="entry-highlights" style="margin: 8px 0 0 18px; padding: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;">
-            <li>Owned design for the FactApp AI-powered education platform</li>
-            <li>Established design system and component library for the product team</li>
-            <li>Collaborated closely with engineering and product leadership</li>
-          </ul>
-        </div>
 
-        <div class="resume-entry" data-id="matra-product">
-          <div class="entry-header">
-            <div>
-              <h3 class="entry-role">Product Designer</h3>
-              <div class="entry-org">Matra Design Thinking & AI &middot; Full-Time</div>
+          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
+            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <strong style="font-size: 16px; color: var(--ink);">Senior Product Designer &mdash; Edfora Infotech</strong>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Mar 2023 – Apr 2025</span>
             </div>
-            <span class="entry-date">April 2022 – February 2023</span>
+            <ul class="offer-bullets" style="margin-top: 8px;">
+              <li>Led product design across 7+ products and mentored an 8-member team.</li>
+              <li>Designed and launched FactApp (AI-powered education platform for JEE students), achieving 35% higher click-through.</li>
+              <li>Gamification drove 25% higher learning hours and 20% higher active usage; built a reusable design system.</li>
+            </ul>
           </div>
-          <p class="entry-desc">Designed end-to-end product experiences for SaaS and AI-powered tools, working in a cross-functional team environment.</p>
-          
-          <ul class="entry-highlights" style="margin: 8px 0 0 18px; padding: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;">
-            <li>Designed user flows, prototypes, and production UI for multiple SaaS products</li>
-            <li>Contributed to AI-first product thinking and experience design</li>
-          </ul>
-        </div>
 
-        <div class="resume-entry" data-id="matra-graphic">
-          <div class="entry-header">
-            <div>
-              <h3 class="entry-role">Graphic Designer (UI/UX)</h3>
-              <div class="entry-org">Matra Design Thinking & AI &middot; Full-Time</div>
+          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
+            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <strong style="font-size: 16px; color: var(--ink);">Product Designer &mdash; Matra Design Thinking &amp; AI</strong>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Apr 2022 – Feb 2023</span>
             </div>
-            <span class="entry-date">October 2021 – April 2022</span>
+            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Designed digital products and AI-first workflows for Modicare, Navtech, and Xalt.</p>
           </div>
-          <p class="entry-desc">Bridged graphic design and UI/UX, producing visual assets, interface screens, and brand collateral for digital products.</p>
-          
-          <ul class="entry-highlights" style="margin: 8px 0 0 18px; padding: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;">
-            <li>Created high-fidelity UI screens and design presentations</li>
-            <li>Collaborated on brand identity and marketing design projects</li>
-          </ul>
-        </div>
 
-        <div class="resume-entry" data-id="freelance">
-          <div class="entry-header">
-            <div>
-              <h3 class="entry-role">Product & Brand Designer</h3>
-              <div class="entry-org">Freelance &middot; Freelance</div>
+          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
+            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <strong style="font-size: 16px; color: var(--ink);">UI/UX Designer &mdash; Matra</strong>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Oct 2021 – Apr 2022</span>
             </div>
-            <span class="entry-date">March 2019 – October 2021</span>
+            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Interface design, visual systems, and high-fidelity product screens.</p>
           </div>
-          <p class="entry-desc">Worked independently with clients across brand identity, digital design, and early-stage product design projects.</p>
-          
-          <ul class="entry-highlights" style="margin: 8px 0 0 18px; padding: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;">
-            <li>Delivered branding, packaging, and UI projects for multiple clients</li>
-            <li>Built a strong design portfolio across diverse industries</li>
-          </ul>
-        </div>
-      </div>
 
-      <div class="resume-section-block">
-        <h2 class="resume-sec-title">Selected Projects</h2>
-        <div>
-          <div class="resume-entry" style="padding: 16px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 16px;">EduManage</h3>
-                <div class="entry-org">SaaS Educational CMS</div>
-              </div>
-              <a href="projects.html#edumanage" class="shahi-card-link" style="font-size: 12.5px; font-weight: 600; color: var(--accent);">View Case Study &rarr;</a>
-            </div>
-            <p class="entry-desc" style="margin-top: 6px;">Unified student, staff & institutional dashboard workflows.</p>
-          </div>
-          <div class="resume-entry" style="padding: 16px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 16px;">Quayo Basket</h3>
-                <div class="entry-org">Grocery App & Brand Identity</div>
-              </div>
-              <a href="projects.html#quayo" class="shahi-card-link" style="font-size: 12.5px; font-weight: 600; color: var(--accent);">View Case Study &rarr;</a>
-            </div>
-            <p class="entry-desc" style="margin-top: 6px;">Streamlined mobile grocery catalog, rapid cart & checkout UX.</p>
-          </div>
-          <div class="resume-entry" style="padding: 16px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 16px;">Musafir</h3>
-                <div class="entry-org">Travel Marketplace</div>
-              </div>
-              <a href="projects.html#musafir" class="shahi-card-link" style="font-size: 12.5px; font-weight: 600; color: var(--accent);">View Case Study &rarr;</a>
-            </div>
-            <p class="entry-desc" style="margin-top: 6px;">High-converting destination booking & itinerary discovery platform.</p>
-          </div>
-          <div class="resume-entry" style="padding: 16px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 16px;">Community</h3>
-                <div class="entry-org">Student Learning Hub</div>
-              </div>
-              <a href="projects.html#community" class="shahi-card-link" style="font-size: 12.5px; font-weight: 600; color: var(--accent);">View Case Study &rarr;</a>
-            </div>
-            <p class="entry-desc" style="margin-top: 6px;">Peer learning workflows, engagement channels & resource sharing.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="resume-section-block">
-        <h2 class="resume-sec-title">Core Competencies &amp; Toolkit</h2>
-        <div class="skills-grid-clean">
-          <div class="skill-group">
-            <h4>Product Design</h4>
-            <p>User Experience Strategy, Interaction Design, User Research, Journey Mapping, Information Architecture, Usability Testing</p>
-          </div>
-          <div class="skill-group">
-            <h4>Design Systems</h4>
-            <p>Design Tokens, Component Libraries, Multi-Brand Theming, WCAG AAA Accessibility, Figma Variants, Developer Handoff</p>
-          </div>
-          <div class="skill-group">
-            <h4>Technical & AI Craft</h4>
-            <p>AI-Augmented Workflows, Prompt Engineering, Rapid Prototyping, HTML5/CSS3, JavaScript, Tailwind, Git / GitHub</p>
-          </div>
-          <div class="skill-group">
-            <h4>Tools & Software</h4>
-            <p>Figma, FigJam, Framer, Webflow, Cursor, Adobe Illustrator, Adobe Photoshop, Midjourney</p>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 36px;">
-        <div class="resume-section-block" style="margin-top: 0;">
-          <h2 class="resume-sec-title">Education</h2>
           <div>
-          <div class="resume-entry" style="padding: 14px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 15px;">Bachelor of Fine Arts (Applied Art / Design)</h3>
-                <div class="entry-org">University / College of Art</div>
-              </div>
-              <span class="entry-date">Foundational Design Degree</span>
+            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <strong style="font-size: 16px; color: var(--ink);">Product &amp; Brand Designer &mdash; Freelance</strong>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Mar 2019 – Oct 2021</span>
             </div>
-          </div>
+            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Delivered 80+ watch concepts and brand systems contributing to a 47% sales increase.</p>
           </div>
         </div>
+      </section>
 
-        <div class="resume-section-block" style="margin-top: 0;">
-          <h2 class="resume-sec-title">Certifications &amp; Focus</h2>
-          <div>
-          <div class="resume-entry" style="padding: 14px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 15px;">Interaction Design & Human-Computer Interaction</h3>
-                <div class="entry-org">Specialized Training & Professional Practice</div>
-              </div>
-              <span class="entry-date">Professional</span>
-            </div>
-          </div>
-          <div class="resume-entry" style="padding: 14px 0; border-bottom: 1px solid var(--line);">
-            <div class="entry-header">
-              <div>
-                <h3 class="entry-role" style="font-size: 15px;">AI-Augmented Design Systems & Computational UX</h3>
-                <div class="entry-org">Independent Research & Studio Practice</div>
-              </div>
-              <span class="entry-date">Recent</span>
-            </div>
-          </div>
-          </div>
+      <!-- Skills -->
+      <section class="offer-card" style="padding: 24px;">
+        <div class="offer-card-top" style="padding: 0 0 12px;">
+          <span class="offer-audience">SKILLS &amp; TOOLS</span>
+          <span class="offer-number">03</span>
         </div>
-      </div>
+        <p style="font-size: 14.5px; line-height: 1.75; color: var(--ink-soft);">
+          Figma, Framer, Webflow, Adobe XD, Adobe CC, Design Systems, Prototyping, Product Strategy &amp; Discovery, UX/UI, Information Architecture, User Research, Usability Testing, Design Leadership, Jira, Notion, ChatGPT, OpenAI API.
+        </p>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section class="offer-card" style="padding: 24px;">
+        <div class="offer-card-top" style="padding: 0 0 12px;">
+          <span class="offer-audience">EDUCATION &amp; CERTIFICATIONS</span>
+          <span class="offer-number">04</span>
+        </div>
+        <ul class="offer-bullets">
+          <li><strong>Design &amp; Visual Communication</strong> &mdash; Maya Academy of Advanced Creativity (2016–2018)</li>
+          <li><strong>B.Com</strong> &mdash; Delhi University (2012–2016)</li>
+          <li><strong>Foundations of UX Design</strong> &mdash; Coursera (2025)</li>
+          <li><strong>Adobe Certified Associate (Photoshop &amp; Premiere Pro)</strong> &mdash; Adobe (2016–2017)</li>
+        </ul>
+      </section>
 
     </div>
-  </div>
-</main>
 
-<footer class="site-footer" id="siteFooter">
-  <div class="wrap-wide">
-    <div class="footer-four-cols">
-      <div class="footer-col-item">
-        <span class="f-col-header">LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">SUBSTACK</span>
-        <a href="https://isumitrai.substack.com/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">EMAIL</span>
-        <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">X / TWITTER</span>
-        <a href="https://x.com/isumitrai" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-    </div>
-
-    <div class="footer-sub-meta">
-      <div>
-        <span>&copy; 2026 Sumit Rai &middot; Senior Product Designer &middot; 8+ yrs product, 12+ yrs craft</span>
-      </div>
-      <div>
-        <span class="live-dot"></span>
-        <span>New Delhi, India &middot; <strong id="liveClockText">--:-- -- IST</strong> &middot; Available for select roles</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Command + K Navigation Modal -->
-<div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
-  <div class="cmd-box">
-    <div class="cmd-header">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a destination or action..." autocomplete="off" />
-      <span class="cmd-esc">ESC</span>
-    </div>
-    <div class="cmd-list" id="cmdList">
-      <a href="index.html" class="cmd-item">
-        <span class="item-left"><span>Home</span></span>
-        <span class="cmd-shortcut">H</span>
-      </a>
-      <a href="projects.html" class="cmd-item">
-        <span class="item-left"><span>Selected Work</span></span>
-        <span class="cmd-shortcut">W</span>
-      </a>
-      <a href="about.html" class="cmd-item">
-        <span class="item-left"><span>About Sumit</span></span>
-        <span class="cmd-shortcut">A</span>
-      </a>
-      <a href="resume.html" class="cmd-item">
-        <span class="item-left"><span>Resume &amp; Credentials</span></span>
-        <span class="cmd-shortcut">R</span>
-      </a>
-      <a href="resources.html" class="cmd-item">
-        <span class="item-left"><span>Resources &amp; Gear</span></span>
-        <span class="cmd-shortcut">B</span>
-      </a>
-      <a href="playground.html" class="cmd-item">
-        <span class="item-left"><span>Playground (Design &amp; Shop)</span></span>
-        <span class="cmd-shortcut">P</span>
-      </a>
-      <a href="contact.html" class="cmd-item">
-        <span class="item-left"><span>Contact</span></span>
-        <span class="cmd-shortcut">C</span>
-      </a>
-      <a href="assets/Sumit_Rai_Resume.pdf" download class="cmd-item">
-        <span class="item-left"><span>Download Resume PDF</span></span>
-        <span class="cmd-shortcut">PDF</span>
-      </a>
-      <div class="cmd-item" id="cmdToggleTheme">
-        <span class="item-left"><span>Toggle Dark / Light Mode</span></span>
-        <span class="cmd-shortcut">T</span>
-      </div>
-    </div>
-  </div>
+    <div class="contact-strip" data-contact-strip></div>
+  </main>
 </div>
 
-<!-- Garden Note Reader Modal -->
-<div class="garden-modal" id="gardenModal" role="dialog" aria-modal="true" aria-label="Digital Garden Note">
-  <div class="garden-modal-box">
-    <button class="garden-modal-close" onclick="closeGardenNote()" aria-label="Close note">&times;</button>
-    <div id="gardenModalBody"></div>
-  </div>
-</div>
 <script>
-
-(function(){
-  /* ================================================================
-     CUSTOM CURSOR — Red square, shahimim.com inspired
-     Only active on devices with a fine pointer (mouse / trackpad)
-     ================================================================ */
-  const hasFineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (hasFineMouse) {
-    const cursor = document.createElement('div');
-    cursor.id = 'custom-cursor';
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
-
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let rafId = null;
-
-    // Smooth spring-follow cursor
-    function animateCursor() {
-      // Spring coefficient: 0.10 = slow/smooth, 0.18 = snappier
-      cursorX += (mouseX - cursorX) * 0.14;
-      cursorY += (mouseY - cursorY) * 0.14;
-      cursor.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
-      rafId = requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.addEventListener('mousemove', function(e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.style.opacity = '1';
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', function() {
-      cursor.style.opacity = '0';
-    });
-
-    // Hover: enlarge on interactive elements
-    function addHover(selector) {
-      document.querySelectorAll(selector).forEach(function(el) {
-        el.addEventListener('mouseenter', function() {
-          cursor.classList.add('cursor-hover');
-          cursor.classList.remove('cursor-text', 'cursor-click');
-        });
-        el.addEventListener('mouseleave', function() {
-          cursor.classList.remove('cursor-hover', 'cursor-text', 'cursor-click');
-        });
-      });
-    }
-
-    addHover('a, button, [role="button"], .shahi-card, .shahi-media-card, .proj-card, .editorial-proj-card, .editorial-exp-card, .garden-item, .setup-card, .resource-card, .pg-card-rich, label, select');
-
-    // Text cursor on inputs
-    document.querySelectorAll('input, textarea, [contenteditable]').forEach(function(el) {
-      el.addEventListener('mouseenter', function() {
-        cursor.classList.add('cursor-text');
-        cursor.classList.remove('cursor-hover', 'cursor-click');
-      });
-      el.addEventListener('mouseleave', function() {
-        cursor.classList.remove('cursor-text', 'cursor-hover', 'cursor-click');
-      });
-    });
-
-    // Click flash
-    document.addEventListener('mousedown', function() {
-      cursor.classList.add('cursor-click');
-    });
-    document.addEventListener('mouseup', function() {
-      cursor.classList.remove('cursor-click');
-    });
-  }
-
-  /* ================================================================
-     AUDIO ENGINE
-     ================================================================ */
-  const AudioEngine = {
-    enabled: true,
-    init() {
-      if (!this.ctx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) this.ctx = new AudioContext();
-      }
-    },
-    playTick(freq = 900, dur = 0.02) {
-      if (!this.enabled) return;
-      try {
-        this.init();
-        if (!this.ctx) return;
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + dur);
-      } catch(e){}
-    }
-  };
-
-  const soundBtn = document.getElementById('soundToggleBtn');
-  const soundIcon = document.getElementById('soundIcon');
-  const soundLabel = document.getElementById('soundLabel');
-  if (soundBtn) {
-    soundBtn.addEventListener('click', function(){
-      AudioEngine.enabled = !AudioEngine.enabled;
-      if (soundIcon) soundIcon.textContent = AudioEngine.enabled ? '🔊' : '🔇';
-      if (soundLabel) soundLabel.textContent = AudioEngine.enabled ? 'Sound' : 'Mute';
-      if (AudioEngine.enabled) AudioEngine.playTick(1000, 0.03);
-    });
-  }
-
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
-  const savedTheme = localStorage.getItem('folio_theme') || 'light';
-  htmlEl.setAttribute('data-theme', savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    });
-  }
-
-  const menuToggle = document.getElementById('navMenuToggle');
-  const drawer = document.getElementById('mobileNavDrawer');
-  if (menuToggle && drawer) {
-    menuToggle.addEventListener('click', () => {
-      AudioEngine.playTick(750, 0.03);
-      const open = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !open);
-      drawer.setAttribute('aria-hidden', open);
-      drawer.classList.toggle('active', !open);
-    });
-  }
-
-  function updateDelhiClock() {
-    const el = document.getElementById('liveClockText');
-    if (!el) return;
-    try {
-      const now = new Date();
-      const options = {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      };
-      el.textContent = now.toLocaleTimeString('en-US', options) + ' IST';
-    } catch(e) {
-      el.textContent = '17:40 IST';
-    }
-  }
-  setInterval(updateDelhiClock, 1000);
-  updateDelhiClock();
-
-  const cmdModal = document.getElementById('cmdModal');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdTrigger = document.getElementById('cmdPaletteTrigger');
-
-  function openCmd() {
-    AudioEngine.playTick(950, 0.03);
-    if (cmdModal) {
-      cmdModal.classList.add('active');
-      if (cmdInput) {
-        cmdInput.value = '';
-        cmdInput.focus();
-      }
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeCmd() {
-    if (cmdModal) {
-      cmdModal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-
-  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
-  if (cmdModal) {
-    cmdModal.addEventListener('click', (e) => {
-      if (e.target === cmdModal) closeCmd();
-    });
-  }
-
-  window.openGardenNote = function(noteId) {
-    const note = (window.GARDEN_DATA || []).find(n => n.id === noteId);
-    if (!note) return;
-    const body = document.getElementById('gardenModalBody');
-    const modal = document.getElementById('gardenModal');
-    if (!body || !modal) return;
-    body.innerHTML = `
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
-        <span class="garden-tag">${note.topic}</span>
-        <span class="garden-date">${note.date} &middot; ${note.read}</span>
-      </div>
-      <h2 style="font-size:24px; font-weight:700; letter-spacing:-0.025em; margin-bottom:20px; line-height:1.25; color:var(--ink);">${note.title}</h2>
-      <div style="font-size:15px; line-height:1.7; color:var(--ink-soft);">${note.content}</div>
-      <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <span style="font-size:12px; color:var(--ink-muted); font-family:var(--font-mono);">From Sumit Rai's Digital Garden</span>
-      </div>
-    `;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    AudioEngine.playTick(880, 0.03);
-  };
-
-  window.closeGardenNote = function() {
-    const modal = document.getElementById('gardenModal');
-    if (modal) modal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  document.addEventListener('keydown', function(e){
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdModal && cmdModal.classList.contains('active')) closeCmd();
-      else openCmd();
-      return;
-    }
-
-    if (e.key === 'Escape') {
-      const gModal = document.getElementById('gardenModal');
-      if (gModal && gModal.classList.contains('active')) {
-        closeGardenNote();
-        return;
-      }
-      if (cmdModal && cmdModal.classList.contains('active')) {
-        closeCmd();
-        return;
-      }
-      const curPage = document.body.dataset.page;
-      if (curPage && curPage !== 'index') {
-        AudioEngine.playTick(820, 0.03);
-        window.location.href = 'index.html';
-        return;
-      }
-    }
-
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-    const key = e.key.toLowerCase();
-    if (key === 'w') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'projects.html';
-    } else if (key === 'a') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'about.html';
-    } else if (key === 'r') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resume.html';
-    } else if (key === 'b') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resources.html';
-    } else if (key === 'p') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'playground.html';
-    } else if (key === 'c') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'contact.html';
-    } else if (key === 't') {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    }
-  });
-})();
-
+document.getElementById('downloadWordBtn')?.addEventListener('click', () => {
+  const content = document.getElementById('resumeContent')?.innerText || '';
+  const html = `<html><head><meta charset="utf-8"><title>Sumit Rai Resume</title></head><body><h1>Sumit Rai — Senior Product Designer | UX Designer</h1><p>Delhi, India | sumitraiworks@gmail.com | +91 88003 60899</p><pre style="font-family:Arial,sans-serif;white-space:pre-wrap;">${content}</pre></body></html>`;
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Sumit_Rai_Resume.doc';
+  a.click();
+  URL.revokeObjectURL(url);
+});
 </script>
 </body>
 </html>

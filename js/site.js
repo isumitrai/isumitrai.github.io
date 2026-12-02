@@ -1,0 +1,266 @@
+/**
+ * SITE_CONFIG & Shared Editorial Components
+ * Single source of truth for contact details, navigation, keyboard shortcuts,
+ * theme toggle (dark-first), sidebar hydration, scissors intro, and note reader.
+ */
+window.SITE_CONFIG = {
+  name: 'Sumit Rai',
+  role: 'Senior Product Designer | UX Designer',
+  location: 'New Delhi, India',
+  availability: 'Available to join immediately',
+  email: 'sumitraiworks@gmail.com',
+  phone: '+91 88003 60899',
+  website: 'https://isumitrai.github.io',
+  handles: {
+    linkedin: { label: 'LinkedIn', value: 'linkedin.com/in/isumitrai', url: 'https://www.linkedin.com/in/isumitrai/' },
+    behance:  { label: 'Behance',  value: 'behance.net/isumitrai',     url: 'https://www.behance.net/isumitrai' },
+    substack: { label: 'Substack', value: 'substack.com/@isumitrai',   url: 'https://substack.com/@isumitrai' },
+    x:        { label: 'X / Twitter', value: 'x.com/isumitrai',        url: 'https://x.com/isumitrai' }
+  },
+  shortcuts: {
+    w: 'projects.html',
+    a: 'about.html',
+    g: 'garden.html',
+    b: 'writing.html',
+    s: 'work-with-me.html',
+    r: 'resources.html',
+    p: 'playground.html',
+    c: 'contact.html'
+  }
+};
+
+(function initSite() {
+  const html = document.documentElement;
+  const savedTheme = localStorage.getItem('folio_theme') || 'dark';
+  html.setAttribute('data-theme', savedTheme);
+
+  /* Theme Toggle */
+  function toggleTheme() {
+    const cur = html.getAttribute('data-theme') || 'dark';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('folio_theme', next);
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(next === 'light'));
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    /* Mount Theme Toggle listeners */
+    document.querySelectorAll('[data-theme-toggle], #themeToggle').forEach((btn) => {
+      btn.addEventListener('click', toggleTheme);
+    });
+
+    /* Hydrate ContactStrip containers if present */
+    document.querySelectorAll('[data-contact-strip]').forEach((el) => {
+      const cfg = window.SITE_CONFIG;
+      el.innerHTML = `
+        <a href="${cfg.handles.linkedin.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+          <span class="cs-label">LINKEDIN</span>
+          <span class="cs-val">isumitrai <span>&nearr;</span></span>
+        </a>
+        <a href="${cfg.handles.behance.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+          <span class="cs-label">BEHANCE</span>
+          <span class="cs-val">isumitrai <span>&nearr;</span></span>
+        </a>
+        <a href="${cfg.handles.substack.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+          <span class="cs-label">SUBSTACK</span>
+          <span class="cs-val">@isumitrai <span>&nearr;</span></span>
+        </a>
+        <a href="mailto:${cfg.email}" class="contact-strip-cell">
+          <span class="cs-label">EMAIL</span>
+          <span class="cs-val">${cfg.email} <span>&nearr;</span></span>
+        </a>
+      `;
+    });
+
+    /* Scissors Intro Interaction (Home & About) */
+    document.querySelectorAll('[data-scissors-root]').forEach((root) => {
+      const trigger = root.querySelector('[data-scissors-trigger]');
+      const foldBack = root.querySelector('[data-scissors-fold]');
+      const extra = root.querySelector('[data-scissors-extra]');
+      if (!trigger || !extra) return;
+
+      const setExpanded = (open) => {
+        trigger.setAttribute('aria-expanded', String(open));
+        root.classList.toggle('is-unfolded', open);
+        extra.hidden = !open;
+        if (!open) trigger.focus();
+      };
+
+      trigger.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        setExpanded(!isOpen);
+      });
+
+      if (foldBack) {
+        foldBack.addEventListener('click', () => setExpanded(false));
+      }
+    });
+
+    /* Optional Accessible Coral Square Cursor (Toggleable) */
+    const hasFineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cursorDisabled = localStorage.getItem('folio_cursor') === 'off';
+
+    if (hasFineMouse && !reducedMotion) {
+      const marker = document.createElement('div');
+      marker.className = 'coral-cursor-marker';
+      marker.setAttribute('aria-hidden', 'true');
+      if (cursorDisabled) marker.style.display = 'none';
+      document.body.appendChild(marker);
+
+      let mx = -100, my = -100, cx = -100, cy = -100;
+      let active = !cursorDisabled;
+
+      function loop() {
+        if (active) {
+          cx += (mx - cx) * 0.22;
+          cy += (my - cy) * 0.22;
+          marker.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      document.addEventListener('mousemove', (e) => {
+        mx = e.clientX + 10;
+        my = e.clientY + 10;
+        if (active) marker.style.opacity = '1';
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        marker.style.opacity = '0';
+      });
+
+      document.querySelectorAll('[data-cursor-toggle]').forEach((btn) => {
+        btn.textContent = active ? 'Marker: On' : 'Marker: Off';
+        btn.setAttribute('aria-pressed', String(active));
+        btn.addEventListener('click', () => {
+          active = !active;
+          localStorage.setItem('folio_cursor', active ? 'on' : 'off');
+          marker.style.display = active ? 'block' : 'none';
+          btn.textContent = active ? 'Marker: On' : 'Marker: Off';
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      });
+    }
+
+    /* Live Delhi Clock */
+    function updateClock() {
+      const el = document.getElementById('liveClockText');
+      if (!el) return;
+      try {
+        el.textContent = new Date().toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }) + ' IST';
+      } catch (e) {
+        el.textContent = 'IST';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    /* Copy Email Buttons */
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.SITE_CONFIG.email);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    });
+
+    /* Subtle Scroll Reveal */
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    if (!reducedMotion && 'IntersectionObserver' in window && reveals.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }
+  });
+
+  /* Command Palette & Global Keyboard Shortcuts */
+  document.addEventListener('keydown', (e) => {
+    const cmdModal = document.getElementById('cmdModal');
+    const gardenModal = document.getElementById('gardenModal');
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (cmdModal) {
+        e.preventDefault();
+        const open = cmdModal.classList.toggle('active');
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) cmdModal.querySelector('input')?.focus();
+      }
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      if (gardenModal && gardenModal.classList.contains('active')) {
+        window.closeGardenNote?.();
+        return;
+      }
+      if (cmdModal && cmdModal.classList.contains('active')) {
+        cmdModal.classList.remove('active');
+        document.body.style.overflow = '';
+        return;
+      }
+      if (document.body.dataset.page && document.body.dataset.page !== 'index') {
+        window.location.href = 'index.html';
+        return;
+      }
+    }
+
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    const key = e.key.toLowerCase();
+    if (key === 't') {
+      toggleTheme();
+      return;
+    }
+
+    const dest = window.SITE_CONFIG.shortcuts[key];
+    if (dest) {
+      window.location.href = dest;
+    }
+  });
+
+  /* Global Note / Article Reader Modal */
+  window.openGardenNote = function (noteId) {
+    const list = window.GARDEN_DATA || [];
+    const note = list.find((n) => n.id === noteId);
+    const modal = document.getElementById('gardenModal');
+    const body = document.getElementById('gardenModalBody');
+    if (!note || !modal || !body) return;
+
+    body.innerHTML = `
+      <div class="modal-meta-row">
+        <span class="mono-tag">${note.topic || note.category || 'Note'}</span>
+        <span class="mono-muted">${note.date || ''} ${note.read ? '&middot; ' + note.read : ''}</span>
+      </div>
+      <h2 class="modal-title">${note.title}</h2>
+      <div class="modal-prose">${note.content || '<p>[WRITE YOUR OWN]</p>'}</div>
+    `;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeGardenNote = function () {
+    const modal = document.getElementById('gardenModal');
+    if (modal) modal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+})();

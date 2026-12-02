@@ -1,1049 +1,238 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sumit Rai — Senior Product Designer | AI Builder</title>
-  <meta name="description" content="Sumit Rai — Senior Product Designer with 8+ years product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms." />
+  <title>Sumit Rai — Senior Product Designer | UX Designer</title>
+  <meta name="description" content="Sumit Rai — Senior Product Designer with 10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, and consumer apps." />
   <meta name="author" content="Sumit Rai" />
+  <meta property="og:title" content="Sumit Rai — Senior Product Designer | UX Designer" />
+  <meta property="og:description" content="Senior Product Designer based in New Delhi, India. Founding Designer at Raimage Design; previously Senior Product Designer at Edfora Infotech (FactApp)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://isumitrai.github.io/" />
+  <meta property="og:image" content="https://isumitrai.github.io/assets/avatar.jpg" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
+  <script src="./js/site.js" defer></script>
 </head>
 <body data-page="index">
 
-<header class="nav-wrap" id="siteHeader">
-  <div class="nav-pill">
-    <div class="nav-logo-group">
-      <a href="index.html" class="nav-logo" title="Sumit Rai — Homepage">
-        <span class="sr-mark">SR</span>
-        <span>Sumit Rai</span>
-      </a>
-    </div>
-
-    <nav class="nav-tabs" id="navTabs" aria-label="Main Navigation">
-      <a href="projects.html">Work <span class="nav-key">[W]</span></a>
-      <a href="about.html">About <span class="nav-key">[A]</span></a>
-      <a href="playground.html">Playground <span class="nav-key">[P]</span></a>
-      <a href="contact.html">Contact <span class="nav-key">[C]</span></a>
-    </nav>
-
-    <div class="nav-right-actions">
-      <button class="nav-action-pill" id="soundToggleBtn" aria-label="Toggle haptic sounds" title="Toggle audio feedback">
-        <span id="soundIcon">🔊</span>
-        <span id="soundLabel" class="sound-label-text">Sound</span>
-      </button>
-      <button class="nav-action-pill" id="cmdPaletteTrigger" aria-label="Quick navigation (Cmd+K)" title="Quick Command Palette (Cmd+K)">
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="nav-menu-toggle" id="navMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile nav drawer -->
-  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
-    <nav class="mobile-nav-links">
-      <a href="index.html" class="active">Home <span class="nav-key">[Esc]</span></a>
-      <a href="projects.html">Work <span class="nav-key">[W]</span></a>
-      <a href="about.html">About <span class="nav-key">[A]</span></a>
-      <a href="playground.html">Playground <span class="nav-key">[P]</span></a>
-      <a href="contact.html">Contact <span class="nav-key">[C]</span></a>
-    </nav>
-  </div>
-</header>
-
-<button class="theme-toggle-floating" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
-  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<!-- Top-Right Theme Toggle -->
+<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span>[T]</span>
 </button>
 
-<main class="page-body">
-  <!-- Floating Section Index Rail (Desktop) -->
-  <nav class="section-rail" aria-label="Section index">
-    <a href="#top" class="rail-link is-active" data-section="top">01 Intro</a>
-    <a href="#work" class="rail-link" data-section="work">02 Work <span class="rail-key">[W]</span></a>
-    <a href="#approach" class="rail-link" data-section="approach">03 Craft <span class="rail-key">[H]</span></a>
-    <a href="#experience" class="rail-link" data-section="experience">04 Path <span class="rail-key">[E]</span></a>
-    <a href="#tools" class="rail-link" data-section="tools">05 Stack <span class="rail-key">[K]</span></a>
-    <a href="#bento" class="rail-link" data-section="bento">06 Notes <span class="rail-key">[B]</span></a>
-    <a href="#siteFooter" class="rail-link" data-section="siteFooter">07 Say Hi <span class="rail-key">[S]</span></a>
-  </nav>
+<main class="home-shell">
 
-  <div class="wrap-wide">
-    
-    <!-- SECTION 01 — HERO -->
-    <section class="hero-editorial reveal-on-scroll is-visible" id="top">
-      <div class="hero-top-row">
-        <img src="./assets/avatar.jpg" alt="Sumit Rai" class="hero-avatar" />
-        <div class="hero-status-meta">
-          <div class="hero-status-line">
-            <span class="live-dot"></span>
-            <span>New Delhi &middot; Available for select work</span>
-          </div>
-          <span class="hero-status-line">Senior Product Designer &middot; Raimage Design</span>
-        </div>
+  <!-- HERO + SCISSORS INTRO -->
+  <section class="reveal-on-scroll is-visible" aria-labelledby="home-heading">
+    <div class="home-intro-header">
+      <img src="./assets/avatar.jpg" alt="Sumit Rai" class="home-avatar-sq" width="54" height="54" />
+      <div class="home-intro-titles">
+        <h1 id="home-heading">Hey there, I'm Sumit</h1>
+        <p class="home-intro-subtitle">a senior product designer based in New Delhi</p>
       </div>
+    </div>
 
-      <h1 class="hero-greeting">
-        Hey there, I'm Sumit.
-      </h1>
-
-      <div class="hero-lens-bar" role="tablist" aria-label="Choose intro perspective">
-        <button type="button" class="hero-lens-btn is-active" role="tab" aria-selected="true" data-lens="default">For Everyone</button>
-        <button type="button" class="hero-lens-btn" role="tab" aria-selected="false" data-lens="founders">For Founders</button>
-        <button type="button" class="hero-lens-btn" role="tab" aria-selected="false" data-lens="teams">For Design Teams</button>
-      </div>
-
-      <p class="hero-intro" id="heroIntroText">
-        I'm a <span class="marker-highlight">senior product designer</span> who's spent 8+ years turning messy SaaS, AI, and EdTech problems into <span class="marker-highlight">calm software</span> &mdash; and yes, I still nudge buttons 1px to the left until they feel right.
+    <div data-scissors-root>
+      <p class="home-intro-body">
+        I'm a product designer with 10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, and consumer apps. Currently founding <span class="pill-mark pill-blue">Raimage Design</span>, previously led product design for <span class="pill-mark pill-amber">FactApp</span> across 7+ products at <span class="pill-mark pill-pink">Edfora Infotech</span>, and <span class="pill-mark pill-green">mentored an 8-member team</span>.
       </p>
 
-      <div class="cta-row" style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="#work" class="btn btn-primary">Selected work <span class="shortcut-badge">[W]</span></a>
-        <a href="#bento" class="btn btn-secondary">Writing <span class="shortcut-badge">[B]</span></a>
-        <a href="#siteFooter" class="btn btn-secondary">Contact <span class="shortcut-badge">[S]</span></a>
-      </div>
-    </section>
-
-    <!-- SECTION 02 — WORK I'M PROUD OF -->
-    <section class="home-work-section editorial-section reveal-on-scroll" id="work">
-      <div class="section-header-row">
-        <div class="section-title-wrap">
-          <span class="section-label-mono">Selected work <span class="shortcut-badge">[W]</span></span>
-          <h2>Work I'm Proud Of</h2>
-          <p>Digital products shaped across SaaS, EdTech, mobile apps, and marketplaces.</p>
-        </div>
-        <a href="projects.html" class="section-header-link">All Work <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-
-      <div class="proj-grid">
-        
-<!-- PROJECTS_PLACEHOLDER_START -->
-      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#edumanage'" role="button" tabindex="0" aria-label="View case study for EduManage">
-        <div class="proj-image">
-          <img src="./assets/proj_edumanage.png" alt="EduManage" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="entry-index">0016 &middot; SaaS Product • CMS</span>
-            <span class="entry-date">01.01.26</span>
-          </div>
-          <h3 class="proj-title">EduManage</h3>
-          <p class="proj-desc">A modern institution dashboard shaped around academic operations, content management, and day-to-day school workflows.</p>
-          <div class="proj-link-row">
-            <span class="proj-view-link">View Case Study <span class="shahi-arrow">&nearr;</span></span>
-            <div class="proj-tech-tags">
-              <span class="proj-tag">CMS</span><span class="proj-tag">Dashboard</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#quayo'" role="button" tabindex="0" aria-label="View case study for Quayo Basket">
-        <div class="proj-image">
-          <img src="./assets/proj_quayo.png" alt="Quayo Basket" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="entry-index">0015 &middot; Grocery App • Branding</span>
-            <span class="entry-date">01.01.26</span>
-          </div>
-          <h3 class="proj-title">Quayo Basket</h3>
-          <p class="proj-desc">A grocery mobile app paired with a brand identity system for a clearer, friendlier shopping and rapid checkout experience.</p>
-          <div class="proj-link-row">
-            <span class="proj-view-link">View Case Study <span class="shahi-arrow">&nearr;</span></span>
-            <div class="proj-tech-tags">
-              <span class="proj-tag">Mobile App</span><span class="proj-tag">UI/UX</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#musafir'" role="button" tabindex="0" aria-label="View case study for Musafir">
-        <div class="proj-image">
-          <img src="./assets/proj_musafir.png" alt="Musafir" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="entry-index">0014 &middot; Travel • Marketplace</span>
-            <span class="entry-date">01.01.26</span>
-          </div>
-          <h3 class="proj-title">Musafir</h3>
-          <p class="proj-desc">A travel marketplace landing page redesigned for stronger conversion paths, destination storytelling, and clearer decision‑making.</p>
-          <div class="proj-link-row">
-            <span class="proj-view-link">View Case Study <span class="shahi-arrow">&nearr;</span></span>
-            <div class="proj-tech-tags">
-              <span class="proj-tag">Travel</span><span class="proj-tag">Web Design</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-card reveal-on-scroll" onclick="window.location.href='projects.html#community'" role="button" tabindex="0" aria-label="View case study for Community">
-        <div class="proj-image">
-          <img src="./assets/proj_community.png" alt="Community" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="entry-index">0013 &middot; Community Platform • EdTech</span>
-            <span class="entry-date">01.01.26</span>
-          </div>
-          <h3 class="proj-title">Community</h3>
-          <p class="proj-desc">A student learning hub built around peer growth, shared course resources, and platform‑led learner engagement.</p>
-          <div class="proj-link-row">
-            <span class="proj-view-link">View Case Study <span class="shahi-arrow">&nearr;</span></span>
-            <div class="proj-tech-tags">
-              <span class="proj-tag">EdTech</span><span class="proj-tag">Platform</span>
-            </div>
-          </div>
-        </div>
-      </article>
-      <!-- PROJECTS_PLACEHOLDER_END -->
-      </div>
-    </section>
-
-    <!-- SECTION 03 — MY APPROACH -->
-    <section class="approach-section editorial-section reveal-on-scroll" id="approach">
-      <div class="approach-quote-box">
-        <span class="section-label-mono">How I work <span class="shortcut-badge">[H]</span></span>
-        <h2>&ldquo;Good design starts with understanding.&rdquo;</h2>
-        <p class="approach-lead">
-          I explore the problem, question assumptions, connect ideas and turn them into experiences that make sense for people and businesses.
-        </p>
-      </div>
-
-      <div class="approach-grid">
-        <div class="approach-card">
-          <span class="approach-num">01 / DISCOVER</span>
-          <h3>Explore &amp; Understand</h3>
-          <p>Dig into the core problem, understand business goals, and listen closely to user workflows before pushing pixels.</p>
-        </div>
-        <div class="approach-card">
-          <span class="approach-num">02 / CONNECT</span>
-          <h3>Question Assumptions</h3>
-          <p>Connect complex system architecture with human interaction, validating hypotheses with rapid prototypes.</p>
-        </div>
-        <div class="approach-card">
-          <span class="approach-num">03 / SHIP</span>
-          <h3>Ship with Purpose</h3>
-          <p>Build scalable design systems, partner tightly with engineering, and iterate toward measurable business clarity.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 04 — SELECTED EXPERIENCE (REVERSE CHRONOLOGICAL ORDER) -->
-    <section class="experience-section editorial-section reveal-on-scroll" id="experience">
-      <div class="section-header-row">
-        <div class="section-title-wrap">
-          <span class="section-label-mono">Experience <span class="shortcut-badge">[E]</span></span>
-          <h2>Selected Experience</h2>
-          <p>Proven track record of designing, shipping, and scaling products across key tech companies (latest first).</p>
-        </div>
-        <a href="resume.html" class="section-header-link">View Full Resume <span class="btn-key">[R]</span> <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-
-      <div class="timeline-clean">
-        
-        <div class="exp-flat-item">
-          <div class="exp-top">
-            <div>
-              <span class="exp-company">Raimage Design</span>
-              <div class="exp-role">Founding Designer</div>
-            </div>
-            <span class="exp-date">2025 — Present</span>
-          </div>
-          <p class="exp-desc">Directing visual design systems, AI-native interface explorations, hardware studies, and digital craft at Raimage Studio.</p>
-          <div class="exp-metrics">
-            <span class="metric-pill">Studio Art Prints & Goods</span> <span class="metric-pill">AI Developer HUD Prototypes</span> <span class="metric-pill">Hardware Concepts</span>
-          </div>
-        </div>
-
-        <div class="exp-flat-item">
-          <div class="exp-top">
-            <div>
-              <span class="exp-company">Edfora Infotech</span>
-              <div class="exp-role">Senior Product Designer</div>
-            </div>
-            <span class="exp-date">2023 — 2025</span>
-          </div>
-          <p class="exp-desc">Led product design for scaled learning platforms, student assessment dashboards, and cross-platform design token architecture.</p>
-          <div class="exp-metrics">
-            <span class="metric-pill">Design Tokens 2.0</span> <span class="metric-pill">Core Student Assessments</span> <span class="metric-pill">35% Faster Dev Handoff</span>
-          </div>
-        </div>
-
-        <div class="exp-flat-item">
-          <div class="exp-top">
-            <div>
-              <span class="exp-company">Design Matra</span>
-              <div class="exp-role">Product Designer</div>
-            </div>
-            <span class="exp-date">2021 — 2023</span>
-          </div>
-          <p class="exp-desc">Shaped digital products, mobile applications, and B2B SaaS workflows from early discovery through production launch.</p>
-          <div class="exp-metrics">
-            <span class="metric-pill">Zero-to-One MVPs</span> <span class="metric-pill">Interactive Prototypes</span> <span class="metric-pill">Modular UI Kits</span>
-          </div>
-        </div>
-
-        <div class="exp-flat-item">
-          <div class="exp-top">
-            <div>
-              <span class="exp-company">Kitaro Trading</span>
-              <div class="exp-role">Graphic Designer</div>
-            </div>
-            <span class="exp-date">2012 — 2021</span>
-          </div>
-          <p class="exp-desc">Mastered visual communication, typography, retail packaging, and commercial brand identity systems over 9 foundational years.</p>
-          <div class="exp-metrics">
-            <span class="metric-pill">12+ Years Total Craft</span> <span class="metric-pill">Brand Identity Systems</span> <span class="metric-pill">Packaging Design</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECTION 05 — SOFTWARE & DESIGN STACK -->
-    <section class="tools-section editorial-section reveal-on-scroll" id="tools">
-      <div class="section-header-row">
-        <div class="section-title-wrap">
-          <span class="section-label-mono">Toolkit <span class="shortcut-badge">[K]</span></span>
-          <h2>Software &amp; Design Stack</h2>
-          <p>My daily instruments for product strategy, UI design, generative prototyping, and code production.</p>
-        </div>
-      </div>
-      <div class="tools-grid-new">
-        
-        <div class="tool-tile-new" title="Figma">
-          <div class="tool-logo-wrap" style="background:#FFF1EE;">
-            <img src="https://cdn.simpleicons.org/figma" alt="Figma logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">Figma</span>
-          <span class="tool-sub">UI Design</span>
-        </div>
-
-        <div class="tool-tile-new" title="Claude">
-          <div class="tool-logo-wrap" style="background:#FDF3EF;">
-            <span class="tool-mono" style="color:#CC785C;">Cl</span>
-          </div>
-          <span class="tool-name">Claude</span>
-          <span class="tool-sub">AI Coding</span>
-        </div>
-
-        <div class="tool-tile-new" title="Gemini">
-          <div class="tool-logo-wrap" style="background:#EEF4FF;">
-            <span class="tool-mono" style="color:#4285F4;">G•</span>
-          </div>
-          <span class="tool-name">Gemini</span>
-          <span class="tool-sub">AI Research</span>
-        </div>
-
-        <div class="tool-tile-new" title="React">
-          <div class="tool-logo-wrap" style="background:#F0FAFE;">
-            <img src="https://cdn.simpleicons.org/react" alt="React logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">React</span>
-          <span class="tool-sub">Frontend</span>
-        </div>
-
-        <div class="tool-tile-new" title="TypeScript">
-          <div class="tool-logo-wrap" style="background:#EEF4FB;">
-            <img src="https://cdn.simpleicons.org/typescript" alt="TypeScript logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">TypeScript</span>
-          <span class="tool-sub">Language</span>
-        </div>
-
-        <div class="tool-tile-new" title="VS Code">
-          <div class="tool-logo-wrap" style="background:#EEF7FF;">
-            <img src="https://cdn.simpleicons.org/visualstudiocode" alt="VS Code logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">VS Code</span>
-          <span class="tool-sub">Editor</span>
-        </div>
-
-        <div class="tool-tile-new" title="Cursor">
-          <div class="tool-logo-wrap" style="background:#F5F5F5;">
-            <span class="tool-mono" style="color:#1A1A1A;">Cu</span>
-          </div>
-          <span class="tool-name">Cursor</span>
-          <span class="tool-sub">AI Editor</span>
-        </div>
-
-        <div class="tool-tile-new" title="Linear">
-          <div class="tool-logo-wrap" style="background:#F0F1FB;">
-            <img src="https://cdn.simpleicons.org/linear" alt="Linear logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">Linear</span>
-          <span class="tool-sub">Planning</span>
-        </div>
-
-        <div class="tool-tile-new" title="Git & GitHub">
-          <div class="tool-logo-wrap" style="background:#F5F5F5;">
-            <img src="https://cdn.simpleicons.org/github" alt="Git & GitHub logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">Git & GitHub</span>
-          <span class="tool-sub">Version Control</span>
-        </div>
-
-        <div class="tool-tile-new" title="Cinema 4D">
-          <div class="tool-logo-wrap" style="background:#EEF0F9;">
-            <img src="https://cdn.simpleicons.org/cinema4d" alt="Cinema 4D logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">Cinema 4D</span>
-          <span class="tool-sub">3D Design</span>
-        </div>
-
-        <div class="tool-tile-new" title="Tailwind CSS">
-          <div class="tool-logo-wrap" style="background:#F0FBFC;">
-            <img src="https://cdn.simpleicons.org/tailwindcss" alt="Tailwind CSS logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">Tailwind CSS</span>
-          <span class="tool-sub">Styling</span>
-        </div>
-
-        <div class="tool-tile-new" title="Notion">
-          <div class="tool-logo-wrap" style="background:#F5F5F5;">
-            <img src="https://cdn.simpleicons.org/notion" alt="Notion logo" loading="lazy" class="tool-logo-img" />
-          </div>
-          <span class="tool-name">Notion</span>
-          <span class="tool-sub">Docs & Notes</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECTION 06 — WRITING & MORE -->
-    <section class="bento-section editorial-section reveal-on-scroll" id="bento">
-      <div class="section-header-row">
-        <div class="section-title-wrap">
-          <span class="section-label-mono">Writing &amp; more <span class="shortcut-badge">[B]</span></span>
-          <h2>Notes, Essays &amp; Shelf</h2>
-        </div>
-        <a href="writing.html" class="section-header-link">All Writing <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="shahi-bento-grid">
-        <!-- Card 1: Media Card with pill (Top Left) -->
-        <a href="playground.html" class="shahi-media-card" aria-label="Bootstrapping Raimage Lab">
-          <img src="./assets/pg_002.jpg" alt="Bootstrapping a startup" loading="lazy" />
-          <span class="shahi-media-pill">Bootstrapping a startup</span>
-          <span class="shahi-card-key" style="color:#FFF;">W</span>
-        </a>
-
-        <!-- Card 2: Digital Garden with stacked index cards (Top Right) -->
-<!-- GARDEN_BENTO_START -->
-        <a href="resources.html#garden" class="shahi-card" aria-label="Digital Garden">
-          <span class="shahi-card-label">Digital Garden</span>
-          <div class="garden-preview-stack">
-            <div class="garden-preview-item">
-              <span class="garden-tag">Design Philosophy</span>
-              <span class="garden-date">26.05.26</span>
-            </div>
-            <h3 style="font-size:14px; font-weight:600; line-height:1.4; margin:8px 0 4px; color:var(--ink);">Is the design we practice worth saving?</h3>
-            <p style="font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin:0;">Every think piece about restructuring design teams for AI starts with a false premise.</p>
-            <div style="margin-top:12px; font-size:12px; color:var(--accent); font-weight:600;">6 notes &nearr;</div>
-          </div>
-          <span class="shahi-card-key">G</span>
-        </a>
-        <!-- GARDEN_BENTO_END -->
-
-        <!-- Card 3: Writing card with confetti line drawing (Middle, Span Full) -->
-        <a href="writing.html" class="shahi-card span-full" aria-label="Featured Articles & Perspectives">
-          <span class="shahi-card-label">Writing</span>
-          <div class="writing-card-flex">
-            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-soft); flex-shrink:0;">
-              <path d="M14 50 L28 42 L22 36 Z" fill="var(--surface-subtle)" stroke="currentColor"/>
-              <line x1="14" y1="50" x2="8" y2="56" stroke-dasharray="2 2"/>
-              <path d="M28 38 C34 30, 40 32, 48 20"/>
-              <path d="M24 34 C30 24, 38 22, 44 12"/>
-              <path d="M30 42 C38 40, 44 44, 54 36"/>
-              <circle cx="50" cy="16" r="1.5" fill="currentColor"/>
-              <circle cx="56" cy="26" r="1.5" fill="currentColor"/>
-              <circle cx="40" cy="10" r="1.5" fill="currentColor"/>
+      <div class="scissors-wrap">
+        <button type="button" class="scissors-divider-btn" data-scissors-trigger aria-expanded="false" aria-controls="home-about-unfolded">
+          <span class="scissors-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
             </svg>
-            <div class="writing-card-text">
-              <h3>Stop adding confetti to your product</h3>
-              <p>We talk about &ldquo;delight&rdquo; a lot in product meetings, but most of the time, it means adding confetti, sounds, or cosmetic polish over broken fundamentals.</p>
-              <div class="writing-card-meta">12.10.25 &middot; 8 min read &middot; Read Essay <span class="shahi-arrow">&rarr;</span></div>
-            </div>
-          </div>
-          <span class="shahi-card-key">V</span>
-        </a>
+          </span>
+          <span class="scissors-dashed-line" aria-hidden="true"></span>
+          <span class="scissors-hint">Cut to read more</span>
+        </button>
 
-        <!-- Card 4: Studio / Services (Bottom Left) — NOT the contact page -->
-        <a href="contact.html" class="shahi-card" aria-label="Work with Sumit Rai">
-          <span class="shahi-card-label">Studio</span>
-          <div class="contact-tier-preview">
-            <div>Advisory &amp; coaching</div>
-            <div class="highlight">Design mentorship</div>
-            <div>Talks &amp; panels</div>
-          </div>
-          <span class="shahi-card-key">S</span>
-        </a>
+        <div class="scissors-extra" id="home-about-unfolded" data-scissors-extra hidden>
+          <p>
+            Before Raimage Design<sup class="fn-ref">1</sup>, I spent two years at Edfora Infotech designing and launching FactApp<sup class="fn-ref">2</sup> — an AI-powered education platform for JEE students — where gamification drove 25% higher learning hours, 20% higher active usage, and 35% higher click-through alongside a reusable design system.
+          </p>
+          <p>
+            Earlier, at Matra Design Thinking &amp; AI, I shipped product experiences for Modicare, Navtech, and Xalt, after starting out as a freelance product and brand designer crafting 80+ watch concepts and brand systems that contributed to a 47% sales increase<sup class="fn-ref">3</sup>. Today I use ChatGPT and the OpenAI API directly inside my design workflows.
+          </p>
 
-        <!-- Card 5: Resources with colourful book spines (Bottom Right) -->
-        <a href="resources.html" class="shahi-card" aria-label="Resources &amp; Gear">
-          <span class="shahi-card-label">Resources</span>
-          <div>
-            <p style="font-size:13px; color:var(--ink-soft); margin:0;">Books worth reading, tools worth keeping.</p>
-            <div class="book-spines-row">
-              <div class="book-spine" style="height:36px; background:#D9381E;"></div>
-              <div class="book-spine" style="height:48px; background:#E5DFD3; border:1px solid #ccc;"></div>
-              <div class="book-spine" style="height:42px; background:#4B5842;"></div>
-              <div class="book-spine" style="height:52px; background:#1C352D;"></div>
-              <div class="book-spine" style="height:38px; background:#D0B084;"></div>
-              <div class="book-spine" style="height:46px; background:#E89635;"></div>
-              <div class="book-spine" style="height:40px; background:#F4C430;"></div>
-              <div class="book-spine" style="height:50px; background:#E5DFD3; border:1px solid #ccc;"></div>
-              <div class="book-spine" style="height:44px; background:#C9372C;"></div>
-              <div class="book-spine" style="height:38px; background:#BAC7A7;"></div>
-              <div class="book-spine" style="height:48px; background:#889E73;"></div>
-            </div>
-          </div>
-          <span class="shahi-card-key">R</span>
-        </a>
+          <ol class="footnotes-list">
+            <li>Raimage Design (Apr 2025 – Present): independent studio for product, brand, and AI-augmented design.</li>
+            <li>FactApp at Edfora Infotech (Mar 2023 – Apr 2025): also mentored an 8-member design team across 7+ products.</li>
+            <li>Freelance (Mar 2019 – Oct 2021): yes, 80+ watch concepts is as many dials as it sounds.</li>
+          </ol>
+
+          <button type="button" class="fold-back-btn" data-scissors-fold>Fold it back &uarr;</button>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </div>
+  <!-- BENTO TILES -->
+  <section class="home-bento" aria-label="Portfolio sections">
+
+    <!-- Tile 1: Featured Work [W] -->
+    <a href="projects.html" class="bento-tile span-2 reveal-on-scroll">
+      <div>
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">Featured Work</span>
+          <span class="bento-tile-key">[W]</span>
+        </div>
+        <h2 style="font-size: 20px; margin-bottom: 6px;">FactApp, Community, Quayo Basket, EduManage &amp; Musafir</h2>
+        <p style="font-size: 14px; color: var(--ink-soft);">Case studies across AI EdTech, SaaS dashboards, mobile grocery, and travel.</p>
+      </div>
+      <div class="bento-featured-media">
+        <img src="./assets/proj_community.png" alt="Featured product design work preview" loading="lazy" />
+      </div>
+    </a>
+
+    <!-- Tile 2: Digital Garden [G] (Fanned Note Stack) -->
+    <a href="garden.html" class="bento-tile reveal-on-scroll">
+      <div class="bento-tile-head">
+        <span class="bento-tile-label">Digital Garden</span>
+        <span class="bento-tile-key">[G]</span>
+      </div>
+      <div class="garden-fan-stack">
+        <div class="garden-fan-card">
+          <div class="garden-fan-meta">
+            <span class="serial">0006</span>
+            <span class="date">26.05.26</span>
+          </div>
+          <div style="font-size: 13.5px; font-weight: 600; color: var(--ink);">[WRITE YOUR OWN — Note 0006]</div>
+          <div style="font-size: 12px; color: var(--ink-muted); margin-top: 2px;">Short notes &amp; observations in progress.</div>
+        </div>
+        <div class="garden-fan-card">
+          <div class="garden-fan-meta">
+            <span class="serial">0004</span>
+            <span class="date">19.04.26</span>
+          </div>
+          <div style="font-size: 13.5px; font-weight: 600; color: var(--ink);">The Illusion of Productivity</div>
+          <div style="font-size: 12px; color: var(--ink-muted); margin-top: 2px;">Why output is often mistaken for outcome.</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Tile 3: Work With Me [S] -->
+    <a href="work-with-me.html" class="bento-tile reveal-on-scroll">
+      <div class="bento-tile-head">
+        <span class="bento-tile-label">Work With Me</span>
+        <span class="bento-tile-key">[S]</span>
+      </div>
+      <div>
+        <h2 style="font-size: 19px; margin-bottom: 8px;">Three ways we can work together</h2>
+        <p style="font-size: 14px; color: var(--ink-soft);">Available to join immediately for senior product design roles or select studio engagements.</p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-top: 16px;">View 01 / 02 / 03 &rarr;</div>
+    </a>
+
+    <!-- Tile 4: Resources [R] -->
+    <a href="resources.html" class="bento-tile reveal-on-scroll">
+      <div class="bento-tile-head">
+        <span class="bento-tile-label">Resources</span>
+        <span class="bento-tile-key">[R]</span>
+      </div>
+      <div>
+        <p style="font-size: 14px; color: var(--ink-soft); margin-bottom: 14px;">12 curated books &amp; 6 desk setup essentials.</p>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 48px;">
+          <span style="width: 12px; height: 34px; border-radius: 3px; background: var(--accent);"></span>
+          <span style="width: 14px; height: 46px; border-radius: 3px; background: var(--surface-subtle); border: 1px solid var(--line-strong);"></span>
+          <span style="width: 11px; height: 38px; border-radius: 3px; background: var(--ink-faint);"></span>
+          <span style="width: 14px; height: 44px; border-radius: 3px; background: var(--surface-subtle); border: 1px solid var(--line-strong);"></span>
+          <span style="width: 12px; height: 30px; border-radius: 3px; background: var(--ink-muted);"></span>
+          <span style="width: 13px; height: 42px; border-radius: 3px; background: var(--surface-subtle); border: 1px solid var(--line-strong);"></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Tile 5: Writing [B] -->
+    <a href="writing.html" class="bento-tile reveal-on-scroll">
+      <div class="bento-tile-head">
+        <span class="bento-tile-label">Writing</span>
+        <span class="bento-tile-key">[B]</span>
+      </div>
+      <div>
+        <h2 style="font-size: 18px; margin-bottom: 6px;">AI-augmented design is a mindset shift, not a tool swap</h2>
+        <p style="font-size: 13.5px; color: var(--ink-soft);">Essays on product craft, AI workflows, and five years of shipping digital products.</p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-top: 14px;">3 essays &rarr;</div>
+    </a>
+
+    <!-- Tile 6: Playground [P] -->
+    <a href="playground.html" class="bento-tile reveal-on-scroll">
+      <div class="bento-tile-head">
+        <span class="bento-tile-label">Playground</span>
+        <span class="bento-tile-key">[P]</span>
+      </div>
+      <div>
+        <h2 style="font-size: 18px; margin-bottom: 6px;">Experiments &amp; Studio Goods</h2>
+        <p style="font-size: 13.5px; color: var(--ink-soft);">AI terminal HUDs, watch concepts, hardware studies, and limited prints.</p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-top: 14px;">6 items &rarr;</div>
+    </a>
+
+    <!-- Tile 7: About [A] & Resume -->
+    <a href="resume.html" class="bento-tile reveal-on-scroll">
+      <div class="bento-tile-head">
+        <span class="bento-tile-label">Resume &amp; About</span>
+        <span class="bento-tile-key">[A]</span>
+      </div>
+      <div>
+        <h2 style="font-size: 18px; margin-bottom: 6px;">Experience, Skills &amp; CV</h2>
+        <p style="font-size: 13.5px; color: var(--ink-soft);">Raimage Design, Edfora Infotech, Matra, Freelance — plus PDF &amp; Word resume.</p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-top: 14px;">Open Resume &rarr;</div>
+    </a>
+
+  </section>
+
+  <!-- 4-CELL CONTACT STRIP -->
+  <section aria-label="Contact links">
+    <div class="contact-strip" data-contact-strip></div>
+  </section>
+
+  <!-- QUIET EDITORIAL FOOTER -->
+  <footer style="margin-top: 32px; padding-top: 20px; border-top: 1px dashed var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">
+    <span>&copy; 2026 Sumit Rai &middot; New Delhi &middot; <strong id="liveClockText" style="color: var(--ink-soft);">IST</strong></span>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="contact.html" style="color: var(--ink-soft);">Contact [C]</a>
+      <button type="button" data-cursor-toggle style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px;">Marker: On</button>
+      <button type="button" onclick="document.getElementById('cmdModal').classList.add('active')" style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px;">⌘K</button>
+    </div>
+  </footer>
+
 </main>
 
-<footer class="site-footer reveal-on-scroll" id="siteFooter">
-  <div class="wrap-wide">
-    <div class="section-label-mono" style="margin-bottom: var(--space-4);">Contact <span class="shortcut-badge">[S]</span></div>
-    <div class="footer-four-cols">
-      <div class="footer-col-item">
-        <span class="f-col-header">LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">SUBSTACK</span>
-        <a href="https://isumitrai.substack.com/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">EMAIL</span>
-        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-          <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
-          <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
-        </div>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">X / TWITTER</span>
-        <a href="https://x.com/isumitrai" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-    </div>
-
-    <div class="footer-sub-meta">
-      <div>
-        <span>&copy; 2026 Sumit Rai &middot; Senior Product Designer &middot; 8+ yrs product, 12+ yrs craft</span>
-      </div>
-      <div>
-        <span class="live-dot"></span>
-        <span>New Delhi, India &middot; <strong id="liveClockText">--:-- -- IST</strong> &middot; Available for select roles</span>
-      </div>
-    </div>
-
-    <div class="footer-playful">
-      <span>Crafted with calm typography &amp; too much filter coffee.</span>
-      <button type="button" class="footer-playful-btn" id="pixelNudgeBtn" aria-label="Nudge pixel counter">
-        <span>Nudge 1px left</span>
-        <span id="pixelNudgeCount">0px</span>
-      </button>
-    </div>
-  </div>
-</footer>
-
-<!-- Bottom Keyboard Shortcut Dock -->
-<div class="key-dock" id="keyDock" aria-label="Keyboard shortcuts">
-  <button type="button" class="key-dock-item" data-jump="#work" data-key="w"><kbd>W</kbd> Work</button>
-  <button type="button" class="key-dock-item" data-jump="#bento" data-key="b"><kbd>B</kbd> Writing</button>
-  <button type="button" class="key-dock-item" data-jump="#siteFooter" data-key="s"><kbd>S</kbd> Contact</button>
-  <button type="button" class="key-dock-item" id="dockThemeBtn" data-key="t"><kbd>T</kbd> Theme</button>
-  <button type="button" class="key-dock-item" id="dockCmdBtn"><kbd>⌘K</kbd> Menu</button>
-</div>
-
-<!-- Command + K Navigation Modal -->
+<!-- Command + K Modal -->
 <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
   <div class="cmd-box">
     <div class="cmd-header">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a destination or action..." autocomplete="off" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to a page..." autocomplete="off" />
       <span class="cmd-esc">ESC</span>
     </div>
     <div class="cmd-list" id="cmdList">
-      <a href="index.html" class="cmd-item">
-        <span class="item-left"><span>Home</span></span>
-        <span class="cmd-shortcut">H</span>
-      </a>
-      <a href="projects.html" class="cmd-item">
-        <span class="item-left"><span>Selected Work</span></span>
-        <span class="cmd-shortcut">W</span>
-      </a>
-      <a href="about.html" class="cmd-item">
-        <span class="item-left"><span>About Sumit</span></span>
-        <span class="cmd-shortcut">A</span>
-      </a>
-      <a href="resume.html" class="cmd-item">
-        <span class="item-left"><span>Resume &amp; Credentials</span></span>
-        <span class="cmd-shortcut">R</span>
-      </a>
-      <a href="resources.html" class="cmd-item">
-        <span class="item-left"><span>Resources &amp; Gear</span></span>
-        <span class="cmd-shortcut">B</span>
-      </a>
-      <a href="playground.html" class="cmd-item">
-        <span class="item-left"><span>Playground (Design &amp; Shop)</span></span>
-        <span class="cmd-shortcut">P</span>
-      </a>
-      <a href="contact.html" class="cmd-item">
-        <span class="item-left"><span>Contact</span></span>
-        <span class="cmd-shortcut">C</span>
-      </a>
-      <a href="assets/Sumit_Rai_Resume.pdf" download class="cmd-item">
-        <span class="item-left"><span>Download Resume PDF</span></span>
-        <span class="cmd-shortcut">PDF</span>
-      </a>
-      <div class="cmd-item" id="cmdToggleTheme">
-        <span class="item-left"><span>Toggle Dark / Light Mode</span></span>
-        <span class="cmd-shortcut">T</span>
-      </div>
+      <a href="projects.html" class="cmd-item"><span class="item-left"><span>Work &amp; Case Studies</span></span><span class="cmd-shortcut">W</span></a>
+      <a href="about.html" class="cmd-item"><span class="item-left"><span>About</span></span><span class="cmd-shortcut">A</span></a>
+      <a href="garden.html" class="cmd-item"><span class="item-left"><span>Digital Garden</span></span><span class="cmd-shortcut">G</span></a>
+      <a href="writing.html" class="cmd-item"><span class="item-left"><span>Writing</span></span><span class="cmd-shortcut">B</span></a>
+      <a href="work-with-me.html" class="cmd-item"><span class="item-left"><span>Work With Me</span></span><span class="cmd-shortcut">S</span></a>
+      <a href="resources.html" class="cmd-item"><span class="item-left"><span>Resources</span></span><span class="cmd-shortcut">R</span></a>
+      <a href="playground.html" class="cmd-item"><span class="item-left"><span>Playground</span></span><span class="cmd-shortcut">P</span></a>
+      <a href="resume.html" class="cmd-item"><span class="item-left"><span>Resume</span></span><span class="cmd-shortcut">CV</span></a>
+      <a href="contact.html" class="cmd-item"><span class="item-left"><span>Contact</span></span><span class="cmd-shortcut">C</span></a>
     </div>
   </div>
 </div>
 
-<!-- Garden Note Reader Modal -->
-<div class="garden-modal" id="gardenModal" role="dialog" aria-modal="true" aria-label="Digital Garden Note">
-  <div class="garden-modal-box">
-    <button class="garden-modal-close" onclick="closeGardenNote()" aria-label="Close note">&times;</button>
-    <div id="gardenModalBody"></div>
-  </div>
-</div>
-<script>
-
-(function(){
-  /* ================================================================
-     CUSTOM CURSOR — Red square, shahimim.com inspired
-     Only active on devices with a fine pointer (mouse / trackpad)
-     ================================================================ */
-  const hasFineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (hasFineMouse) {
-    const cursor = document.createElement('div');
-    cursor.id = 'custom-cursor';
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
-
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let rafId = null;
-
-    // Smooth spring-follow cursor
-    function animateCursor() {
-      // Spring coefficient: 0.10 = slow/smooth, 0.18 = snappier
-      cursorX += (mouseX - cursorX) * 0.14;
-      cursorY += (mouseY - cursorY) * 0.14;
-      cursor.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
-      rafId = requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.addEventListener('mousemove', function(e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.style.opacity = '1';
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', function() {
-      cursor.style.opacity = '0';
-    });
-
-    // Hover: enlarge on interactive elements
-    function addHover(selector) {
-      document.querySelectorAll(selector).forEach(function(el) {
-        el.addEventListener('mouseenter', function() {
-          cursor.classList.add('cursor-hover');
-          cursor.classList.remove('cursor-text', 'cursor-click');
-        });
-        el.addEventListener('mouseleave', function() {
-          cursor.classList.remove('cursor-hover', 'cursor-text', 'cursor-click');
-        });
-      });
-    }
-
-    addHover('a, button, [role="button"], .shahi-card, .shahi-media-card, .proj-card, .editorial-proj-card, .editorial-exp-card, .garden-item, .setup-card, .resource-card, .pg-card-rich, label, select');
-
-    // Text cursor on inputs
-    document.querySelectorAll('input, textarea, [contenteditable]').forEach(function(el) {
-      el.addEventListener('mouseenter', function() {
-        cursor.classList.add('cursor-text');
-        cursor.classList.remove('cursor-hover', 'cursor-click');
-      });
-      el.addEventListener('mouseleave', function() {
-        cursor.classList.remove('cursor-text', 'cursor-hover', 'cursor-click');
-      });
-    });
-
-    // Click flash
-    document.addEventListener('mousedown', function() {
-      cursor.classList.add('cursor-click');
-    });
-    document.addEventListener('mouseup', function() {
-      cursor.classList.remove('cursor-click');
-    });
-  }
-
-  /* ================================================================
-     AUDIO ENGINE
-     ================================================================ */
-  const AudioEngine = {
-    enabled: true,
-    init() {
-      if (!this.ctx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) this.ctx = new AudioContext();
-      }
-    },
-    playTick(freq = 900, dur = 0.02) {
-      if (!this.enabled) return;
-      try {
-        this.init();
-        if (!this.ctx) return;
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + dur);
-      } catch(e){}
-    }
-  };
-
-  const soundBtn = document.getElementById('soundToggleBtn');
-  const soundIcon = document.getElementById('soundIcon');
-  const soundLabel = document.getElementById('soundLabel');
-  if (soundBtn) {
-    soundBtn.addEventListener('click', function(){
-      AudioEngine.enabled = !AudioEngine.enabled;
-      if (soundIcon) soundIcon.textContent = AudioEngine.enabled ? '🔊' : '🔇';
-      if (soundLabel) soundLabel.textContent = AudioEngine.enabled ? 'Sound' : 'Mute';
-      if (AudioEngine.enabled) AudioEngine.playTick(1000, 0.03);
-    });
-  }
-
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
-  const savedTheme = localStorage.getItem('folio_theme') || 'light';
-  htmlEl.setAttribute('data-theme', savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    });
-  }
-
-  const menuToggle = document.getElementById('navMenuToggle');
-  const drawer = document.getElementById('mobileNavDrawer');
-  if (menuToggle && drawer) {
-    menuToggle.addEventListener('click', () => {
-      AudioEngine.playTick(750, 0.03);
-      const open = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !open);
-      drawer.setAttribute('aria-hidden', open);
-      drawer.classList.toggle('active', !open);
-    });
-  }
-
-  function updateDelhiClock() {
-    const el = document.getElementById('liveClockText');
-    if (!el) return;
-    try {
-      const now = new Date();
-      const options = {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      };
-      el.textContent = now.toLocaleTimeString('en-US', options) + ' IST';
-    } catch(e) {
-      el.textContent = '17:40 IST';
-    }
-  }
-  setInterval(updateDelhiClock, 1000);
-  updateDelhiClock();
-
-  const cmdModal = document.getElementById('cmdModal');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdTrigger = document.getElementById('cmdPaletteTrigger');
-
-  function openCmd() {
-    AudioEngine.playTick(950, 0.03);
-    if (cmdModal) {
-      cmdModal.classList.add('active');
-      if (cmdInput) {
-        cmdInput.value = '';
-        cmdInput.focus();
-      }
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeCmd() {
-    if (cmdModal) {
-      cmdModal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-
-  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
-  if (cmdModal) {
-    cmdModal.addEventListener('click', (e) => {
-      if (e.target === cmdModal) closeCmd();
-    });
-  }
-
-  window.openGardenNote = function(noteId) {
-    const note = (window.GARDEN_DATA || []).find(n => n.id === noteId);
-    if (!note) return;
-    const body = document.getElementById('gardenModalBody');
-    const modal = document.getElementById('gardenModal');
-    if (!body || !modal) return;
-    body.innerHTML = `
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
-        <span class="garden-tag">${note.topic}</span>
-        <span class="garden-date">${note.date} &middot; ${note.read}</span>
-      </div>
-      <h2 style="font-size:24px; font-weight:700; letter-spacing:-0.025em; margin-bottom:20px; line-height:1.25; color:var(--ink);">${note.title}</h2>
-      <div style="font-size:15px; line-height:1.7; color:var(--ink-soft);">${note.content}</div>
-      <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <span style="font-size:12px; color:var(--ink-muted); font-family:var(--font-mono);">From Sumit Rai's Digital Garden</span>
-      </div>
-    `;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    AudioEngine.playTick(880, 0.03);
-  };
-
-  window.closeGardenNote = function() {
-    const modal = document.getElementById('gardenModal');
-    if (modal) modal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  document.addEventListener('keydown', function(e){
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdModal && cmdModal.classList.contains('active')) closeCmd();
-      else openCmd();
-      return;
-    }
-
-    if (e.key === 'Escape') {
-      const gModal = document.getElementById('gardenModal');
-      if (gModal && gModal.classList.contains('active')) {
-        closeGardenNote();
-        return;
-      }
-      if (cmdModal && cmdModal.classList.contains('active')) {
-        closeCmd();
-        return;
-      }
-      const curPage = document.body.dataset.page;
-      if (curPage && curPage !== 'index') {
-        AudioEngine.playTick(820, 0.03);
-        window.location.href = 'index.html';
-        return;
-      }
-    }
-
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-    const key = e.key.toLowerCase();
-    const isHome = document.body.dataset.page === 'index';
-    const sectionMap = {
-      w: '#work',
-      h: '#approach',
-      e: '#experience',
-      k: '#tools',
-      b: '#bento',
-      s: '#siteFooter'
-    };
-
-    if (isHome && sectionMap[key]) {
-      const targetEl = document.querySelector(sectionMap[key]);
-      if (targetEl) {
-        e.preventDefault();
-        AudioEngine.playTick(820, 0.03);
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-    }
-
-    if (key === 'w') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'projects.html';
-    } else if (key === 'a') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'about.html';
-    } else if (key === 'r') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resume.html';
-    } else if (key === 'b') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resources.html';
-    } else if (key === 'p') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'playground.html';
-    } else if (key === 'c') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'contact.html';
-    } else if (key === 't') {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    }
-  });
-
-  /* Subtle Fade-and-Rise on Scroll */
-  const revealEls = document.querySelectorAll('.reveal-on-scroll');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* Playful Footer Pixel Nudge */
-  const nudgeBtn = document.getElementById('pixelNudgeBtn');
-  const nudgeCount = document.getElementById('pixelNudgeCount');
-  let nudges = 0;
-  if (nudgeBtn && nudgeCount) {
-    nudgeBtn.addEventListener('click', () => {
-      nudges += 1;
-      AudioEngine.playTick(1050, 0.025);
-      nudgeCount.textContent = `-${nudges}px`;
-      nudgeBtn.style.transform = `translateX(${-Math.min(nudges, 6)}px)`;
-    });
-  }
-
-  /* Hero Lens Switcher */
-  const lensCopy = {
-    default: 'I\'m a <span class="marker-highlight">senior product designer</span> who\'s spent 8+ years turning messy SaaS, AI, and EdTech problems into <span class="marker-highlight">calm software</span> &mdash; and yes, I still nudge buttons 1px to the left until they feel right.',
-    founders: 'I help <span class="marker-highlight">early-stage &amp; scaling founders</span> turn ambiguous 0-to-1 ideas into <span class="marker-highlight">shippable, high-trust products</span> &mdash; bridging product strategy, crisp UI systems, and frontend code without the agency bloat.',
-    teams: 'I partner with <span class="marker-highlight">product &amp; engineering teams</span> to untangle complex workflows, ship <span class="marker-highlight">scalable design tokens</span>, and raise the bar on everyday interaction craft.'
-  };
-  const introEl = document.getElementById('heroIntroText');
-  document.querySelectorAll('.hero-lens-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      AudioEngine.playTick(920, 0.02);
-      document.querySelectorAll('.hero-lens-btn').forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
-      if (introEl && lensCopy[btn.dataset.lens]) {
-        introEl.innerHTML = lensCopy[btn.dataset.lens];
-      }
-    });
-  });
-
-  /* Section Rail Scroll-Spy */
-  const railLinks = document.querySelectorAll('.rail-link');
-  const spySections = ['top', 'work', 'approach', 'experience', 'tools', 'bento', 'siteFooter']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-  if ('IntersectionObserver' in window && railLinks.length && spySections.length) {
-    const spyObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          railLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.dataset.section === id);
-          });
-        }
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    spySections.forEach((sec) => spyObserver.observe(sec));
-  }
-
-  /* Bottom Shortcut Dock Interactions */
-  document.querySelectorAll('.key-dock-item[data-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = document.querySelector(btn.dataset.jump);
-      if (target) {
-        AudioEngine.playTick(820, 0.03);
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-  const dockThemeBtn = document.getElementById('dockThemeBtn');
-  if (dockThemeBtn && themeToggle) {
-    dockThemeBtn.addEventListener('click', () => themeToggle.click());
-  }
-  const dockCmdBtn = document.getElementById('dockCmdBtn');
-  if (dockCmdBtn) {
-    dockCmdBtn.addEventListener('click', openCmd);
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
-    const dockItem = document.querySelector(`.key-dock-item[data-key="${e.key.toLowerCase()}"]`);
-    if (dockItem) {
-      dockItem.classList.add('is-flash');
-      setTimeout(() => dockItem.classList.remove('is-flash'), 260);
-    }
-  });
-
-  /* Copy Email Pill */
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText('sumitraiworks@gmail.com');
-      AudioEngine.playTick(1100, 0.025);
-      copyEmailBtn.textContent = 'Copied ✓';
-      setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
-    });
-  }
-
-  /* Keyboard Enter/Space on project cards */
-  document.querySelectorAll('.proj-card[role="button"]').forEach((card) => {
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        card.click();
-      }
-    });
-  });
-})();
-
-window.GARDEN_DATA = [{"id": "g-1", "title": "Is the design we practice worth saving?", "topic": "Design Philosophy", "date": "26.05.26", "read": "6 min read", "hook": "Every think piece about restructuring design teams for AI starts with a false premise.", "content": "<p>Every think piece about restructuring design teams for AI starts with a false premise: that the value of a designer was in generating production variants. In reality, the craft of product design has always been about reduction, taste, and resolving human friction before a line of code is written.</p><p>As generative models make code and UI assets infinitely cheap, the scarcity shifts to judgment: knowing what <em>not</em> to build. The design we practice is worth saving only if we elevate from component assemblers to systems architects with a moral compass for human attention.</p>"}, {"id": "g-2", "title": "Stop adding confetti to your product", "topic": "Product Craft", "date": "12.10.25", "read": "8 min read", "hook": "We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti, sounds, or cosmetic polish over broken fundamentals.", "content": "<p>We talk about 'delight' a lot in product meetings, but most of the time, it means adding confetti animations, synthetic sounds, or celebratory illustrations over broken fundamentals.</p><p>Real delight in software is not a celebratory illustration after jumping through six confusing hurdles. Real delight is an application that loads instantaneously, remembers my context, anticipates my next move, and lets me finish my job in 15 seconds without making me think.</p><p><strong>Principle:</strong> Solve reliability, speed, and cognitive clarity first. Never use confetti to compensate for friction.</p>"}, {"id": "g-3", "title": "The Illusion of Productivity", "topic": "Product Strategy", "date": "19.04.26", "read": "5 min read", "hook": "I've been thinking about the tech industry lately. And why all of a sudden everyone is building.", "content": "<p>In high-growth tech teams, busyness is routinely conflated with progress. Velocity charts tick upward, PRs merge daily, and design files fill up with dozens of polished flows. Yet, month after month, customer churn remains stagnant.</p><p>True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome. When teams optimize for output rather than outcome, they build complex software that solves imaginary problems at extraordinary speed.</p>"}, {"id": "g-4", "title": "The Engagement Paradox", "topic": "UX Ethics", "date": "22.10.25", "read": "4 min read", "hook": "Separating efficiency from effectiveness in user interaction models.", "content": "<p>When a product team measures health exclusively through session duration and daily opens, the user experience invariably deteriorates. Notifications become urgent, red badges proliferate, and algorithmic feeds hijack attention.</p><p>Great software respects human attention. It enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way so they can return to their real lives.</p>"}, {"id": "g-5", "title": "Dogfooding: You Can't Outsource Empathy", "topic": "Design Craft", "date": "15.06.25", "read": "3 min read", "hook": "User research shows what users say; using your own software shows where it actually hurts.", "content": "<p>To understand software at an instinctual level, designers must live inside their own systems under genuine pressure. Experience the exact latency, broken edge states, and clunky form fields that real users endure every day.</p>"}, {"id": "g-6", "title": "Interface Clarity Is Subtracted Decisions", "topic": "Systems", "date": "12.04.25", "read": "4 min read", "hook": "Great software is not made of features added, but cognitive friction removed before the user notices.", "content": "<p>Every redundant configuration dropdown and modal toggle is an outsourced decision. Make the interface feel intuitive by solving complexity internally rather than offloading it to the user.</p>"}];
-</script>
 </body>
 </html>

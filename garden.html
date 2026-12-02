@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Digital Garden — Sumit Rai</title>
+  <meta name="description" content="Short notes, observations, and work-in-progress thoughts on product design and systems." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./js/site.js" defer></script>
+</head>
+<body data-page="garden">
+
+<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span>[T]</span>
+</button>
+
+<div class="inner-shell">
+  <aside class="inner-sidebar">
+    <a href="index.html" class="back-pill" title="Back to Home [Esc]">
+      <span aria-hidden="true">&larr;</span>
+      <span>Back</span>
+    </a>
+
+    <div class="sidebar-preview-card">
+      <div class="sidebar-preview-thumb">[G] DIGITAL GARDEN</div>
+    </div>
+
+    <div class="sidebar-title-row">
+      <span class="sidebar-shortcut-label">[G] Garden</span>
+      <h1 class="sidebar-page-title">Digital Garden</h1>
+    </div>
+
+    <p class="sidebar-desc">
+      Short notes, rough sketches, and evolving thoughts on product craft, strategy, and systems. Newest first.
+    </p>
+  </aside>
+
+  <main class="inner-main">
+    <div class="note-grid" id="gardenGrid"></div>
+    <div class="contact-strip" data-contact-strip></div>
+  </main>
+</div>
+
+<!-- Note Reader Modal -->
+<div class="garden-modal" id="gardenModal" role="dialog" aria-modal="true" aria-label="Note Reader">
+  <div class="garden-modal-box">
+    <button class="garden-modal-close" onclick="closeGardenNote()" aria-label="Close note">&times;</button>
+    <div id="gardenModalBody"></div>
+  </div>
+</div>
+
+<script>
+window.GARDEN_DATA = [
+  { id: 'g-1', serial: '0006', title: '[WRITE YOUR OWN — Note 0006 Title]', topic: 'Design', date: '26.05.26', read: '3 min read', hook: '[WRITE YOUR OWN — Short 1–2 line summary for your own digital garden note.]', content: '<p>[WRITE YOUR OWN — Full note content.]</p>' },
+  { id: 'g-2', serial: '0005', title: '[WRITE YOUR OWN — Note 0005 Title]', topic: 'Systems', date: '12.10.25', read: '4 min read', hook: '[WRITE YOUR OWN — Short 1–2 line summary for your own digital garden note.]', content: '<p>[WRITE YOUR OWN — Full note content.]</p>' },
+  { id: 'g-3', serial: '0004', title: 'The Illusion of Productivity', topic: 'Strategy', date: '19.04.26', read: '5 min read', hook: 'Why high-velocity output is often mistaken for verified customer outcome.', content: '<p>In high-growth tech teams, busyness is routinely conflated with progress. True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome.</p>' },
+  { id: 'g-4', serial: '0003', title: 'The Engagement Paradox', topic: 'Psychology', date: '22.10.25', read: '4 min read', hook: 'Separating efficiency from effectiveness in user interaction models.', content: '<p>Great software respects human attention: it enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way.</p>' },
+  { id: 'g-5', serial: '0002', title: 'Dogfooding: You Can\'t Outsource Empathy', topic: 'Design', date: '15.06.25', read: '3 min read', hook: 'User research shows what users say; using your own software shows where it actually hurts.', content: '<p>To understand software at an instinctual level, designers must live inside their own systems under genuine pressure.</p>' },
+  { id: 'g-6', serial: '0001', title: 'Interface Clarity Is Subtracted Decisions', topic: 'Systems', date: '12.04.25', read: '4 min read', hook: 'Great software is not made of features added, but cognitive friction removed before the user notices.', content: '<p>Every redundant configuration dropdown is an outsourced decision. Solve complexity internally rather than offloading it to the user.</p>' }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('gardenGrid');
+  if (!grid) return;
+  const cats = ['Design', 'Strategy', 'Psychology'];
+  grid.innerHTML = window.GARDEN_DATA.map((n) => {
+    const activeCat = cats.includes(n.topic) ? n.topic : 'Design';
+    return `
+      <button type="button" class="note-card" onclick="openGardenNote('${n.id}')">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">${n.date}</span>
+            <span class="note-card-serial">${n.serial}</span>
+          </div>
+          <h2 class="note-card-title" style="margin-top: 10px;">${n.title}</h2>
+        </div>
+        <div>
+          <div class="note-card-divider">
+            <p class="note-card-summary">${n.hook}</p>
+          </div>
+          <div class="note-cat-row" style="margin-top: 14px;">
+            ${cats.map((c) => `<span class="note-cat-cell ${c === activeCat ? 'is-active' : ''}">${c}</span>`).join('')}
+          </div>
+        </div>
+      </button>
+    `;
+  }).join('');
+});
+</script>
+</body>
+</html>

@@ -1,557 +1,265 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Selected Work — Sumit Rai</title>
-  <meta name="description" content="Sumit Rai — Senior Product Designer with 8+ years product design experience and 12+ years of overall design craft across SaaS, AI, EdTech, and consumer platforms." />
-  <meta name="author" content="Sumit Rai" />
+  <meta name="description" content="Selected product design case studies by Sumit Rai: FactApp, Community, Quayo Basket, EduManage, and Musafir." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
+  <script src="./js/site.js" defer></script>
 </head>
 <body data-page="projects">
 
-<header class="inner-page-header">
-  <div class="wrap-wide inner-header-row">
-    <a href="index.html" class="inner-back-btn" title="Back to Home [Esc]">
-      <span class="back-arrow">&larr;</span>
-      <span class="back-text">Back</span>
-      <span class="nav-key">[Esc]</span>
+<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span>[T]</span>
+</button>
+
+<div class="inner-shell">
+  <aside class="inner-sidebar">
+    <a href="index.html" class="back-pill" title="Back to Home [Esc]">
+      <span aria-hidden="true">&larr;</span>
+      <span>Back</span>
     </a>
 
-    <div class="inner-right-actions">
-      <button class="nav-action-pill" id="soundToggleBtn" aria-label="Toggle haptic sounds" title="Toggle audio feedback">
-        <span id="soundIcon">🔊</span>
-      </button>
-      <button class="nav-action-pill" id="cmdPaletteTrigger" aria-label="Quick navigation (Cmd+K)" title="Quick Command Palette (Cmd+K)">
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle-inline" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main class="page-body">
-  <div class="wrap-wide">
-
-    <div class="editorial-page-hero">
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-        <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--accent);">[W]</span>
-        <h1 style="font-size:34px; font-weight:700; letter-spacing:-0.03em; margin:0; color:var(--ink);">Selected Work</h1>
+    <div class="sidebar-preview-card">
+      <div class="sidebar-preview-thumb">
+        <img src="./assets/proj_community.png" alt="Work preview" />
       </div>
-      <p style="font-size:15px; color:var(--ink-soft); max-width:580px; line-height:1.65; margin:0;">
-        Digital products, design systems, and software shaped over 8+ years — from zero-to-one SaaS to scaled EdTech platforms.
-      </p>
     </div>
 
-    <div class="editorial-proj-list">
-      
-      <article class="editorial-proj-card" id="edumanage">
-        <div class="editorial-proj-left">
-          <span class="editorial-proj-label">SaaS Product · CMS</span>
-          <span class="editorial-proj-num">01</span>
-          <h2 class="editorial-proj-title">EduManage</h2>
-          <div class="editorial-proj-lead">A modern institution dashboard shaped around academic operations, content management, and day-to-day school workflows.</div>
-        </div>
-        <div class="editorial-proj-right">
-          <div class="editorial-proj-preview">
-            <img src="./assets/proj_edumanage.png" alt="EduManage — Smart Educational Management Dashboard" loading="lazy" />
+    <div class="sidebar-title-row">
+      <span class="sidebar-shortcut-label">[W] Work</span>
+      <h1 class="sidebar-page-title">Selected Work</h1>
+    </div>
+
+    <p class="sidebar-desc">
+      Product design, design systems, and end-to-end UX across EdTech, SaaS, mobile commerce, and travel.
+    </p>
+  </aside>
+
+  <main class="inner-main">
+    <!-- Case Study Cards Grid -->
+    <div class="note-grid" style="margin-bottom: 48px;">
+      <a href="#factapp" class="note-card">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">14.03.25</span>
+            <span class="note-card-serial">0005</span>
           </div>
-          <ul class="editorial-proj-bullets">
-            <li>Lead Product Designer</li>
-            <li>EduManage Inc.</li>
-            <li>Structured operational cards and modular data views that help modern ins…</li>
+          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
+            <img src="./assets/proj_community.png" alt="FactApp" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <h2 class="note-card-title">FactApp</h2>
+        </div>
+        <div class="note-card-divider">
+          <p class="note-card-summary">AI-powered education platform for JEE students at Edfora Infotech.</p>
+        </div>
+      </a>
+
+      <a href="#community" class="note-card">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">10.01.25</span>
+            <span class="note-card-serial">0004</span>
+          </div>
+          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
+            <img src="./assets/proj_community.png" alt="Community" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <h2 class="note-card-title">Community</h2>
+        </div>
+        <div class="note-card-divider">
+          <p class="note-card-summary">Student learning hub built around peer growth and shared course resources.</p>
+        </div>
+      </a>
+
+      <a href="#quayo" class="note-card">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">18.08.24</span>
+            <span class="note-card-serial">0003</span>
+          </div>
+          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
+            <img src="./assets/proj_quayo.png" alt="Quayo Basket" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <h2 class="note-card-title">Quayo Basket</h2>
+        </div>
+        <div class="note-card-divider">
+          <p class="note-card-summary">Grocery mobile app &amp; brand identity for rapid checkout.</p>
+        </div>
+      </a>
+
+      <a href="#edumanage" class="note-card">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">05.05.24</span>
+            <span class="note-card-serial">0002</span>
+          </div>
+          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
+            <img src="./assets/proj_edumanage.png" alt="EduManage" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <h2 class="note-card-title">EduManage</h2>
+        </div>
+        <div class="note-card-divider">
+          <p class="note-card-summary">Institution dashboard shaped around academic operations and CMS.</p>
+        </div>
+      </a>
+
+      <a href="#musafir" class="note-card">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">22.11.23</span>
+            <span class="note-card-serial">0001</span>
+          </div>
+          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
+            <img src="./assets/proj_musafir.png" alt="Musafir" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <h2 class="note-card-title">Musafir</h2>
+        </div>
+        <div class="note-card-divider">
+          <p class="note-card-summary">Travel marketplace landing page redesigned for clearer conversion.</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Detailed Case Studies -->
+    <div class="offer-stack">
+
+      <!-- 01 FactApp -->
+      <article class="offer-card" id="factapp">
+        <div class="offer-card-top">
+          <span class="offer-audience">AI EdTech Platform &middot; Edfora Infotech</span>
+          <span class="offer-number">0005</span>
+        </div>
+        <h2 class="offer-title">FactApp — AI-Powered Education for JEE Students</h2>
+        <div class="offer-body">
+          <div>
+            <p class="offer-pitch">Designed and launched FactApp from discovery to production across web and mobile.</p>
+            <p class="offer-subline"><strong>Problem:</strong> JEE aspirants struggled with fragmented study tools and low daily retention across long prep cycles.</p>
+            <p class="offer-subline" style="margin-top: 8px;"><strong>Process:</strong> User research, IA, gamified study loops, and a reusable design system shared with an 8-member team.</p>
+          </div>
+          <ul class="offer-bullets">
+            <li>35% higher click-through rate</li>
+            <li>25% higher learning hours via gamification</li>
+            <li>20% higher active usage across cohorts</li>
           </ul>
         </div>
-        <div class="editorial-proj-meta-row">
-          <div>
-            <div class="meta-label">TAGS</div>
-            <div class="meta-val"><span class="proj-tag">CMS</span> <span class="proj-tag">Dashboard</span> <span class="proj-tag">SaaS</span></div>
-          </div>
-          <div>
-            <div class="meta-label">YEAR</div>
-            <div class="meta-val">2026</div>
-          </div>
+        <div class="offer-foot">
+          <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Senior Product Designer &middot; Mar 2023 – Apr 2025</span></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#community" class="val" style="color: var(--accent);">Community &rarr;</a></div>
         </div>
       </article>
 
-      <article class="editorial-proj-card" id="quayo">
-        <div class="editorial-proj-left">
-          <span class="editorial-proj-label">Grocery App · Branding</span>
-          <span class="editorial-proj-num">02</span>
-          <h2 class="editorial-proj-title">Quayo Basket</h2>
-          <div class="editorial-proj-lead">A grocery mobile app paired with a brand identity system for a clearer, friendlier shopping and rapid checkout experience.</div>
+      <!-- 02 Community -->
+      <article class="offer-card" id="community">
+        <div class="offer-card-top">
+          <span class="offer-audience">Student Learning Hub &middot; EdTech</span>
+          <span class="offer-number">0004</span>
         </div>
-        <div class="editorial-proj-right">
-          <div class="editorial-proj-preview">
-            <img src="./assets/proj_quayo.png" alt="Quayo Basket — Grocery App & Brand Identity System" loading="lazy" />
+        <h2 class="offer-title">Community — Peer Learning &amp; Engagement</h2>
+        <div class="offer-body">
+          <div>
+            <p class="offer-pitch">A student learning hub built around peer growth, shared course resources, and engagement.</p>
+            <p class="offer-subline"><strong>Problem:</strong> Learners studied in isolation without structured peer feedback or resource discovery.</p>
+            <p class="offer-subline" style="margin-top: 8px;"><strong>Process:</strong> Mapped peer Q&amp;A workflows, channel hierarchy, and lightweight sharing patterns.</p>
           </div>
-          <ul class="editorial-proj-bullets">
-            <li>Product & Brand Designer</li>
-            <li>Quayo Basket</li>
-            <li>Recognizable retail feel across browsing, basket, and checkout moments s…</li>
+          <ul class="offer-bullets">
+            <li>Unified peer discussion &amp; resource feeds</li>
+            <li>Consistent design system tokens</li>
+            <li>Streamlined onboarding for new students</li>
           </ul>
         </div>
-        <div class="editorial-proj-meta-row">
-          <div>
-            <div class="meta-label">TAGS</div>
-            <div class="meta-val"><span class="proj-tag">Mobile App</span> <span class="proj-tag">UI/UX</span> <span class="proj-tag">Branding</span></div>
-          </div>
-          <div>
-            <div class="meta-label">YEAR</div>
-            <div class="meta-val">2026</div>
-          </div>
+        <div class="offer-foot">
+          <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Senior Product Designer &middot; 2024–2025</span></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#quayo" class="val" style="color: var(--accent);">Quayo Basket &rarr;</a></div>
         </div>
       </article>
 
-      <article class="editorial-proj-card" id="musafir">
-        <div class="editorial-proj-left">
-          <span class="editorial-proj-label">Travel · Marketplace</span>
-          <span class="editorial-proj-num">03</span>
-          <h2 class="editorial-proj-title">Musafir</h2>
-          <div class="editorial-proj-lead">A travel marketplace landing page redesigned for stronger conversion paths, destination storytelling, and clearer decision-making.</div>
+      <!-- 03 Quayo Basket -->
+      <article class="offer-card" id="quayo">
+        <div class="offer-card-top">
+          <span class="offer-audience">Mobile Commerce &amp; Branding</span>
+          <span class="offer-number">0003</span>
         </div>
-        <div class="editorial-proj-right">
-          <div class="editorial-proj-preview">
-            <img src="./assets/proj_musafir.png" alt="Musafir — Travel Marketplace Landing Page Redesign" loading="lazy" />
+        <h2 class="offer-title">Quayo Basket — Grocery App &amp; Identity</h2>
+        <div class="offer-body">
+          <div>
+            <p class="offer-pitch">A grocery mobile app paired with a brand identity system for a clearer, friendlier checkout.</p>
+            <p class="offer-subline"><strong>Problem:</strong> Cluttered category trees and slow cart edits caused drop-offs during repeat grocery orders.</p>
+            <p class="offer-subline" style="margin-top: 8px;"><strong>Process:</strong> Brand identity, quick-add catalog cards, and one-thumb cart &amp; checkout flows.</p>
           </div>
-          <ul class="editorial-proj-bullets">
-            <li>Lead UX / UI Designer</li>
-            <li>Musafir Travel</li>
-            <li>Helps visitors understand travel packages faster, comparing flight/hotel…</li>
+          <ul class="offer-bullets">
+            <li>End-to-end mobile UX &amp; brand system</li>
+            <li>Rapid cart &amp; reorder patterns</li>
+            <li>High-contrast accessible product cards</li>
           </ul>
         </div>
-        <div class="editorial-proj-meta-row">
-          <div>
-            <div class="meta-label">TAGS</div>
-            <div class="meta-val"><span class="proj-tag">Travel</span> <span class="proj-tag">Web Design</span> <span class="proj-tag">Marketplace</span></div>
-          </div>
-          <div>
-            <div class="meta-label">YEAR</div>
-            <div class="meta-val">2026</div>
-          </div>
+        <div class="offer-foot">
+          <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Product &amp; Brand Designer &middot; 2024</span></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#edumanage" class="val" style="color: var(--accent);">EduManage &rarr;</a></div>
         </div>
       </article>
 
-      <article class="editorial-proj-card" id="community">
-        <div class="editorial-proj-left">
-          <span class="editorial-proj-label">Community Platform · EdTech</span>
-          <span class="editorial-proj-num">04</span>
-          <h2 class="editorial-proj-title">Community</h2>
-          <div class="editorial-proj-lead">A student learning hub built around peer growth, shared course resources, and platform-led learner engagement.</div>
+      <!-- 04 EduManage -->
+      <article class="offer-card" id="edumanage">
+        <div class="offer-card-top">
+          <span class="offer-audience">SaaS Product &middot; CMS</span>
+          <span class="offer-number">0002</span>
         </div>
-        <div class="editorial-proj-right">
-          <div class="editorial-proj-preview">
-            <img src="./assets/proj_community.png" alt="Community — Student Learning Hub & Engagement Platform" loading="lazy" />
+        <h2 class="offer-title">EduManage — Institution Dashboard</h2>
+        <div class="offer-body">
+          <div>
+            <p class="offer-pitch">A modern institution dashboard shaped around academic operations and day-to-day school workflows.</p>
+            <p class="offer-subline"><strong>Problem:</strong> Administrators juggled disconnected spreadsheets for student records, schedules, and content.</p>
+            <p class="offer-subline" style="margin-top: 8px;"><strong>Process:</strong> Information architecture, modular table/CMS patterns, and role-based navigation.</p>
           </div>
-          <ul class="editorial-proj-bullets">
-            <li>Senior Product Designer</li>
-            <li>Community EdTech</li>
-            <li>Balances content discovery, peer collaboration groups, and a simple plat…</li>
+          <ul class="offer-bullets">
+            <li>Unified student &amp; staff workflows</li>
+            <li>Modular CMS &amp; dashboard components</li>
+            <li>Clearer daily operational visibility</li>
           </ul>
         </div>
-        <div class="editorial-proj-meta-row">
+        <div class="offer-foot">
+          <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Product Designer &middot; 2024</span></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#musafir" class="val" style="color: var(--accent);">Musafir &rarr;</a></div>
+        </div>
+      </article>
+
+      <!-- 05 Musafir -->
+      <article class="offer-card" id="musafir">
+        <div class="offer-card-top">
+          <span class="offer-audience">Travel &middot; Marketplace</span>
+          <span class="offer-number">0001</span>
+        </div>
+        <h2 class="offer-title">Musafir — Travel Marketplace Redesign</h2>
+        <div class="offer-body">
           <div>
-            <div class="meta-label">TAGS</div>
-            <div class="meta-val"><span class="proj-tag">EdTech</span> <span class="proj-tag">Platform</span> <span class="proj-tag">Community</span></div>
+            <p class="offer-pitch">A travel marketplace landing page redesigned for stronger conversion paths and destination storytelling.</p>
+            <p class="offer-subline"><strong>Problem:</strong> Visitors struggled to compare packages and locate booking CTAs on dense travel pages.</p>
+            <p class="offer-subline" style="margin-top: 8px;"><strong>Process:</strong> Conversion-focused visual hierarchy, destination cards, and streamlined inquiry paths.</p>
           </div>
-          <div>
-            <div class="meta-label">YEAR</div>
-            <div class="meta-val">2026</div>
-          </div>
+          <ul class="offer-bullets">
+            <li>Clearer destination discovery</li>
+            <li>Focused conversion hierarchy</li>
+            <li>Responsive web layout</li>
+          </ul>
+        </div>
+        <div class="offer-foot">
+          <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Product Designer &middot; 2023</span></div>
+          <div class="offer-foot-cell"><span class="label">BACK TO TOP</span><a href="#factapp" class="val" style="color: var(--accent);">FactApp &uarr;</a></div>
         </div>
       </article>
 
     </div>
 
-    <section class="contact-cta-section" style="margin-top:64px;">
-      <span class="eyebrow"><span class="dot"></span> Collaboration</span>
-      <h2>Have a project in mind?</h2>
-      <p>I partner with ambitious teams to turn complex ideas into refined, scalable digital products.</p>
-      <div class="cta-btns">
-        <a href="contact.html" class="btn btn-primary">Contact Sumit <span class="btn-key">[C]</span> <span class="shahi-arrow">&nearr;</span></a>
-        <a href="mailto:sumitraiworks@gmail.com" class="btn btn-secondary">Email Sumit</a>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<footer class="site-footer" id="siteFooter">
-  <div class="wrap-wide">
-    <div class="footer-four-cols">
-      <div class="footer-col-item">
-        <span class="f-col-header">LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">SUBSTACK</span>
-        <a href="https://isumitrai.substack.com/" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">EMAIL</span>
-        <a href="mailto:sumitraiworks@gmail.com" class="f-col-link">sumitraiworks@gmail.com <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-      <div class="footer-col-item">
-        <span class="f-col-header">X / TWITTER</span>
-        <a href="https://x.com/isumitrai" target="_blank" rel="noopener" class="f-col-link">isumitrai <span class="shahi-arrow">&nearr;</span></a>
-      </div>
-    </div>
-
-    <div class="footer-sub-meta">
-      <div>
-        <span>&copy; 2026 Sumit Rai &middot; Senior Product Designer &middot; 8+ yrs product, 12+ yrs craft</span>
-      </div>
-      <div>
-        <span class="live-dot"></span>
-        <span>New Delhi, India &middot; <strong id="liveClockText">--:-- -- IST</strong> &middot; Available for select roles</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Command + K Navigation Modal -->
-<div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
-  <div class="cmd-box">
-    <div class="cmd-header">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a destination or action..." autocomplete="off" />
-      <span class="cmd-esc">ESC</span>
-    </div>
-    <div class="cmd-list" id="cmdList">
-      <a href="index.html" class="cmd-item">
-        <span class="item-left"><span>Home</span></span>
-        <span class="cmd-shortcut">H</span>
-      </a>
-      <a href="projects.html" class="cmd-item">
-        <span class="item-left"><span>Selected Work</span></span>
-        <span class="cmd-shortcut">W</span>
-      </a>
-      <a href="about.html" class="cmd-item">
-        <span class="item-left"><span>About Sumit</span></span>
-        <span class="cmd-shortcut">A</span>
-      </a>
-      <a href="resume.html" class="cmd-item">
-        <span class="item-left"><span>Resume &amp; Credentials</span></span>
-        <span class="cmd-shortcut">R</span>
-      </a>
-      <a href="resources.html" class="cmd-item">
-        <span class="item-left"><span>Resources &amp; Gear</span></span>
-        <span class="cmd-shortcut">B</span>
-      </a>
-      <a href="playground.html" class="cmd-item">
-        <span class="item-left"><span>Playground (Design &amp; Shop)</span></span>
-        <span class="cmd-shortcut">P</span>
-      </a>
-      <a href="contact.html" class="cmd-item">
-        <span class="item-left"><span>Contact</span></span>
-        <span class="cmd-shortcut">C</span>
-      </a>
-      <a href="assets/Sumit_Rai_Resume.pdf" download class="cmd-item">
-        <span class="item-left"><span>Download Resume PDF</span></span>
-        <span class="cmd-shortcut">PDF</span>
-      </a>
-      <div class="cmd-item" id="cmdToggleTheme">
-        <span class="item-left"><span>Toggle Dark / Light Mode</span></span>
-        <span class="cmd-shortcut">T</span>
-      </div>
-    </div>
-  </div>
+    <div class="contact-strip" data-contact-strip></div>
+  </main>
 </div>
 
-<!-- Garden Note Reader Modal -->
-<div class="garden-modal" id="gardenModal" role="dialog" aria-modal="true" aria-label="Digital Garden Note">
-  <div class="garden-modal-box">
-    <button class="garden-modal-close" onclick="closeGardenNote()" aria-label="Close note">&times;</button>
-    <div id="gardenModalBody"></div>
-  </div>
-</div>
-<script>
-
-(function(){
-  /* ================================================================
-     CUSTOM CURSOR — Red square, shahimim.com inspired
-     Only active on devices with a fine pointer (mouse / trackpad)
-     ================================================================ */
-  const hasFineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (hasFineMouse) {
-    const cursor = document.createElement('div');
-    cursor.id = 'custom-cursor';
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
-
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let rafId = null;
-
-    // Smooth spring-follow cursor
-    function animateCursor() {
-      // Spring coefficient: 0.10 = slow/smooth, 0.18 = snappier
-      cursorX += (mouseX - cursorX) * 0.14;
-      cursorY += (mouseY - cursorY) * 0.14;
-      cursor.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
-      rafId = requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.addEventListener('mousemove', function(e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.style.opacity = '1';
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', function() {
-      cursor.style.opacity = '0';
-    });
-
-    // Hover: enlarge on interactive elements
-    function addHover(selector) {
-      document.querySelectorAll(selector).forEach(function(el) {
-        el.addEventListener('mouseenter', function() {
-          cursor.classList.add('cursor-hover');
-          cursor.classList.remove('cursor-text', 'cursor-click');
-        });
-        el.addEventListener('mouseleave', function() {
-          cursor.classList.remove('cursor-hover', 'cursor-text', 'cursor-click');
-        });
-      });
-    }
-
-    addHover('a, button, [role="button"], .shahi-card, .shahi-media-card, .proj-card, .editorial-proj-card, .editorial-exp-card, .garden-item, .setup-card, .resource-card, .pg-card-rich, label, select');
-
-    // Text cursor on inputs
-    document.querySelectorAll('input, textarea, [contenteditable]').forEach(function(el) {
-      el.addEventListener('mouseenter', function() {
-        cursor.classList.add('cursor-text');
-        cursor.classList.remove('cursor-hover', 'cursor-click');
-      });
-      el.addEventListener('mouseleave', function() {
-        cursor.classList.remove('cursor-text', 'cursor-hover', 'cursor-click');
-      });
-    });
-
-    // Click flash
-    document.addEventListener('mousedown', function() {
-      cursor.classList.add('cursor-click');
-    });
-    document.addEventListener('mouseup', function() {
-      cursor.classList.remove('cursor-click');
-    });
-  }
-
-  /* ================================================================
-     AUDIO ENGINE
-     ================================================================ */
-  const AudioEngine = {
-    enabled: true,
-    init() {
-      if (!this.ctx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) this.ctx = new AudioContext();
-      }
-    },
-    playTick(freq = 900, dur = 0.02) {
-      if (!this.enabled) return;
-      try {
-        this.init();
-        if (!this.ctx) return;
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + dur);
-      } catch(e){}
-    }
-  };
-
-  const soundBtn = document.getElementById('soundToggleBtn');
-  const soundIcon = document.getElementById('soundIcon');
-  const soundLabel = document.getElementById('soundLabel');
-  if (soundBtn) {
-    soundBtn.addEventListener('click', function(){
-      AudioEngine.enabled = !AudioEngine.enabled;
-      if (soundIcon) soundIcon.textContent = AudioEngine.enabled ? '🔊' : '🔇';
-      if (soundLabel) soundLabel.textContent = AudioEngine.enabled ? 'Sound' : 'Mute';
-      if (AudioEngine.enabled) AudioEngine.playTick(1000, 0.03);
-    });
-  }
-
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
-  const savedTheme = localStorage.getItem('folio_theme') || 'light';
-  htmlEl.setAttribute('data-theme', savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    });
-  }
-
-  const menuToggle = document.getElementById('navMenuToggle');
-  const drawer = document.getElementById('mobileNavDrawer');
-  if (menuToggle && drawer) {
-    menuToggle.addEventListener('click', () => {
-      AudioEngine.playTick(750, 0.03);
-      const open = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !open);
-      drawer.setAttribute('aria-hidden', open);
-      drawer.classList.toggle('active', !open);
-    });
-  }
-
-  function updateDelhiClock() {
-    const el = document.getElementById('liveClockText');
-    if (!el) return;
-    try {
-      const now = new Date();
-      const options = {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      };
-      el.textContent = now.toLocaleTimeString('en-US', options) + ' IST';
-    } catch(e) {
-      el.textContent = '17:40 IST';
-    }
-  }
-  setInterval(updateDelhiClock, 1000);
-  updateDelhiClock();
-
-  const cmdModal = document.getElementById('cmdModal');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdTrigger = document.getElementById('cmdPaletteTrigger');
-
-  function openCmd() {
-    AudioEngine.playTick(950, 0.03);
-    if (cmdModal) {
-      cmdModal.classList.add('active');
-      if (cmdInput) {
-        cmdInput.value = '';
-        cmdInput.focus();
-      }
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeCmd() {
-    if (cmdModal) {
-      cmdModal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-
-  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
-  if (cmdModal) {
-    cmdModal.addEventListener('click', (e) => {
-      if (e.target === cmdModal) closeCmd();
-    });
-  }
-
-  window.openGardenNote = function(noteId) {
-    const note = (window.GARDEN_DATA || []).find(n => n.id === noteId);
-    if (!note) return;
-    const body = document.getElementById('gardenModalBody');
-    const modal = document.getElementById('gardenModal');
-    if (!body || !modal) return;
-    body.innerHTML = `
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
-        <span class="garden-tag">${note.topic}</span>
-        <span class="garden-date">${note.date} &middot; ${note.read}</span>
-      </div>
-      <h2 style="font-size:24px; font-weight:700; letter-spacing:-0.025em; margin-bottom:20px; line-height:1.25; color:var(--ink);">${note.title}</h2>
-      <div style="font-size:15px; line-height:1.7; color:var(--ink-soft);">${note.content}</div>
-      <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <span style="font-size:12px; color:var(--ink-muted); font-family:var(--font-mono);">From Sumit Rai's Digital Garden</span>
-      </div>
-    `;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    AudioEngine.playTick(880, 0.03);
-  };
-
-  window.closeGardenNote = function() {
-    const modal = document.getElementById('gardenModal');
-    if (modal) modal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  document.addEventListener('keydown', function(e){
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdModal && cmdModal.classList.contains('active')) closeCmd();
-      else openCmd();
-      return;
-    }
-
-    if (e.key === 'Escape') {
-      const gModal = document.getElementById('gardenModal');
-      if (gModal && gModal.classList.contains('active')) {
-        closeGardenNote();
-        return;
-      }
-      if (cmdModal && cmdModal.classList.contains('active')) {
-        closeCmd();
-        return;
-      }
-      const curPage = document.body.dataset.page;
-      if (curPage && curPage !== 'index') {
-        AudioEngine.playTick(820, 0.03);
-        window.location.href = 'index.html';
-        return;
-      }
-    }
-
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-    const key = e.key.toLowerCase();
-    if (key === 'w') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'projects.html';
-    } else if (key === 'a') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'about.html';
-    } else if (key === 'r') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resume.html';
-    } else if (key === 'b') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'resources.html';
-    } else if (key === 'p') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'playground.html';
-    } else if (key === 'c') {
-      AudioEngine.playTick(820, 0.03);
-      window.location.href = 'contact.html';
-    } else if (key === 't') {
-      AudioEngine.playTick(1200, 0.03);
-      const cur = htmlEl.getAttribute('data-theme') || 'light';
-      const nxt = cur === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nxt);
-      localStorage.setItem('folio_theme', nxt);
-    }
-  });
-})();
-
-</script>
 </body>
 </html>
