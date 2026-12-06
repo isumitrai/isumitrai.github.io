@@ -23,30 +23,28 @@ function formatDate(isoStr) {
 }
 
 // ── Build article cards ───────────────────────────────────────────────────────
+const cats = ['Design', 'AI & Design', 'Craft'];
 const cards = articles.map((a, idx) => {
-  const entryNum = String(16 - idx).padStart(4, '0');
-  const ctaHtml = a.externalUrl
-    ? `<a href="${a.externalUrl}" target="_blank" rel="noopener" class="writing-article-cta">
-            Read on Medium <span class="shahi-arrow">&nearr;</span>
-          </a>`
-    : `<span class="writing-article-cta">
-            Read Article <span class="shahi-arrow">&rarr;</span>
-          </span>`;
+  const entryNum = a.serial || String(articles.length - idx).padStart(4, '0');
+  const activeCat = cats.includes(a.category) ? a.category : 'Design';
 
-  const href = a.externalUrl ? a.externalUrl : '#';
-  const target = a.externalUrl ? ' target="_blank" rel="noopener"' : '';
-
-  return `      <a href="${href}"${target} class="writing-article-card" data-category="${a.category}" data-id="${a.id}">
-        <div class="writing-article-top">
-          <span class="entry-index">${entryNum}</span>
-          <span class="writing-article-cat">${a.category}</span>
-          <span class="writing-article-date entry-date">${formatDate(a.date)}</span>
-          <span class="writing-article-read-time">${a.readTime}</span>
+  return `      <button type="button" class="note-card" onclick="openGardenNote('${a.id}')">
+        <div>
+          <div class="note-card-meta">
+            <span class="note-card-date">${formatDate(a.date)}</span>
+            <span class="note-card-serial">${entryNum}</span>
+          </div>
+          <h2 class="note-card-title" style="margin-top: 10px;">${a.title}</h2>
         </div>
-        <h2 class="writing-article-title">${a.title}</h2>
-        <p class="writing-article-intro">${a.intro}</p>
-        ${ctaHtml}
-      </a>`;
+        <div>
+          <div class="note-card-divider">
+            <p class="note-card-summary">${a.intro}</p>
+          </div>
+          <div class="note-cat-row" style="margin-top: 14px;">
+            ${cats.map(c => `<span class="note-cat-cell${c === activeCat ? ' is-active' : ''}">${c}</span>`).join('\n            ')}
+          </div>
+        </div>
+      </button>`;
 }).join('\n\n');
 
 // ── Inject into HTML ──────────────────────────────────────────────────────────
