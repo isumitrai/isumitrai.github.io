@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&family=Anton&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script src="./js/site.js" defer></script>
 </head>
@@ -63,6 +63,28 @@
 
     <div class="res-grid-3" id="resGrid"></div>
 
+    <div id="bookshelfContainer" hidden>
+      <div class="bookshelf-wrap">
+        <div class="bookshelf-scroller">
+          <div class="bookshelf-shelf" id="bookShelf" role="list" aria-label="Curated books shelf"></div>
+        </div>
+      </div>
+
+      <div class="shelf-detail-card" id="shelfDetailCard">
+        <div class="shelf-detail-chip" id="shelfDetailChip"></div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+            <h3 id="shelfDetailTitle" style="font-size: 19px; font-weight: 600; color: var(--ink); margin: 0;"></h3>
+            <span id="shelfDetailCat" style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);"></span>
+          </div>
+          <div id="shelfDetailAuthor" style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin: 4px 0 10px;"></div>
+          <p id="shelfDetailDesc" style="font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 10px;"></p>
+          <p id="shelfDetailInsight" style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin: 0 0 14px;"></p>
+          <a id="shelfDetailLink" href="#" target="_blank" rel="noopener" class="back-pill" style="font-size: 11px;">Open Book &nearr;</a>
+        </div>
+      </div>
+    </div>
+
     <div class="contact-strip" data-contact-strip></div>
   </main>
 </div>
@@ -70,6 +92,8 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('resGrid');
+  const shelfBox = document.getElementById('bookshelfContainer');
+  const shelfEl = document.getElementById('bookShelf');
   const titleEl = document.getElementById('resSectionTitle');
   const countEl = document.getElementById('resSectionCount');
   let data = { setup: [], books: [] };
@@ -84,9 +108,135 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (countSetup) countSetup.textContent = (data.setup || []).length;
   if (countBooks) countBooks.textContent = (data.books || []).length;
 
+  const SPINE_STYLES = [
+    { bg: '#4b3fa6', c: '#f2f0ff', a: '#ffd36a', f: 'sans',  w: 42, h: 224, s: 'bands', g: 'UI' },
+    { bg: '#d9503a', c: '#ffffff', a: '#f4c9bd', f: 'serif', w: 46, h: 232, s: 'bands', g: 'Aa' },
+    { bg: '#e7e1cf', c: '#222222', a: '#b9422f', f: 'serif', w: 44, h: 248, s: 'bands', g: '§' },
+    { bg: '#1d2b3a', c: '#e8eef2', a: '#8fb8d6', f: 'sans',  w: 40, h: 212, s: 'foot',  g: 'SW' },
+    { bg: '#2d4a8a', c: '#f2ece0', a: '#f1d34f', f: 'serif', w: 42, h: 218, s: 'block', g: '125' },
+    { bg: '#e6552f', c: '#ffffff', a: '#ffffff', f: 'sans',  w: 38, h: 198, s: 'plain', g: '6w' },
+    { bg: '#1f1f1d', c: '#f1efe8', a: '#e2573f', f: 'anton', w: 44, h: 238, s: 'block', g: 'IN' },
+    { bg: '#3a8f84', c: '#f1f6f4', a: '#f4e8a8', f: 'sans',  w: 42, h: 228, s: 'block', g: 'DB' },
+    { bg: '#efe9d8', c: '#222222', a: '#b9422f', f: 'serif', w: 46, h: 240, s: 'foot',  g: 'GS' },
+    { bg: '#f1d34f', c: '#1c1c1a', a: '#1c1c1a', f: 'sans',  w: 38, h: 206, s: 'foot',  g: 'SW' },
+    { bg: '#b7c7a6', c: '#1f2a1a', a: '#1f2a1a', f: 'serif', w: 44, h: 234, s: 'bands', g: 'PL' },
+    { bg: '#c33a32', c: '#ffffff', a: '#ffffff', f: 'anton', w: 40, h: 216, s: 'bands', g: 'CI' }
+  ];
+
+  const ctx = document.createElement('canvas').getContext('2d');
+  const FAM = { anton: 'Anton', serif: '"Libre Baskerville"', sans: '"DM Sans"' };
+  const WT = { anton: '400', serif: '700', sans: '800' };
+
+  function splitLines(words, L) {
+    if (L === 1) return [words.join(' ')];
+    const total = words.join(' ').length, out = [];
+    let cur = [];
+    words.forEach((w, i) => {
+      cur.push(w);
+      const left = words.length - i - 1, need = L - out.length - 1;
+      if (out.length < L - 1 && (cur.join(' ').length >= total / L || left <= need) && left >= need) {
+        out.push(cur.join(' '));
+        cur = [];
+      }
+    });
+    if (cur.length) out.push(cur.join(' '));
+    return out;
+  }
+
+  function fitTitle(title, b) {
+    ctx.font = `${WT[b.f]} 100px ${FAM[b.f]}`;
+    const ls = { anton: 0.03, serif: 0.01, sans: -0.01 }[b.f];
+    const words = title.split(' ');
+    const avail = b.h - 18 - 48 - 14;
+    const across = b.w - 12;
+    let best = null;
+    for (let L = 1; L <= Math.min(3, words.length); L++) {
+      const lines = splitLines(words, L);
+      const maxW = Math.max(...lines.map((s) => {
+        const x = b.f === 'anton' ? s.toUpperCase() : s;
+        return ctx.measureText(x).width + x.length * ls * 100;
+      }));
+      const size = Math.min((avail / maxW) * 100, across / (lines.length * 1.12), b.w * 0.48);
+      if (!best || size > best.size * 1.25) best = { lines, size };
+    }
+    best.size = Math.max(7.5, best.size);
+    return best;
+  }
+
+  let selectedBookIdx = 0;
+
+  function showBookDetail(book, styleObj) {
+    document.getElementById('shelfDetailChip').style.background = styleObj.bg;
+    document.getElementById('shelfDetailChip').style.setProperty('--a', styleObj.a);
+    document.getElementById('shelfDetailTitle').textContent = book.title;
+    document.getElementById('shelfDetailCat').textContent = `${book.category} · ${book.format}`;
+    document.getElementById('shelfDetailAuthor').textContent = book.author;
+    document.getElementById('shelfDetailDesc').textContent = book.description;
+    document.getElementById('shelfDetailInsight').textContent = `Takeaway: ${book.insight}`;
+    document.getElementById('shelfDetailLink').href = book.link || '#';
+  }
+
+  function renderBooksShelf() {
+    const books = data.books || [];
+    if (!shelfEl || !books.length) return;
+    shelfEl.innerHTML = '';
+
+    books.forEach((book, idx) => {
+      const st = SPINE_STYLES[idx % SPINE_STYLES.length];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `shelf-book s-${st.s}` + (idx === selectedBookIdx ? ' is-sel' : '');
+      btn.setAttribute('role', 'listitem');
+      btn.setAttribute('aria-label', `${book.title}, ${book.author}`);
+      btn.title = `${book.title} — ${book.author}`;
+      const tilt = ((idx % 5) - 2) * 0.8;
+      btn.style.cssText = `background:${st.bg};width:${st.w}px;height:${st.h}px;--c:${st.c};--a:${st.a};--tilt:${tilt.toFixed(1)}deg`;
+
+      const t = document.createElement('span');
+      t.className = `shelf-book-t ${st.f}` + (idx % 3 === 0 ? ' up' : '');
+      const f = fitTitle(book.title, st);
+      t.style.fontSize = f.size.toFixed(1) + 'px';
+      f.lines.forEach((line) => {
+        const span = document.createElement('span');
+        span.textContent = line;
+        t.appendChild(span);
+      });
+
+      const g = document.createElement('span');
+      g.className = 'shelf-book-g';
+      g.textContent = st.g;
+      if (st.g.length > 2) g.style.fontSize = '9.5px';
+
+      btn.append(t, g);
+      btn.addEventListener('mouseenter', () => showBookDetail(book, st));
+      btn.addEventListener('mouseleave', () => showBookDetail(books[selectedBookIdx], SPINE_STYLES[selectedBookIdx % SPINE_STYLES.length]));
+      btn.addEventListener('focus', () => showBookDetail(book, st));
+      btn.addEventListener('click', () => {
+        selectedBookIdx = idx;
+        shelfEl.querySelectorAll('.shelf-book').forEach((el, k) => el.classList.toggle('is-sel', k === idx));
+        showBookDetail(book, st);
+      });
+      shelfEl.appendChild(btn);
+    });
+
+    showBookDetail(books[selectedBookIdx], SPINE_STYLES[selectedBookIdx % SPINE_STYLES.length]);
+  }
+
   function render(tab) {
-    const items = tab === 'books' ? (data.books || []) : (data.setup || []);
-    if (titleEl) titleEl.textContent = tab === 'books' ? 'Reading shelf' : 'My setup';
+    if (tab === 'books') {
+      grid.hidden = true;
+      shelfBox.hidden = false;
+      const books = data.books || [];
+      if (titleEl) titleEl.textContent = 'Reading shelf';
+      if (countEl) countEl.textContent = `${books.length} books`;
+      document.fonts.ready.then(renderBooksShelf);
+      return;
+    }
+
+    shelfBox.hidden = true;
+    grid.hidden = false;
+    const items = data.setup || [];
+    if (titleEl) titleEl.textContent = 'My setup';
     if (countEl) countEl.textContent = `${items.length} items`;
 
     grid.innerHTML = items.map((item) => {
