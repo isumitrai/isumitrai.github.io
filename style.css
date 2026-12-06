@@ -48,7 +48,7 @@
   /* ------------------------------------------------------------
      2. Typography Scale
      ------------------------------------------------------------ */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -4719,22 +4719,8 @@ button:hover .shahi-arrow,
 
 
 /* ============================================================
-   Custom Cursor — Red Square (shahimim.com inspired)
+   Custom Cursor Marker (Native OS cursor remains visible)
    ============================================================ */
-
-/* Hide default cursor on desktop */
-@media (hover: hover) and (pointer: fine) {
-  *,
-  a,
-  button,
-  [role="button"],
-  input,
-  select,
-  textarea,
-  label {
-    cursor: none !important;
-  }
-}
 
 .custom-cursor {
   position: fixed;
@@ -6565,5 +6551,251 @@ html, body {
     width: calc(100% - 24px);
     max-width: none;
     margin: 12px;
+  }
+}
+
+/* ============================================================
+   APPLE-STYLE TOP CONTROLS (Layout Switcher + Sun/Moon Switch)
+   ============================================================ */
+.top-controls-bar {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.apple-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  gap: 2px;
+}
+
+.apple-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  color: var(--ink-muted);
+  background: transparent;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.apple-seg-btn:hover {
+  color: var(--ink);
+}
+
+.apple-seg-btn.is-active {
+  background: var(--surface-raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+[data-theme="light"] .apple-seg-btn.is-active {
+  background: var(--surface-subtle);
+}
+
+.apple-seg-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ============================================================
+   2x2 FEATURED WORK GRID & BENTO / GRID LAYOUT MODES
+   ============================================================ */
+.featured-section {
+  margin-top: 48px;
+}
+
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-bar-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.section-bar-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.section-bar-link:hover {
+  opacity: 0.8;
+}
+
+.featured-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 680px) {
+  .featured-work-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.featured-proj-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
+}
+
+.featured-proj-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.featured-proj-media {
+  aspect-ratio: 16 / 10;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.featured-proj-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-proj-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.featured-proj-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.featured-proj-meta .serial {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.featured-proj-meta .date {
+  color: var(--ink-muted);
+}
+
+.featured-proj-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.featured-proj-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Grid Mode Override for Home Bento */
+[data-layout="grid"] .home-bento {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+[data-layout="grid"] .bento-tile {
+  min-height: 170px;
+  padding: 22px;
+}
+
+[data-layout="grid"] .garden-fan-card {
+  transform: none !important;
+}
+
+@media (max-width: 680px) {
+  .top-controls-bar {
+    top: 14px;
+    right: 16px;
+  }
+  [data-layout="grid"] .home-bento {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ============================================================
+   NORMALIZED MARGINS & PADDING ACROSS SECTIONS & CTAS
+   ============================================================ */
+.home-shell {
+  padding: 76px 24px 88px;
+}
+
+.home-bento {
+  margin-top: 32px;
+  gap: 20px;
+}
+
+.bento-tile {
+  padding: 22px;
+}
+
+.contact-strip {
+  margin-top: 36px;
+}
+
+.back-pill {
+  padding: 8px 16px;
+}
+
+@media (max-width: 680px) {
+  .home-shell {
+    padding: 68px 18px 64px;
+  }
+  .featured-section {
+    margin-top: 36px;
+  }
+  .home-bento {
+    margin-top: 24px;
+    gap: 16px;
+  }
+  .bento-tile {
+    padding: 18px;
+    min-height: 180px;
+  }
+  .featured-proj-body {
+    padding: 16px 18px 18px;
   }
 }

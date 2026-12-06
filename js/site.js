@@ -32,23 +32,50 @@ window.SITE_CONFIG = {
 (function initSite() {
   const html = document.documentElement;
   const savedTheme = localStorage.getItem('folio_theme') || 'dark';
+  const savedLayout = localStorage.getItem('folio_layout') || 'bento';
   html.setAttribute('data-theme', savedTheme);
+  html.setAttribute('data-layout', savedLayout);
 
-  /* Theme Toggle */
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('folio_theme', theme);
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      const active = btn.dataset.themeSet === theme;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   function toggleTheme() {
     const cur = html.getAttribute('data-theme') || 'dark';
-    const next = cur === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('folio_theme', next);
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(next === 'light'));
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  function applyLayout(layout) {
+    html.setAttribute('data-layout', layout);
+    localStorage.setItem('folio_layout', layout);
+    document.querySelectorAll('[data-layout-set]').forEach((btn) => {
+      const active = btn.dataset.layoutSet === layout;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    /* Mount Theme Toggle listeners */
+    applyTheme(savedTheme);
+    applyLayout(savedLayout);
+
+    /* Mount Apple-style Theme & Layout Switchers */
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
+    });
     document.querySelectorAll('[data-theme-toggle], #themeToggle').forEach((btn) => {
-      btn.addEventListener('click', toggleTheme);
+      if (!btn.hasAttribute('data-theme-set')) {
+        btn.addEventListener('click', toggleTheme);
+      }
+    });
+    document.querySelectorAll('[data-layout-set]').forEach((btn) => {
+      btn.addEventListener('click', () => applyLayout(btn.dataset.layoutSet));
     });
 
     /* Hydrate ContactStrip containers if present */

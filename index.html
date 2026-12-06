@@ -14,18 +14,32 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script src="./js/site.js" defer></script>
 </head>
 <body data-page="index">
 
-<!-- Top-Right Theme Toggle -->
-<button class="theme-pill-top" id="themeToggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme [T]">
-  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <span>[T]</span>
-</button>
+<!-- Top-Right Apple-Style Controls: Bento/Grid Switcher + Sun/Moon Theme Switch -->
+<div class="top-controls-bar">
+  <div class="apple-segmented" role="group" aria-label="Layout style">
+    <button type="button" class="apple-seg-btn is-active" data-layout-set="bento" aria-label="Bento layout" title="Bento layout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>
+    </button>
+    <button type="button" class="apple-seg-btn" data-layout-set="grid" aria-label="Grid layout" title="Grid layout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+    </button>
+  </div>
+
+  <div class="apple-segmented" role="group" aria-label="Color theme">
+    <button type="button" class="apple-seg-btn" data-theme-set="light" aria-label="Light mode" title="Light mode [T]">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="apple-seg-btn is-active" data-theme-set="dark" aria-label="Dark mode" title="Dark mode [T]">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</div>
 
 <main class="home-shell">
 
@@ -35,13 +49,13 @@
       <img src="./assets/avatar.jpg" alt="Sumit Rai" class="home-avatar-sq" width="54" height="54" />
       <div class="home-intro-titles">
         <h1 id="home-heading">Hey there, I'm Sumit</h1>
-        <p class="home-intro-subtitle">a senior product designer based in New Delhi</p>
+        <p class="home-intro-subtitle">Senior Product Designer &middot; New Delhi, India</p>
       </div>
     </div>
 
     <div data-scissors-root>
       <p class="home-intro-body">
-        I'm a product designer with 10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, and consumer apps. Currently founding <span class="pill-mark pill-blue">Raimage Design</span>, previously led product design for <span class="pill-mark pill-amber">FactApp</span> across 7+ products at <span class="pill-mark pill-pink">Edfora Infotech</span>, and <span class="pill-mark pill-green">mentored an 8-member team</span>.
+        10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, and consumer apps. Founding Designer at <span class="pill-mark pill-blue">Raimage Design</span>; previously led product design for <span class="pill-mark pill-amber">FactApp</span> across 7+ products at <span class="pill-mark pill-pink">Edfora Infotech</span> and <span class="pill-mark pill-green">mentored an 8-member team</span>.
       </p>
 
       <div class="scissors-wrap">
@@ -60,16 +74,16 @@
 
         <div class="scissors-extra" id="home-about-unfolded" data-scissors-extra hidden>
           <p>
-            Before Raimage Design<sup class="fn-ref">1</sup>, I spent two years at Edfora Infotech designing and launching FactApp<sup class="fn-ref">2</sup> — an AI-powered education platform for JEE students — where gamification drove 25% higher learning hours, 20% higher active usage, and 35% higher click-through alongside a reusable design system.
+            At Edfora Infotech<sup class="fn-ref">1</sup>, I designed and launched FactApp<sup class="fn-ref">2</sup> — an AI-powered education platform for JEE students — driving 35% higher click-through, 25% higher learning hours, and 20% higher active usage through gamification alongside a reusable design system.
           </p>
           <p>
-            Earlier, at Matra Design Thinking &amp; AI, I shipped product experiences for Modicare, Navtech, and Xalt, after starting out as a freelance product and brand designer crafting 80+ watch concepts and brand systems that contributed to a 47% sales increase<sup class="fn-ref">3</sup>. Today I use ChatGPT and the OpenAI API directly inside my design workflows.
+            Earlier at Matra Design Thinking &amp; AI, I designed product experiences for Modicare, Navtech, and Xalt, following freelance work delivering 80+ watch concepts and brand systems contributing to a 47% sales increase<sup class="fn-ref">3</sup>. I integrate ChatGPT and the OpenAI API into daily design workflows.
           </p>
 
           <ol class="footnotes-list">
             <li>Raimage Design (Apr 2025 – Present): independent studio for product, brand, and AI-augmented design.</li>
-            <li>FactApp at Edfora Infotech (Mar 2023 – Apr 2025): also mentored an 8-member design team across 7+ products.</li>
-            <li>Freelance (Mar 2019 – Oct 2021): yes, 80+ watch concepts is as many dials as it sounds.</li>
+            <li>Edfora Infotech (Mar 2023 – Apr 2025): Senior Product Designer across 7+ products, mentoring 8 designers.</li>
+            <li>Freelance (Mar 2019 – Oct 2021): 80+ watch concepts and brand identity systems.</li>
           </ol>
 
           <button type="button" class="fold-back-btn" data-scissors-fold>Fold it back &uarr;</button>
@@ -78,23 +92,74 @@
     </div>
   </section>
 
-  <!-- BENTO TILES -->
-  <section class="home-bento" aria-label="Portfolio sections">
+  <!-- FEATURED WORK: 2x2 GRID -->
+  <section class="featured-section reveal-on-scroll" aria-labelledby="featured-heading">
+    <div class="section-bar">
+      <h2 id="featured-heading" class="section-bar-title">Featured Work [W]</h2>
+      <a href="projects.html" class="section-bar-link">All 5 Case Studies &rarr;</a>
+    </div>
 
-    <!-- Tile 1: Featured Work [W] -->
-    <a href="projects.html" class="bento-tile span-2 reveal-on-scroll">
-      <div>
-        <div class="bento-tile-head">
-          <span class="bento-tile-label">Featured Work</span>
-          <span class="bento-tile-key">[W]</span>
+    <div class="featured-work-grid">
+      <a href="projects.html#factapp" class="featured-proj-card">
+        <div class="featured-proj-media">
+          <img src="./assets/proj_community.png" alt="FactApp AI EdTech Platform" loading="lazy" />
         </div>
-        <h2 style="font-size: 20px; margin-bottom: 6px;">FactApp, Community, Quayo Basket, EduManage &amp; Musafir</h2>
-        <p style="font-size: 14px; color: var(--ink-soft);">Case studies across AI EdTech, SaaS dashboards, mobile grocery, and travel.</p>
-      </div>
-      <div class="bento-featured-media">
-        <img src="./assets/proj_community.png" alt="Featured product design work preview" loading="lazy" />
-      </div>
-    </a>
+        <div class="featured-proj-body">
+          <div class="featured-proj-meta">
+            <span class="serial">0004 &middot; AI EdTech</span>
+            <span class="date">14.03.25</span>
+          </div>
+          <h3 class="featured-proj-title">FactApp</h3>
+          <p class="featured-proj-desc">AI-powered JEE learning platform driving 35% higher click-through and 25% higher learning hours.</p>
+        </div>
+      </a>
+
+      <a href="projects.html#community" class="featured-proj-card">
+        <div class="featured-proj-media">
+          <img src="./assets/proj_community.png" alt="Community Student Hub" loading="lazy" />
+        </div>
+        <div class="featured-proj-body">
+          <div class="featured-proj-meta">
+            <span class="serial">0003 &middot; EdTech</span>
+            <span class="date">10.01.25</span>
+          </div>
+          <h3 class="featured-proj-title">Community</h3>
+          <p class="featured-proj-desc">Student learning hub built around peer Q&amp;A, shared course resources, and engagement.</p>
+        </div>
+      </a>
+
+      <a href="projects.html#quayo" class="featured-proj-card">
+        <div class="featured-proj-media">
+          <img src="./assets/proj_quayo.png" alt="Quayo Basket Grocery App" loading="lazy" />
+        </div>
+        <div class="featured-proj-body">
+          <div class="featured-proj-meta">
+            <span class="serial">0002 &middot; Mobile Commerce</span>
+            <span class="date">18.08.24</span>
+          </div>
+          <h3 class="featured-proj-title">Quayo Basket</h3>
+          <p class="featured-proj-desc">Grocery mobile application paired with a brand identity system for rapid checkout.</p>
+        </div>
+      </a>
+
+      <a href="projects.html#edumanage" class="featured-proj-card">
+        <div class="featured-proj-media">
+          <img src="./assets/proj_edumanage.png" alt="EduManage Institution CMS" loading="lazy" />
+        </div>
+        <div class="featured-proj-body">
+          <div class="featured-proj-meta">
+            <span class="serial">0001 &middot; SaaS CMS</span>
+            <span class="date">05.05.24</span>
+          </div>
+          <h3 class="featured-proj-title">EduManage</h3>
+          <p class="featured-proj-desc">Institution dashboard unifying academic operations, student records, and CMS workflows.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- BENTO / GRID TILES -->
+  <section class="home-bento" aria-label="Portfolio sections">
 
     <!-- Tile 2: Digital Garden [G] (Fanned Note Stack) -->
     <a href="garden.html" class="bento-tile reveal-on-scroll">
