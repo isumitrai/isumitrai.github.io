@@ -5879,57 +5879,28 @@ body {
 }
 
 .scissors-extra {
-  margin-top: 14px;
-  padding: 22px 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  margin-top: 0;
+  padding: 16px 0 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.scissors-stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px dashed var(--line-strong);
-}
-
-@media (max-width: 560px) {
-  .scissors-stats-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .scissors-extra {
-    padding: 18px;
-  }
-}
-
-.scissors-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.scissors-stat-val {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.scissors-stat-lbl {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
+  max-width: 64ch;
 }
 
 .scissors-extra p {
-  font-size: 15.5px;
-  line-height: 1.72;
+  font-size: 18px;
+  line-height: 1.75;
   color: var(--ink-soft);
+}
+
+@media (max-width: 680px) {
+  .scissors-extra p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
 }
 
 .fn-ref {
