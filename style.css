@@ -5743,10 +5743,11 @@ body {
 }
 
 .home-intro-titles h1 {
+  font-family: 'DM Sans', var(--font-sans);
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
   color: var(--ink);
   margin: 0;
 }
@@ -5808,29 +5809,9 @@ body {
   background: var(--surface);
   color: var(--accent);
   flex-shrink: 0;
-  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease;
-}
-
-.scissors-divider-btn:hover .scissors-icon {
-  transform: translateX(8px) rotate(-14deg);
-  border-color: var(--accent);
-}
-
-.scissors-wrap.is-unfolded .scissors-icon {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.scissors-wrap.is-unfolded .scissors-dashed-line {
-  border-top-color: var(--accent);
-  opacity: 0.45;
-}
-
-.scissors-dashed-line {
-  flex: 1;
-  height: 1px;
-  border-top: 1px dashed var(--line-strong);
-  transition: border-color var(--dur-base) ease, opacity var(--dur-base) ease;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.28s var(--ease-out), border-color var(--dur-fast) ease;
 }
 
 .scissors-hint {
@@ -5838,11 +5819,46 @@ body {
   font-size: 11px;
   color: var(--ink-muted);
   white-space: nowrap;
-  transition: color var(--dur-fast) ease;
+  opacity: 0;
+  transition: opacity 0.25s ease, color var(--dur-fast) ease;
 }
 
-.scissors-divider-btn:hover .scissors-hint {
+.scissors-dashed-line {
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed var(--line);
+  transition: border-color var(--dur-base) ease, opacity var(--dur-base) ease;
+}
+
+[data-scissors-root]:hover .scissors-icon,
+.scissors-divider-btn:hover .scissors-icon,
+.scissors-divider-btn:focus-visible .scissors-icon {
+  opacity: 1;
+  transform: translateX(0) rotate(-10deg);
+  border-color: var(--accent);
+}
+
+[data-scissors-root]:hover .scissors-hint,
+.scissors-divider-btn:hover .scissors-hint,
+.scissors-divider-btn:focus-visible .scissors-hint {
+  opacity: 1;
   color: var(--accent);
+}
+
+[data-scissors-root]:hover .scissors-dashed-line {
+  border-top-color: var(--accent);
+}
+
+.scissors-wrap.is-unfolded .scissors-divider-btn {
+  display: none;
+}
+
+@media (hover: none) {
+  .scissors-icon,
+  .scissors-hint {
+    opacity: 0.8;
+    transform: none;
+  }
 }
 
 /* Smooth Paper-Fold Accordion */
@@ -6796,19 +6812,65 @@ html, body {
   margin: 0;
 }
 
-/* Grid Mode Override for Home Bento */
+/* Two View Modes: Bento (default) vs List (Plain Vertical + 2x2 Featured Grid) */
+.plain-list-view {
+  display: none;
+}
+
+[data-layout="list"] .home-bento,
 [data-layout="grid"] .home-bento {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  display: none;
 }
 
-[data-layout="grid"] .bento-tile {
-  min-height: 170px;
-  padding: 22px;
+[data-layout="list"] .plain-list-view,
+[data-layout="grid"] .plain-list-view {
+  display: block;
 }
 
-[data-layout="grid"] .garden-fan-card {
-  transform: none !important;
+.plain-index-list {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.plain-index-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  transition: padding-left var(--dur-fast) var(--ease-out), color var(--dur-fast) ease;
+}
+
+.plain-index-row:hover {
+  padding-left: 10px;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.plain-index-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.plain-index-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.plain-index-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.plain-index-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 @media (max-width: 680px) {
@@ -6816,9 +6878,9 @@ html, body {
     top: 14px;
     right: 16px;
   }
-  [data-layout="grid"] .home-bento {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .plain-index-row {
+    flex-direction: column;
+    gap: 4px;
   }
 }
 

@@ -164,6 +164,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   let selectedBookIdx = 0;
+  let hoveringShelf = false;
+  let swapTimer = null;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showBookDetail(book, styleObj) {
     document.getElementById('shelfDetailChip').style.background = styleObj.bg;
@@ -176,50 +179,70 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('shelfDetailLink').href = book.link || '#';
   }
 
+  function makeBookEl(book, idx) {
+    const st = SPINE_STYLES[idx % SPINE_STYLES.length];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `shelf-book s-${st.s}` + (idx === selectedBookIdx ? ' is-sel' : '');
+    btn.setAttribute('role', 'listitem');
+    btn.setAttribute('aria-label', `${book.title}, ${book.author}`);
+    btn.title = `${book.title} — ${book.author}`;
+    const tilt = (Math.random() * 4 - 2).toFixed(1);
+    btn.style.cssText = `background:${st.bg};width:${st.w}px;height:${st.h}px;--c:${st.c};--a:${st.a};--tilt:${tilt}deg`;
+    btn.dataset.idx = idx;
+
+    const t = document.createElement('span');
+    t.className = `shelf-book-t ${st.f}` + (idx % 3 === 0 ? ' up' : '');
+    const f = fitTitle(book.title, st);
+    t.style.fontSize = f.size.toFixed(1) + 'px';
+    f.lines.forEach((line) => {
+      const span = document.createElement('span');
+      span.textContent = line;
+      t.appendChild(span);
+    });
+
+    const g = document.createElement('span');
+    g.className = 'shelf-book-g';
+    g.textContent = st.g;
+    if (st.g.length > 2) g.style.fontSize = '9.5px';
+
+    btn.append(t, g);
+    btn.addEventListener('mouseenter', () => { hoveringShelf = true; showBookDetail(book, st); });
+    btn.addEventListener('mouseleave', () => { hoveringShelf = false; const books = data.books || []; showBookDetail(books[selectedBookIdx], SPINE_STYLES[selectedBookIdx % SPINE_STYLES.length]); });
+    btn.addEventListener('focus', () => showBookDetail(book, st));
+    btn.addEventListener('click', () => {
+      selectedBookIdx = idx;
+      shelfEl.querySelectorAll('.shelf-book').forEach((el) => el.classList.toggle('is-sel', +el.dataset.idx === idx));
+      showBookDetail(book, st);
+    });
+    return btn;
+  }
+
   function renderBooksShelf() {
     const books = data.books || [];
     if (!shelfEl || !books.length) return;
     shelfEl.innerHTML = '';
-
-    books.forEach((book, idx) => {
-      const st = SPINE_STYLES[idx % SPINE_STYLES.length];
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `shelf-book s-${st.s}` + (idx === selectedBookIdx ? ' is-sel' : '');
-      btn.setAttribute('role', 'listitem');
-      btn.setAttribute('aria-label', `${book.title}, ${book.author}`);
-      btn.title = `${book.title} — ${book.author}`;
-      const tilt = ((idx % 5) - 2) * 0.8;
-      btn.style.cssText = `background:${st.bg};width:${st.w}px;height:${st.h}px;--c:${st.c};--a:${st.a};--tilt:${tilt.toFixed(1)}deg`;
-
-      const t = document.createElement('span');
-      t.className = `shelf-book-t ${st.f}` + (idx % 3 === 0 ? ' up' : '');
-      const f = fitTitle(book.title, st);
-      t.style.fontSize = f.size.toFixed(1) + 'px';
-      f.lines.forEach((line) => {
-        const span = document.createElement('span');
-        span.textContent = line;
-        t.appendChild(span);
-      });
-
-      const g = document.createElement('span');
-      g.className = 'shelf-book-g';
-      g.textContent = st.g;
-      if (st.g.length > 2) g.style.fontSize = '9.5px';
-
-      btn.append(t, g);
-      btn.addEventListener('mouseenter', () => showBookDetail(book, st));
-      btn.addEventListener('mouseleave', () => showBookDetail(books[selectedBookIdx], SPINE_STYLES[selectedBookIdx % SPINE_STYLES.length]));
-      btn.addEventListener('focus', () => showBookDetail(book, st));
-      btn.addEventListener('click', () => {
-        selectedBookIdx = idx;
-        shelfEl.querySelectorAll('.shelf-book').forEach((el, k) => el.classList.toggle('is-sel', k === idx));
-        showBookDetail(book, st);
-      });
-      shelfEl.appendChild(btn);
-    });
-
+    books.forEach((book, idx) => shelfEl.appendChild(makeBookEl(book, idx)));
     showBookDetail(books[selectedBookIdx], SPINE_STYLES[selectedBookIdx % SPINE_STYLES.length]);
+
+    clearInterval(swapTimer);
+    swapTimer = setInterval(async () => {
+      if (hoveringShelf || document.hidden || shelfBox.hidden || books.length < 2) return;
+      const children = [...shelfEl.children];
+      const candidates = children.filter((el) => +el.dataset.idx !== selectedBookIdx);
+      if (!candidates.length) return;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      const idx = +pick.dataset.idx;
+      const st = SPINE_STYLES[idx % SPINE_STYLES.length];
+      if (!RM && pick.animate) {
+        await pick.animate([{ opacity: 1 }, { transform: 'translateY(-40px)', opacity: 0 }], { duration: 360, easing: 'ease-in' }).finished;
+      }
+      const fresh = makeBookEl(books[idx], idx);
+      pick.replaceWith(fresh);
+      if (!RM && fresh.animate) {
+        fresh.animate([{ transform: 'translateY(40px)', opacity: 0 }, { transform: `rotate(${fresh.style.getPropertyValue('--tilt')})`, opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+      }
+    }, 4500);
   }
 
   function render(tab) {

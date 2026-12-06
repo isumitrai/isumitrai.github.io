@@ -20,14 +20,14 @@
 </head>
 <body data-page="index">
 
-<!-- Top-Right Apple-Style Controls: Bento/Grid Switcher + Sun/Moon Theme Switch -->
+<!-- Top-Right Apple-Style Controls: Bento/List Switcher + Sun/Moon Theme Switch -->
 <div class="top-controls-bar">
-  <div class="apple-segmented" role="group" aria-label="Layout style">
-    <button type="button" class="apple-seg-btn is-active" data-layout-set="bento" aria-label="Bento layout" title="Bento layout">
+  <div class="apple-segmented" role="group" aria-label="View mode">
+    <button type="button" class="apple-seg-btn is-active" data-layout-set="bento" aria-label="Bento view" title="Bento view">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>
     </button>
-    <button type="button" class="apple-seg-btn" data-layout-set="grid" aria-label="Grid layout" title="Grid layout">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+    <button type="button" class="apple-seg-btn" data-layout-set="list" aria-label="List view" title="List view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
     </button>
   </div>
 
@@ -111,74 +111,117 @@
     </div>
   </section>
 
-  <!-- FEATURED WORK: 2x2 GRID -->
-  <section class="featured-section reveal-on-scroll" aria-labelledby="featured-heading">
-    <div class="section-bar">
-      <h2 id="featured-heading" class="section-bar-title">Featured Work [W]</h2>
-      <a href="projects.html" class="section-bar-link">All 5 Case Studies &rarr;</a>
-    </div>
+  <!-- LIST / PLAIN VIEW (Minimalist Vertical + 2x2 Featured Grid) -->
+  <div class="plain-list-view">
+    <section class="featured-section reveal-on-scroll" aria-labelledby="featured-heading">
+      <div class="section-bar">
+        <h2 id="featured-heading" class="section-bar-title">Featured Work [W]</h2>
+        <a href="projects.html" class="section-bar-link">All 5 Case Studies &rarr;</a>
+      </div>
 
-    <div class="featured-work-grid">
-      <a href="projects.html#factapp" class="featured-proj-card">
-        <div class="featured-proj-media">
-          <img src="./assets/proj_community.png" alt="FactApp AI EdTech Platform" loading="lazy" />
-        </div>
-        <div class="featured-proj-body">
-          <div class="featured-proj-meta">
-            <span class="serial">0004 &middot; AI EdTech</span>
-            <span class="date">14.03.25</span>
+      <div class="featured-work-grid">
+        <a href="projects.html#factapp" class="featured-proj-card">
+          <div class="featured-proj-media">
+            <img src="./assets/proj_community.png" alt="FactApp AI EdTech Platform" loading="lazy" />
           </div>
-          <h3 class="featured-proj-title">FactApp</h3>
-          <p class="featured-proj-desc">AI-powered JEE learning platform driving 35% higher click-through and 25% higher learning hours.</p>
-        </div>
-      </a>
-
-      <a href="projects.html#community" class="featured-proj-card">
-        <div class="featured-proj-media">
-          <img src="./assets/proj_community.png" alt="Community Student Hub" loading="lazy" />
-        </div>
-        <div class="featured-proj-body">
-          <div class="featured-proj-meta">
-            <span class="serial">0003 &middot; EdTech</span>
-            <span class="date">10.01.25</span>
+          <div class="featured-proj-body">
+            <div class="featured-proj-meta">
+              <span class="serial">01 &middot; AI EdTech</span>
+              <span class="date">14.03.25</span>
+            </div>
+            <h3 class="featured-proj-title">FactApp</h3>
+            <p class="featured-proj-desc">AI-powered JEE learning platform driving 35% higher click-through and 25% higher learning hours.</p>
           </div>
-          <h3 class="featured-proj-title">Community</h3>
-          <p class="featured-proj-desc">Student learning hub built around peer Q&amp;A, shared course resources, and engagement.</p>
-        </div>
-      </a>
+        </a>
 
-      <a href="projects.html#quayo" class="featured-proj-card">
-        <div class="featured-proj-media">
-          <img src="./assets/proj_quayo.png" alt="Quayo Basket Grocery App" loading="lazy" />
-        </div>
-        <div class="featured-proj-body">
-          <div class="featured-proj-meta">
-            <span class="serial">0002 &middot; Mobile Commerce</span>
-            <span class="date">18.08.24</span>
+        <a href="projects.html#community" class="featured-proj-card">
+          <div class="featured-proj-media">
+            <img src="./assets/proj_community.png" alt="Community Student Hub" loading="lazy" />
           </div>
-          <h3 class="featured-proj-title">Quayo Basket</h3>
-          <p class="featured-proj-desc">Grocery mobile application paired with a brand identity system for rapid checkout.</p>
-        </div>
-      </a>
-
-      <a href="projects.html#edumanage" class="featured-proj-card">
-        <div class="featured-proj-media">
-          <img src="./assets/proj_edumanage.png" alt="EduManage Institution CMS" loading="lazy" />
-        </div>
-        <div class="featured-proj-body">
-          <div class="featured-proj-meta">
-            <span class="serial">0001 &middot; SaaS CMS</span>
-            <span class="date">05.05.24</span>
+          <div class="featured-proj-body">
+            <div class="featured-proj-meta">
+              <span class="serial">02 &middot; EdTech</span>
+              <span class="date">10.01.25</span>
+            </div>
+            <h3 class="featured-proj-title">Community</h3>
+            <p class="featured-proj-desc">Student learning hub built around peer Q&amp;A, shared course resources, and engagement.</p>
           </div>
-          <h3 class="featured-proj-title">EduManage</h3>
-          <p class="featured-proj-desc">Institution dashboard unifying academic operations, student records, and CMS workflows.</p>
-        </div>
-      </a>
-    </div>
-  </section>
+        </a>
 
-  <!-- BENTO / GRID TILES -->
+        <a href="projects.html#quayo" class="featured-proj-card">
+          <div class="featured-proj-media">
+            <img src="./assets/proj_quayo.png" alt="Quayo Basket Grocery App" loading="lazy" />
+          </div>
+          <div class="featured-proj-body">
+            <div class="featured-proj-meta">
+              <span class="serial">03 &middot; Mobile Commerce</span>
+              <span class="date">18.08.24</span>
+            </div>
+            <h3 class="featured-proj-title">Quayo Basket</h3>
+            <p class="featured-proj-desc">Grocery mobile application paired with a brand identity system for rapid checkout.</p>
+          </div>
+        </a>
+
+        <a href="projects.html#edumanage" class="featured-proj-card">
+          <div class="featured-proj-media">
+            <img src="./assets/proj_edumanage.png" alt="EduManage Institution CMS" loading="lazy" />
+          </div>
+          <div class="featured-proj-body">
+            <div class="featured-proj-meta">
+              <span class="serial">04 &middot; SaaS CMS</span>
+              <span class="date">05.05.24</span>
+            </div>
+            <h3 class="featured-proj-title">EduManage</h3>
+            <p class="featured-proj-desc">Institution dashboard unifying academic operations, student records, and CMS workflows.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <nav class="plain-index-list" aria-label="Sections directory">
+      <a href="garden.html" class="plain-index-row">
+        <span class="plain-index-left"><span class="plain-index-num">01</span><span class="plain-index-title">Digital Garden</span></span>
+        <span class="plain-index-meta">[G] &middot; Notes</span>
+      </a>
+      <a href="work-with-me.html" class="plain-index-row">
+        <span class="plain-index-left"><span class="plain-index-num">02</span><span class="plain-index-title">Work With Me</span></span>
+        <span class="plain-index-meta">[S] &middot; 01 / 02 / 03</span>
+      </a>
+      <a href="resources.html" class="plain-index-row">
+        <span class="plain-index-left"><span class="plain-index-num">03</span><span class="plain-index-title">Resources</span></span>
+        <span class="plain-index-meta">[R] &middot; 12 Books &amp; Setup</span>
+      </a>
+      <a href="writing.html" class="plain-index-row">
+        <span class="plain-index-left"><span class="plain-index-num">04</span><span class="plain-index-title">Writing</span></span>
+        <span class="plain-index-meta">[B] &middot; 3 Essays</span>
+      </a>
+      <a href="playground.html" class="plain-index-row">
+        <span class="plain-index-left"><span class="plain-index-num">05</span><span class="plain-index-title">Playground</span></span>
+        <span class="plain-index-meta">[P] &middot; 6 Experiments</span>
+      </a>
+      <a href="resume.html" class="plain-index-row">
+        <span class="plain-index-left"><span class="plain-index-num">06</span><span class="plain-index-title">Resume &amp; About</span></span>
+        <span class="plain-index-meta">[A] &middot; CV &amp; Timeline</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- BENTO VIEW (Original Single Bento Section) -->
   <section class="home-bento" aria-label="Portfolio sections">
+    <!-- Tile 1: Featured Work [W] -->
+    <a href="projects.html" class="bento-tile span-2 reveal-on-scroll">
+      <div>
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">01 &middot; Featured Work</span>
+          <span class="bento-tile-key">[W]</span>
+        </div>
+        <h2 style="font-size: 20px; margin-bottom: 6px;">FactApp, Community, Quayo Basket, EduManage &amp; Musafir</h2>
+        <p style="font-size: 14px; color: var(--ink-soft);">Case studies across AI EdTech, SaaS dashboards, mobile commerce, and travel.</p>
+      </div>
+      <div class="bento-featured-media">
+        <img src="./assets/proj_community.png" alt="Featured product design work preview" loading="lazy" />
+      </div>
+    </a>
 
     <!-- Tile 2: Digital Garden [G] (Fanned Note Stack) -->
     <a href="garden.html" class="bento-tile reveal-on-scroll">
