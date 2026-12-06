@@ -5812,14 +5812,25 @@ body {
 }
 
 .scissors-divider-btn:hover .scissors-icon {
-  transform: translateX(6px) rotate(-12deg);
+  transform: translateX(8px) rotate(-14deg);
   border-color: var(--accent);
+}
+
+.scissors-wrap.is-unfolded .scissors-icon {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.scissors-wrap.is-unfolded .scissors-dashed-line {
+  border-top-color: var(--accent);
+  opacity: 0.45;
 }
 
 .scissors-dashed-line {
   flex: 1;
   height: 1px;
   border-top: 1px dashed var(--line-strong);
+  transition: border-color var(--dur-base) ease, opacity var(--dur-base) ease;
 }
 
 .scissors-hint {
@@ -5827,26 +5838,81 @@ body {
   font-size: 11px;
   color: var(--ink-muted);
   white-space: nowrap;
+  transition: color var(--dur-fast) ease;
 }
 
 .scissors-divider-btn:hover .scissors-hint {
   color: var(--accent);
 }
 
+/* Smooth Paper-Fold Accordion */
+.scissors-fold-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.38s var(--ease-out), opacity 0.28s ease;
+}
+
+.scissors-wrap.is-unfolded .scissors-fold-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.scissors-fold-inner {
+  overflow: hidden;
+}
+
 .scissors-extra {
-  padding-top: 20px;
+  margin-top: 14px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.scissors-extra[hidden] {
-  display: none;
+.scissors-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+@media (max-width: 560px) {
+  .scissors-stats-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .scissors-extra {
+    padding: 18px;
+  }
+}
+
+.scissors-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scissors-stat-val {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.scissors-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
 }
 
 .scissors-extra p {
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: 15.5px;
+  line-height: 1.72;
   color: var(--ink-soft);
 }
 

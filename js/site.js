@@ -103,15 +103,18 @@ window.SITE_CONFIG = {
 
     /* Scissors Intro Interaction (Home & About) */
     document.querySelectorAll('[data-scissors-root]').forEach((root) => {
+      const wrap = root.querySelector('.scissors-wrap') || root;
       const trigger = root.querySelector('[data-scissors-trigger]');
       const foldBack = root.querySelector('[data-scissors-fold]');
       const extra = root.querySelector('[data-scissors-extra]');
+      const hint = root.querySelector('.scissors-hint');
       if (!trigger || !extra) return;
 
       const setExpanded = (open) => {
         trigger.setAttribute('aria-expanded', String(open));
-        root.classList.toggle('is-unfolded', open);
-        extra.hidden = !open;
+        wrap.classList.toggle('is-unfolded', open);
+        extra.setAttribute('aria-hidden', String(!open));
+        if (hint) hint.textContent = open ? 'Snipped open' : 'Cut to read more';
         if (!open) trigger.focus();
       };
 
