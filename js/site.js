@@ -90,7 +90,7 @@ window.SITE_CONFIG = {
             <div class="contact-direct-links">
               <a href="mailto:${cfg.email}">${cfg.email}</a>
               <span style="color: var(--ink-faint);">&middot;</span>
-              <a href="tel:${cfg.phone.replace(/\s+/g, '')}">${cfg.phone}</a>
+              <button type="button" class="copy-email-btn" data-phone-reveal aria-expanded="false" style="margin-left: 0;">Show number</button>
             </div>
           </div>
           <button type="button" class="copy-email-btn" data-copy-email aria-label="Copy email address" style="margin-left: 0;">Copy email</button>
@@ -216,6 +216,20 @@ window.SITE_CONFIG = {
         const orig = btn.textContent;
         btn.textContent = 'Copied ✓';
         setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    });
+
+    /* Click-to-Reveal Phone Number */
+    document.querySelectorAll('[data-phone-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const revealed = btn.getAttribute('aria-expanded') === 'true';
+        if (revealed) {
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = 'Show number';
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          btn.innerHTML = `<a href="tel:${window.SITE_CONFIG.phone.replace(/\s+/g, '')}" onclick="event.stopPropagation()" style="color: inherit; text-decoration: none;">${window.SITE_CONFIG.phone}</a>`;
+        }
       });
     });
 
