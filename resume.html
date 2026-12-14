@@ -45,109 +45,188 @@
       Senior Product Designer | UX Designer &middot; Delhi, India &middot; Available to join immediately.
     </p>
 
-    <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
       <a href="assets/Sumit_Rai_Resume.pdf" download class="back-pill" style="background: var(--accent); color: #111111; border-color: var(--accent); font-weight: 600;">
-        Download resume (PDF) &darr;
+        Download PDF &darr;
       </a>
       <button type="button" id="downloadWordBtn" class="back-pill">
-        Download resume (Word) &darr;
+        Download Word (.doc) &darr;
+      </button>
+      <button type="button" onclick="window.print()" class="back-pill">
+        Print Sheet
       </button>
     </div>
   </aside>
 
   <main class="inner-main" id="resumeContent">
-    <div class="offer-stack">
-
-      <!-- Summary -->
-      <section class="offer-card" style="padding: 24px;">
-        <div class="offer-card-top" style="padding: 0 0 12px;">
-          <span class="offer-audience">SUMMARY</span>
-          <span class="offer-number">01</span>
-        </div>
-        <p style="font-size: 15.5px; line-height: 1.7; color: var(--ink-soft);">
-          Senior Product Designer with 10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps. Designed and launched FactApp (AI-powered education platform for JEE students), led product design across 7+ products at Edfora Infotech, and mentored an 8-member team. Uses ChatGPT and the OpenAI API in design workflows.
-        </p>
-      </section>
-
-      <!-- Experience -->
-      <section class="offer-card" style="padding: 24px;">
-        <div class="offer-card-top" style="padding: 0 0 16px;">
-          <span class="offer-audience">EXPERIENCE</span>
-          <span class="offer-number">02</span>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
-            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-              <strong style="font-size: 16px; color: var(--ink);">Founding Designer &mdash; Raimage Design</strong>
-              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--accent);">Apr 2025 – Present</span>
-            </div>
-            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Independent design studio delivering product design, brand identity, and AI-augmented workflows.</p>
-          </div>
-
-          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
-            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-              <strong style="font-size: 16px; color: var(--ink);">Senior Product Designer &mdash; Edfora Infotech</strong>
-              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Mar 2023 – Apr 2025</span>
-            </div>
-            <ul class="offer-bullets" style="margin-top: 8px;">
-              <li>Led product design across 7+ products and mentored an 8-member team.</li>
-              <li>Designed and launched FactApp (AI-powered education platform for JEE students), achieving 35% higher click-through.</li>
-              <li>Gamification drove 25% higher learning hours and 20% higher active usage; built a reusable design system.</li>
-            </ul>
-          </div>
-
-          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
-            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-              <strong style="font-size: 16px; color: var(--ink);">Product Designer &mdash; Matra Design Thinking &amp; AI</strong>
-              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Apr 2022 – Feb 2023</span>
-            </div>
-            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Designed digital products and AI-first workflows for Modicare, Navtech, and Xalt.</p>
-          </div>
-
-          <div style="padding-bottom: 16px; border-bottom: 1px dashed var(--line-strong);">
-            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-              <strong style="font-size: 16px; color: var(--ink);">UI/UX Designer &mdash; Matra</strong>
-              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Oct 2021 – Apr 2022</span>
-            </div>
-            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Interface design, visual systems, and high-fidelity product screens.</p>
-          </div>
-
-          <div>
-            <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-              <strong style="font-size: 16px; color: var(--ink);">Product &amp; Brand Designer &mdash; Freelance</strong>
-              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">Mar 2019 – Oct 2021</span>
-            </div>
-            <p style="font-size: 14px; color: var(--ink-soft); margin-top: 6px;">Delivered 80+ watch concepts and brand systems contributing to a 47% sales increase.</p>
+    <div class="resume-sheet">
+      <!-- Clean Resume.io-style Document Header -->
+      <div class="resume-sheet-head">
+        <div>
+          <h2 class="resume-sheet-name">Sumit Rai</h2>
+          <div class="resume-sheet-role">Senior Product Designer | UX Designer</div>
+          <div class="resume-sheet-meta">
+            <span>Delhi, India</span>
+            <span>Available to join immediately</span>
+            <span>sumitraiworks@gmail.com</span>
+            <span>+91 88003 60899</span>
           </div>
         </div>
-      </section>
-
-      <!-- Skills -->
-      <section class="offer-card" style="padding: 24px;">
-        <div class="offer-card-top" style="padding: 0 0 12px;">
-          <span class="offer-audience">SKILLS &amp; TOOLS</span>
-          <span class="offer-number">03</span>
+        <div class="resume-sheet-actions">
+          <a href="assets/Sumit_Rai_Resume.pdf" download class="back-pill" style="font-size: 11px;">PDF &darr;</a>
         </div>
-        <p style="font-size: 14.5px; line-height: 1.75; color: var(--ink-soft);">
-          Figma, Framer, Webflow, Adobe XD, Adobe CC, Design Systems, Prototyping, Product Strategy &amp; Discovery, UX/UI, Information Architecture, User Research, Usability Testing, Design Leadership, Jira, Notion, ChatGPT, OpenAI API.
-        </p>
-      </section>
+      </div>
 
-      <!-- Education & Certifications -->
-      <section class="offer-card" style="padding: 24px;">
-        <div class="offer-card-top" style="padding: 0 0 12px;">
-          <span class="offer-audience">EDUCATION &amp; CERTIFICATIONS</span>
-          <span class="offer-number">04</span>
+      <!-- 2-Column Resume Body -->
+      <div class="resume-sheet-grid">
+        <!-- Main Column -->
+        <div class="resume-col-main">
+          <section>
+            <h3 class="resume-sec-label">Profile</h3>
+            <p style="font-size: 14px; line-height: 1.65; color: var(--ink-soft);">
+              10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps. Designed and launched FactApp (AI-powered education platform for JEE students), led product design across 7+ products at Edfora Infotech, and mentored an 8-member team. Integrates ChatGPT and the OpenAI API into design workflows.
+            </p>
+          </section>
+
+          <section>
+            <h3 class="resume-sec-label">Employment History</h3>
+            <div class="resume-timeline">
+              <div class="resume-job">
+                <div class="resume-job-head">
+                  <span class="resume-job-title">Founding Designer</span>
+                  <span class="resume-job-date">Apr 2025 – Present</span>
+                </div>
+                <div class="resume-job-company">Raimage Design</div>
+                <ul class="resume-job-bullets">
+                  <li>Independent design studio delivering product design, brand identity, and AI-augmented workflows.</li>
+                </ul>
+              </div>
+
+              <div class="resume-job">
+                <div class="resume-job-head">
+                  <span class="resume-job-title">Senior Product Designer</span>
+                  <span class="resume-job-date">Mar 2023 – Apr 2025</span>
+                </div>
+                <div class="resume-job-company">Edfora Infotech</div>
+                <ul class="resume-job-bullets">
+                  <li>Led product design across 7+ products and mentored an 8-member team.</li>
+                  <li>Designed and launched FactApp (AI-powered JEE platform), achieving 35% higher click-through.</li>
+                  <li>Gamification drove 25% higher learning hours and 20% higher active usage; built a reusable design system.</li>
+                </ul>
+              </div>
+
+              <div class="resume-job">
+                <div class="resume-job-head">
+                  <span class="resume-job-title">Product Designer</span>
+                  <span class="resume-job-date">Apr 2022 – Feb 2023</span>
+                </div>
+                <div class="resume-job-company">Matra Design Thinking &amp; AI</div>
+                <ul class="resume-job-bullets">
+                  <li>Designed end-to-end digital products and AI workflows for Modicare, Navtech, and Xalt.</li>
+                </ul>
+              </div>
+
+              <div class="resume-job">
+                <div class="resume-job-head">
+                  <span class="resume-job-title">UI/UX Designer</span>
+                  <span class="resume-job-date">Oct 2021 – Apr 2022</span>
+                </div>
+                <div class="resume-job-company">Matra</div>
+                <ul class="resume-job-bullets">
+                  <li>Interface design, visual systems, and high-fidelity product screens.</li>
+                </ul>
+              </div>
+
+              <div class="resume-job">
+                <div class="resume-job-head">
+                  <span class="resume-job-title">Product &amp; Brand Designer</span>
+                  <span class="resume-job-date">Mar 2019 – Oct 2021</span>
+                </div>
+                <div class="resume-job-company">Freelance</div>
+                <ul class="resume-job-bullets">
+                  <li>Delivered 80+ watch concepts and brand systems contributing to a 47% sales increase.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="resume-sec-label">Selected Projects</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href="projects.html#factapp" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">FactApp &nearr;</a>
+              <a href="projects.html#community" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">Community &nearr;</a>
+              <a href="projects.html#quayo" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">Quayo Basket &nearr;</a>
+              <a href="projects.html#edumanage" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">EduManage &nearr;</a>
+              <a href="projects.html#musafir" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">Musafir &nearr;</a>
+            </div>
+          </section>
         </div>
-        <ul class="offer-bullets">
-          <li><strong>Design &amp; Visual Communication</strong> &mdash; Maya Academy of Advanced Creativity (2016–2018)</li>
-          <li><strong>B.Com</strong> &mdash; Delhi University (2012–2016)</li>
-          <li><strong>Foundations of UX Design</strong> &mdash; Coursera (2025)</li>
-          <li><strong>Adobe Certified Associate (Photoshop &amp; Premiere Pro)</strong> &mdash; Adobe (2016–2017)</li>
-        </ul>
-      </section>
 
+        <!-- Side Column -->
+        <aside class="resume-col-side">
+          <section>
+            <h3 class="resume-sec-label">Skills &amp; Tools</h3>
+            <div class="resume-skill-chips">
+              <span class="resume-skill-chip">Figma</span>
+              <span class="resume-skill-chip">Framer</span>
+              <span class="resume-skill-chip">Webflow</span>
+              <span class="resume-skill-chip">Adobe XD</span>
+              <span class="resume-skill-chip">Adobe CC</span>
+              <span class="resume-skill-chip">Design Systems</span>
+              <span class="resume-skill-chip">Prototyping</span>
+              <span class="resume-skill-chip">Product Strategy</span>
+              <span class="resume-skill-chip">UX/UI &amp; IA</span>
+              <span class="resume-skill-chip">User Research</span>
+              <span class="resume-skill-chip">Usability Testing</span>
+              <span class="resume-skill-chip">Design Leadership</span>
+              <span class="resume-skill-chip">Jira &amp; Notion</span>
+              <span class="resume-skill-chip">ChatGPT</span>
+              <span class="resume-skill-chip">OpenAI API</span>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="resume-sec-label">Education</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+              <div>
+                <div style="font-weight: 600; color: var(--ink);">Design &amp; Visual Communication</div>
+                <div style="color: var(--ink-soft);">Maya Academy of Advanced Creativity</div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">2016–2018</div>
+              </div>
+              <div>
+                <div style="font-weight: 600; color: var(--ink);">B.Com</div>
+                <div style="color: var(--ink-soft);">Delhi University</div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">2012–2016</div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="resume-sec-label">Certifications</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div>
+                <div style="font-weight: 600; color: var(--ink);">Foundations of UX Design</div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">Coursera &middot; 2025</div>
+              </div>
+              <div>
+                <div style="font-weight: 600; color: var(--ink);">Adobe Certified Associate</div>
+                <div style="color: var(--ink-soft);">Photoshop &amp; Premiere Pro</div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">2016–2017</div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="resume-sec-label">Links</h3>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 11.5px;">
+              <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" style="color: var(--ink-soft);">linkedin.com/in/isumitrai &nearr;</a>
+              <a href="https://www.behance.net/isumitrai" target="_blank" rel="noopener" style="color: var(--ink-soft);">behance.net/isumitrai &nearr;</a>
+              <a href="https://substack.com/@isumitrai" target="_blank" rel="noopener" style="color: var(--ink-soft);">substack.com/@isumitrai &nearr;</a>
+              <a href="https://x.com/isumitrai" target="_blank" rel="noopener" style="color: var(--ink-soft);">x.com/isumitrai &nearr;</a>
+            </div>
+          </section>
+        </aside>
+      </div>
     </div>
 
     <div class="contact-strip" data-contact-strip></div>
