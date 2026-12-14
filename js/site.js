@@ -80,26 +80,42 @@ window.SITE_CONFIG = {
       btn.addEventListener('click', () => applyLayout(btn.dataset.layoutSet));
     });
 
-    /* Hydrate ContactStrip containers if present */
+    /* Hydrate Contact + Social Handles block if present */
     document.querySelectorAll('[data-contact-strip]').forEach((el) => {
       const cfg = window.SITE_CONFIG;
+      el.className = 'contact-block';
       el.innerHTML = `
-        <a href="${cfg.handles.linkedin.url}" target="_blank" rel="noopener" class="contact-strip-cell">
-          <span class="cs-label">LINKEDIN</span>
-          <span class="cs-val">isumitrai <span>&nearr;</span></span>
-        </a>
-        <a href="${cfg.handles.behance.url}" target="_blank" rel="noopener" class="contact-strip-cell">
-          <span class="cs-label">BEHANCE</span>
-          <span class="cs-val">isumitrai <span>&nearr;</span></span>
-        </a>
-        <a href="${cfg.handles.substack.url}" target="_blank" rel="noopener" class="contact-strip-cell">
-          <span class="cs-label">SUBSTACK</span>
-          <span class="cs-val">@isumitrai <span>&nearr;</span></span>
-        </a>
-        <a href="${cfg.handles.x.url}" target="_blank" rel="noopener" class="contact-strip-cell">
-          <span class="cs-label">X / TWITTER</span>
-          <span class="cs-val">@isumitrai <span>&nearr;</span></span>
-        </a>
+        <div class="contact-direct-row">
+          <div class="contact-direct-left">
+            <span class="contact-direct-tag">Contact [C]</span>
+            <div class="contact-direct-links">
+              <a href="mailto:${cfg.email}">${cfg.email}</a>
+              <span style="color: var(--ink-faint);">&middot;</span>
+              <a href="mailto:${cfg.studioEmail}">${cfg.studioEmail}</a>
+              <span style="color: var(--ink-faint);">&middot;</span>
+              <a href="tel:${cfg.phone.replace(/\s+/g, '')}">${cfg.phone}</a>
+            </div>
+          </div>
+          <button type="button" class="copy-email-btn" data-copy-email aria-label="Copy email address" style="margin-left: 0;">Copy email</button>
+        </div>
+        <div class="contact-strip">
+          <a href="${cfg.handles.linkedin.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+            <span class="cs-label">LINKEDIN</span>
+            <span class="cs-val">isumitrai <span>&nearr;</span></span>
+          </a>
+          <a href="${cfg.handles.behance.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+            <span class="cs-label">BEHANCE</span>
+            <span class="cs-val">isumitrai <span>&nearr;</span></span>
+          </a>
+          <a href="${cfg.handles.substack.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+            <span class="cs-label">SUBSTACK</span>
+            <span class="cs-val">@isumitrai <span>&nearr;</span></span>
+          </a>
+          <a href="${cfg.handles.x.url}" target="_blank" rel="noopener" class="contact-strip-cell">
+            <span class="cs-label">X / TWITTER</span>
+            <span class="cs-val">@isumitrai <span>&nearr;</span></span>
+          </a>
+        </div>
       `;
     });
 

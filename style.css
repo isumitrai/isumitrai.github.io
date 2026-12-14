@@ -7733,3 +7733,85 @@ html, body {
     padding: 24px 20px 28px;
   }
 }
+
+/* ============================================================
+   UNIFIED CONTACT + SOCIAL HANDLES BLOCK
+   ============================================================ */
+.contact-block {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.contact-direct-row {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-direct-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contact-direct-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-direct-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.contact-direct-links a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact-direct-links a:hover {
+  color: var(--accent);
+}
+
+.contact-block .contact-strip {
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.contact-block .contact-strip-cell {
+  border-bottom: none;
+}
+
+@media (max-width: 720px) {
+  .contact-block .contact-strip-cell {
+    border-bottom: 1px solid var(--line);
+  }
+  .contact-block .contact-strip-cell:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-block .contact-strip-cell:nth-last-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .contact-block .contact-strip-cell:last-child {
+    border-bottom: none;
+  }
+}
