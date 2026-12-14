@@ -49,96 +49,25 @@
   </aside>
 
   <main class="inner-main">
-    <!-- Case Study Cards Grid -->
-    <div class="note-grid" style="margin-bottom: 48px;">
-      <a href="#factapp" class="note-card">
-        <div>
-          <div class="note-card-meta">
-            <span class="note-card-date">14.03.25</span>
-            <span class="note-card-serial">01</span>
-          </div>
-          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
-            <img src="./assets/proj_community.png" alt="FactApp" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-          <h2 class="note-card-title">FactApp</h2>
-        </div>
-        <div class="note-card-divider">
-          <p class="note-card-summary">AI-powered education platform for JEE students at Edfora Infotech.</p>
-        </div>
-      </a>
+    <!-- Quick Project Jump Bar -->
+    <nav style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;" aria-label="Jump to project">
+      <a href="#factapp" class="resume-skill-chip" style="color: var(--ink);">01 FactApp</a>
+      <a href="#community" class="resume-skill-chip" style="color: var(--ink);">02 Community</a>
+      <a href="#quayo" class="resume-skill-chip" style="color: var(--ink);">03 Quayo Basket</a>
+      <a href="#edumanage" class="resume-skill-chip" style="color: var(--ink);">04 EduManage</a>
+      <a href="#musafir" class="resume-skill-chip" style="color: var(--ink);">05 Musafir</a>
+    </nav>
 
-      <a href="#community" class="note-card">
-        <div>
-          <div class="note-card-meta">
-            <span class="note-card-date">10.01.25</span>
-            <span class="note-card-serial">02</span>
-          </div>
-          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
-            <img src="./assets/proj_community.png" alt="Community" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-          <h2 class="note-card-title">Community</h2>
-        </div>
-        <div class="note-card-divider">
-          <p class="note-card-summary">Student learning hub built around peer growth and shared course resources.</p>
-        </div>
-      </a>
-
-      <a href="#quayo" class="note-card">
-        <div>
-          <div class="note-card-meta">
-            <span class="note-card-date">18.08.24</span>
-            <span class="note-card-serial">03</span>
-          </div>
-          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
-            <img src="./assets/proj_quayo.png" alt="Quayo Basket" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-          <h2 class="note-card-title">Quayo Basket</h2>
-        </div>
-        <div class="note-card-divider">
-          <p class="note-card-summary">Grocery mobile app &amp; brand identity for rapid checkout.</p>
-        </div>
-      </a>
-
-      <a href="#edumanage" class="note-card">
-        <div>
-          <div class="note-card-meta">
-            <span class="note-card-date">05.05.24</span>
-            <span class="note-card-serial">04</span>
-          </div>
-          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
-            <img src="./assets/proj_edumanage.png" alt="EduManage" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-          <h2 class="note-card-title">EduManage</h2>
-        </div>
-        <div class="note-card-divider">
-          <p class="note-card-summary">Institution dashboard shaped around academic operations and CMS.</p>
-        </div>
-      </a>
-
-      <a href="#musafir" class="note-card">
-        <div>
-          <div class="note-card-meta">
-            <span class="note-card-date">22.11.23</span>
-            <span class="note-card-serial">05</span>
-          </div>
-          <div style="margin: 10px 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line);">
-            <img src="./assets/proj_musafir.png" alt="Musafir" loading="lazy" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-          <h2 class="note-card-title">Musafir</h2>
-        </div>
-        <div class="note-card-divider">
-          <p class="note-card-summary">Travel marketplace landing page redesigned for clearer conversion.</p>
-        </div>
-      </a>
-    </div>
-
-    <!-- Detailed Case Studies -->
+    <!-- Grouped Hero + Content Sections per Project -->
     <div class="offer-stack">
 
       <!-- 01 FactApp -->
       <article class="offer-card" id="factapp">
+        <div class="featured-proj-media" style="aspect-ratio: 16 / 9;">
+          <img src="./assets/proj_community.png" alt="FactApp — AI-Powered Education for JEE Students" loading="lazy" />
+        </div>
         <div class="offer-card-top">
-          <span class="offer-audience">AI EdTech Platform &middot; Edfora Infotech</span>
+          <span class="offer-audience">AI EdTech Platform &middot; Edfora Infotech &middot; 14.03.25</span>
           <span class="offer-number">01</span>
         </div>
         <h2 class="offer-title">FactApp — AI-Powered Education for JEE Students</h2>
@@ -156,14 +85,17 @@
         </div>
         <div class="offer-foot">
           <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Senior Product Designer &middot; Mar 2023 – Apr 2025</span></div>
-          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#community" class="val" style="color: var(--accent);">Community &rarr;</a></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#community" class="val" style="color: var(--accent);">02 Community &rarr;</a></div>
         </div>
       </article>
 
       <!-- 02 Community -->
       <article class="offer-card" id="community">
+        <div class="featured-proj-media" style="aspect-ratio: 16 / 9;">
+          <img src="./assets/proj_community.png" alt="Community — Student Learning Hub" loading="lazy" />
+        </div>
         <div class="offer-card-top">
-          <span class="offer-audience">Student Learning Hub &middot; EdTech</span>
+          <span class="offer-audience">Student Learning Hub &middot; EdTech &middot; 10.01.25</span>
           <span class="offer-number">02</span>
         </div>
         <h2 class="offer-title">Community — Peer Learning &amp; Engagement</h2>
@@ -181,14 +113,17 @@
         </div>
         <div class="offer-foot">
           <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Senior Product Designer &middot; 2024–2025</span></div>
-          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#quayo" class="val" style="color: var(--accent);">Quayo Basket &rarr;</a></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#quayo" class="val" style="color: var(--accent);">03 Quayo Basket &rarr;</a></div>
         </div>
       </article>
 
       <!-- 03 Quayo Basket -->
       <article class="offer-card" id="quayo">
+        <div class="featured-proj-media" style="aspect-ratio: 16 / 9;">
+          <img src="./assets/proj_quayo.png" alt="Quayo Basket — Grocery App & Identity" loading="lazy" />
+        </div>
         <div class="offer-card-top">
-          <span class="offer-audience">Mobile Commerce &amp; Branding</span>
+          <span class="offer-audience">Mobile Commerce &amp; Branding &middot; 18.08.24</span>
           <span class="offer-number">03</span>
         </div>
         <h2 class="offer-title">Quayo Basket — Grocery App &amp; Identity</h2>
@@ -206,14 +141,17 @@
         </div>
         <div class="offer-foot">
           <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Product &amp; Brand Designer &middot; 2024</span></div>
-          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#edumanage" class="val" style="color: var(--accent);">EduManage &rarr;</a></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#edumanage" class="val" style="color: var(--accent);">04 EduManage &rarr;</a></div>
         </div>
       </article>
 
       <!-- 04 EduManage -->
       <article class="offer-card" id="edumanage">
+        <div class="featured-proj-media" style="aspect-ratio: 16 / 9;">
+          <img src="./assets/proj_edumanage.png" alt="EduManage — Institution Dashboard" loading="lazy" />
+        </div>
         <div class="offer-card-top">
-          <span class="offer-audience">SaaS Product &middot; CMS</span>
+          <span class="offer-audience">SaaS Product &middot; CMS &middot; 05.05.24</span>
           <span class="offer-number">04</span>
         </div>
         <h2 class="offer-title">EduManage — Institution Dashboard</h2>
@@ -231,14 +169,17 @@
         </div>
         <div class="offer-foot">
           <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Product Designer &middot; 2024</span></div>
-          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#musafir" class="val" style="color: var(--accent);">Musafir &rarr;</a></div>
+          <div class="offer-foot-cell"><span class="label">NEXT PROJECT</span><a href="#musafir" class="val" style="color: var(--accent);">05 Musafir &rarr;</a></div>
         </div>
       </article>
 
       <!-- 05 Musafir -->
       <article class="offer-card" id="musafir">
+        <div class="featured-proj-media" style="aspect-ratio: 16 / 9;">
+          <img src="./assets/proj_musafir.png" alt="Musafir — Travel Marketplace Redesign" loading="lazy" />
+        </div>
         <div class="offer-card-top">
-          <span class="offer-audience">Travel &middot; Marketplace</span>
+          <span class="offer-audience">Travel &middot; Marketplace &middot; 22.11.23</span>
           <span class="offer-number">05</span>
         </div>
         <h2 class="offer-title">Musafir — Travel Marketplace Redesign</h2>
@@ -256,7 +197,7 @@
         </div>
         <div class="offer-foot">
           <div class="offer-foot-cell"><span class="label">ROLE &amp; TIMELINE</span><span class="val">Product Designer &middot; 2023</span></div>
-          <div class="offer-foot-cell"><span class="label">BACK TO TOP</span><a href="#factapp" class="val" style="color: var(--accent);">FactApp &uarr;</a></div>
+          <div class="offer-foot-cell"><span class="label">BACK TO TOP</span><a href="#factapp" class="val" style="color: var(--accent);">01 FactApp &uarr;</a></div>
         </div>
       </article>
 
