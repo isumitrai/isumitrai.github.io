@@ -28,7 +28,7 @@ const cards = articles.map((a, idx) => {
   const entryNum = a.serial || String(articles.length - idx).padStart(4, '0');
   const activeCat = cats.includes(a.category) ? a.category : 'Design';
 
-  return `      <button type="button" class="note-card" onclick="openGardenNote('${a.id}')">
+  return `      <a href="note.html?id=${a.id}&from=writing" class="note-card">
         <div>
           <div class="note-card-meta">
             <span class="note-card-date">${formatDate(a.date)}</span>
@@ -44,7 +44,7 @@ const cards = articles.map((a, idx) => {
             ${cats.map(c => `<span class="note-cat-cell${c === activeCat ? ' is-active' : ''}">${c}</span>`).join('\n            ')}
           </div>
         </div>
-      </button>`;
+      </a>`;
 }).join('\n\n');
 
 // ── Inject into HTML ──────────────────────────────────────────────────────────

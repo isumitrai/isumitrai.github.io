@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Note — Sumit Rai</title>
+  <meta name="description" content="Note from Sumit Rai's Digital Garden and Writing." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./js/site.js" defer></script>
+</head>
+<body data-page="note">
+
+<div class="top-controls-bar">
+  <div class="apple-segmented" role="group" aria-label="Color theme">
+    <button type="button" class="apple-seg-btn" data-theme-set="light" aria-label="Light mode" title="Light mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="apple-seg-btn is-active" data-theme-set="dark" aria-label="Dark mode" title="Dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</div>
+
+<main class="note-reader-shell">
+  <div class="note-topbar">
+    <a href="garden.html" id="noteBackBtn" class="back-pill" title="Back [Esc]">
+      <span aria-hidden="true">&larr;</span>
+      <span>Back</span>
+    </a>
+
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">INDEX</a> / <a href="garden.html" id="crumbParent">GARDEN</a> / <span class="current" id="crumbTitle">NOTE</span>
+    </nav>
+
+    <span class="note-esc-hint">Esc</span>
+  </div>
+
+  <article class="note-article-sheet">
+    <div class="note-article-meta">
+      <span id="noteDate" style="color: var(--ink-muted);">--.--.--</span>
+      <span id="noteSerial" style="color: var(--accent); font-weight: 600;">01</span>
+    </div>
+
+    <h1 class="note-article-title" id="noteTitle">Loading...</h1>
+    <div class="note-article-divider"></div>
+
+    <div class="note-article-prose" id="noteProse"></div>
+
+    <div class="note-article-nav" id="noteNav"></div>
+  </article>
+
+  <div class="contact-strip" data-contact-strip></div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id') || 'g-3';
+  const from = params.get('from') || (id.startsWith('w-') ? 'writing' : 'garden');
+
+  const backHref = from === 'writing' ? 'writing.html' : 'garden.html';
+  const backBtn = document.getElementById('noteBackBtn');
+  const crumbParent = document.getElementById('crumbParent');
+  if (backBtn) backBtn.href = backHref;
+  if (crumbParent) {
+    crumbParent.href = backHref;
+    crumbParent.textContent = from === 'writing' ? 'WRITING' : 'GARDEN';
+  }
+
+  let list = [];
+  try {
+    const file = from === 'writing' ? './data/writing.json' : './data/garden.json';
+    const res = await fetch(file);
+    list = await res.json();
+  } catch (e) {}
+
+  const idx = Math.max(0, list.findIndex((item) => item.id === id));
+  const item = list[idx] || {
+    title: 'Note not found',
+    date: '--.--.--',
+    serial: '01',
+    content: '<p>Select a note from the Digital Garden.</p>'
+  };
+
+  let dateDisplay = item.date || '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateDisplay)) {
+    const d = new Date(dateDisplay);
+    dateDisplay = `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getFullYear()).slice(-2)}`;
+  }
+
+  document.title = `${item.title} — Sumit Rai`;
+  document.getElementById('crumbTitle').textContent = item.title.toUpperCase();
+  document.getElementById('noteDate').textContent = dateDisplay;
+  document.getElementById('noteSerial').textContent = item.serial || String(list.length - idx).padStart(2, '0');
+  document.getElementById('noteTitle').textContent = item.title;
+  document.getElementById('noteProse').innerHTML = item.content || `<p>${item.intro || item.hook || ''}</p>`;
+
+  const navEl = document.getElementById('noteNav');
+  const prev = list[idx - 1];
+  const next = list[idx + 1];
+  navEl.innerHTML = `
+    ${prev ? `<a href="note.html?id=${prev.id}&from=${from}" style="color: var(--ink-soft);">&larr; ${prev.title}</a>` : '<span></span>'}
+    ${next ? `<a href="note.html?id=${next.id}&from=${from}" style="color: var(--accent);">${next.title} &rarr;</a>` : '<span></span>'}
+  `;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopImmediatePropagation();
+      window.location.href = backHref;
+    }
+  }, true);
+});
+</script>
+</body>
+</html>

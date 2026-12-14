@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   grid.innerHTML = window.GARDEN_DATA.map((n) => {
     const activeCat = cats.includes(n.topic) ? n.topic : 'Design';
     return `
-      <button type="button" class="note-card" onclick="openGardenNote('${n.id}')">
+      <a href="note.html?id=${n.id}&from=garden" class="note-card">
         <div>
           <div class="note-card-meta">
             <span class="note-card-date">${n.date}</span>
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${cats.map((c) => `<span class="note-cat-cell ${c === activeCat ? 'is-active' : ''}">${c}</span>`).join('')}
           </div>
         </div>
-      </button>
+      </a>
     `;
   }).join('');
 });
