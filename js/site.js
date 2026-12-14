@@ -9,6 +9,8 @@ window.SITE_CONFIG = {
   location: 'New Delhi, India',
   availability: 'Available to join immediately',
   email: 'sumitraiworks@gmail.com',
+  studioEmail: 'hello@raimagedesign.com',
+  studioUrl: 'https://www.raimagedesign.com',
   phone: '+91 88003 60899',
   website: 'https://isumitrai.github.io',
   handles: {
