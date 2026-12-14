@@ -7400,3 +7400,142 @@ html, body {
     border: none;
   }
 }
+
+/* ============================================================
+   TIMELESS LOG-BASED BENTO UX & MINIMAL LAND INTERACTIONS
+   ============================================================ */
+@keyframes calmRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-shell .reveal-on-scroll.is-visible {
+  animation: calmRise 0.36s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-shell .reveal-on-scroll.is-visible {
+    animation: none;
+  }
+}
+
+/* Interactive Project Switcher inside Featured Work Bento Tile */
+.bento-proj-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+}
+
+.bento-proj-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bento-proj-tab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.bento-proj-tab:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.bento-proj-tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Experience Log inside Resume Bento Tile */
+.exp-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.exp-log-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12.5px;
+}
+
+.exp-log-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.exp-log-role {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.exp-log-co {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.exp-log-yr {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Quick Availability + Copy Email Pill in Intro */
+.intro-status-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.intro-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  flex-shrink: 0;
+}
+
+.intro-copy-link {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  border-left: 1px solid var(--line-strong);
+  padding-left: 8px;
+}
+
+.intro-copy-link:hover {
+  opacity: 0.8;
+}

@@ -53,6 +53,12 @@
       </div>
     </div>
 
+    <div class="intro-status-bar">
+      <span class="intro-status-dot" aria-hidden="true"></span>
+      <span>Available to join immediately</span>
+      <button type="button" class="intro-copy-link" data-copy-email aria-label="Copy email address">Copy email</button>
+    </div>
+
     <div data-scissors-root>
       <p class="home-intro-body">
         10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, and consumer apps. Founding Designer at <span class="pill-mark pill-blue">Raimage Design</span>; previously led product design for <span class="pill-mark pill-amber">FactApp</span> across 7+ products at <span class="pill-mark pill-pink">Edfora Infotech</span> and <span class="pill-mark pill-green">mentored an 8-member team</span>.
@@ -190,32 +196,61 @@
 
   <!-- BENTO VIEW (Original Single Bento Section) -->
   <section class="home-bento" aria-label="Portfolio sections">
-    <!-- Tile 1: Featured Work [W] -->
-    <a href="projects.html" class="bento-tile span-2 reveal-on-scroll">
+    <!-- Tile 1: Interactive Featured Work Log [W] -->
+    <div class="bento-tile span-2 reveal-on-scroll" style="cursor: default;">
       <div>
         <div class="bento-tile-head">
-          <span class="bento-tile-label">01 &middot; Featured Work</span>
-          <span class="bento-tile-key">[W]</span>
+          <span class="bento-tile-label">01 &middot; Selected Work</span>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="https://www.behance.net/isumitrai" target="_blank" rel="noopener" style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">Behance &nearr;</a>
+            <a href="projects.html" class="bento-tile-key" style="text-decoration: none;">[W] &rarr;</a>
+          </div>
         </div>
-        <h2 style="font-size: 17px; margin-bottom: 4px;">FactApp, Community, Quayo Basket, EduManage &amp; Musafir</h2>
-        <p style="font-size: 13px; color: var(--ink-soft);">Case studies across AI EdTech, SaaS dashboards, mobile commerce, and travel.</p>
-      </div>
-      <div class="bento-featured-media">
-        <img src="./assets/proj_community.png" alt="Featured product design work preview" loading="lazy" />
-      </div>
-    </a>
 
-    <!-- Tile 2: Resume & About [A] -->
+        <div class="bento-proj-bar">
+          <div class="bento-proj-tabs" role="tablist" aria-label="Preview featured project">
+            <button type="button" class="bento-proj-tab is-active" role="tab" aria-selected="true" data-bento-proj="factapp">01 FactApp</button>
+            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="community">02 Community</button>
+            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="quayo">03 Quayo</button>
+            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="edumanage">04 EduManage</button>
+            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="musafir">05 Musafir</button>
+          </div>
+          <a id="bentoProjLink" href="projects.html#factapp" style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">Open case study &rarr;</a>
+        </div>
+
+        <h2 id="bentoProjTitle" style="font-size: 17px; margin-bottom: 4px;">FactApp — AI-Powered JEE Learning Platform</h2>
+        <p id="bentoProjDesc" style="font-size: 13px; color: var(--ink-soft);">35% higher click-through, 25% higher learning hours, and 20% higher active usage at Edfora Infotech.</p>
+      </div>
+      <a id="bentoProjMediaLink" href="projects.html#factapp" class="bento-featured-media" style="display: block; margin-top: 12px;">
+        <img id="bentoProjImg" src="./assets/proj_community.png" alt="FactApp preview" loading="lazy" />
+      </a>
+    </div>
+
+    <!-- Tile 2: Experience Log & Resume [A] -->
     <a href="resume.html" class="bento-tile reveal-on-scroll">
       <div class="bento-tile-head">
-        <span class="bento-tile-label">02 &middot; Resume &amp; About</span>
+        <span class="bento-tile-label">02 &middot; Experience Log</span>
         <span class="bento-tile-key">[A]</span>
       </div>
-      <div>
-        <h2 style="font-size: 16px; margin-bottom: 4px;">Experience, Skills &amp; CV</h2>
-        <p style="font-size: 13px; color: var(--ink-soft);">Raimage Design, Edfora Infotech, Matra, Freelance — PDF &amp; Word CV.</p>
+      <div class="exp-log-list">
+        <div class="exp-log-row">
+          <span><span class="exp-log-role">Founding Designer</span> <span class="exp-log-co">&middot; Raimage</span></span>
+          <span class="exp-log-yr">2025–Now</span>
+        </div>
+        <div class="exp-log-row">
+          <span><span class="exp-log-role">Sr. Product Designer</span> <span class="exp-log-co">&middot; Edfora</span></span>
+          <span class="exp-log-yr">2023–25</span>
+        </div>
+        <div class="exp-log-row">
+          <span><span class="exp-log-role">Product Designer</span> <span class="exp-log-co">&middot; Matra AI</span></span>
+          <span class="exp-log-yr">2021–23</span>
+        </div>
+        <div class="exp-log-row">
+          <span><span class="exp-log-role">Product &amp; Brand</span> <span class="exp-log-co">&middot; Freelance</span></span>
+          <span class="exp-log-yr">2019–21</span>
+        </div>
       </div>
-      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 10px;">Open Resume &rarr;</div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 12px;">Full Resume &amp; PDF &rarr;</div>
     </a>
 
     <!-- Tile 3: Playground [P] -->

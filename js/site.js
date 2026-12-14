@@ -204,6 +204,63 @@ window.SITE_CONFIG = {
       });
     });
 
+    /* Interactive Featured Work Switcher inside Home Bento Tile */
+    const bentoProjects = {
+      factapp: {
+        title: 'FactApp — AI-Powered JEE Learning Platform',
+        desc: '35% higher click-through, 25% higher learning hours, and 20% higher active usage at Edfora Infotech.',
+        img: './assets/proj_community.png',
+        href: 'projects.html#factapp'
+      },
+      community: {
+        title: 'Community — Peer Learning & Engagement',
+        desc: 'Student learning hub built around peer Q&A, shared course resources, and engagement.',
+        img: './assets/proj_community.png',
+        href: 'projects.html#community'
+      },
+      quayo: {
+        title: 'Quayo Basket — Grocery App & Brand Identity',
+        desc: 'Grocery mobile application paired with a brand identity system for rapid checkout.',
+        img: './assets/proj_quayo.png',
+        href: 'projects.html#quayo'
+      },
+      edumanage: {
+        title: 'EduManage — Institution Dashboard & CMS',
+        desc: 'Modern institution dashboard unifying academic operations, student records, and CMS workflows.',
+        img: './assets/proj_edumanage.png',
+        href: 'projects.html#edumanage'
+      },
+      musafir: {
+        title: 'Musafir — Travel Marketplace Redesign',
+        desc: 'Travel marketplace landing page redesigned for stronger conversion paths and destination discovery.',
+        img: './assets/proj_musafir.png',
+        href: 'projects.html#musafir'
+      }
+    };
+
+    document.querySelectorAll('[data-bento-proj]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const p = bentoProjects[tab.dataset.bentoProj];
+        if (!p) return;
+        document.querySelectorAll('[data-bento-proj]').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        const titleEl = document.getElementById('bentoProjTitle');
+        const descEl = document.getElementById('bentoProjDesc');
+        const imgEl = document.getElementById('bentoProjImg');
+        const linkEl = document.getElementById('bentoProjLink');
+        const mediaLink = document.getElementById('bentoProjMediaLink');
+        if (titleEl) titleEl.textContent = p.title;
+        if (descEl) descEl.textContent = p.desc;
+        if (imgEl) { imgEl.src = p.img; imgEl.alt = p.title; }
+        if (linkEl) linkEl.href = p.href;
+        if (mediaLink) mediaLink.href = p.href;
+      });
+    });
+
     /* Subtle Scroll Reveal */
     const reveals = document.querySelectorAll('.reveal-on-scroll');
     if (!reducedMotion && 'IntersectionObserver' in window && reveals.length) {
