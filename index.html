@@ -46,17 +46,11 @@
   <!-- HERO + SCISSORS INTRO -->
   <section class="reveal-on-scroll is-visible" aria-labelledby="home-heading">
     <div class="home-intro-header">
-      <img src="./assets/avatar.jpg" alt="Sumit Rai" class="home-avatar-sq" width="54" height="54" />
+      <img src="./assets/avatar.jpg" alt="Sumit Rai" class="home-avatar-sq" width="48" height="48" />
       <div class="home-intro-titles">
         <h1 id="home-heading">Hey there, I'm Sumit</h1>
         <p class="home-intro-subtitle">Senior Product Designer &middot; New Delhi, India</p>
       </div>
-    </div>
-
-    <div class="intro-status-bar">
-      <span class="intro-status-dot" aria-hidden="true"></span>
-      <span>Available to join immediately</span>
-      <button type="button" class="intro-copy-link" data-copy-email aria-label="Copy email address">Copy email</button>
     </div>
 
     <div data-scissors-root>
@@ -194,42 +188,27 @@
     </nav>
   </div>
 
-  <!-- BENTO VIEW (Original Single Bento Section) -->
+  <!-- BENTO VIEW (Ultra-Minimal Single Bento Section) -->
   <section class="home-bento" aria-label="Portfolio sections">
-    <!-- Tile 1: Interactive Featured Work Log [W] -->
-    <div class="bento-tile span-2 reveal-on-scroll" style="cursor: default;">
+    <!-- Tile 1: Selected Work [W] -->
+    <a href="projects.html" class="bento-tile span-2 reveal-on-scroll">
       <div>
         <div class="bento-tile-head">
           <span class="bento-tile-label">01 &middot; Selected Work</span>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <a href="https://www.behance.net/isumitrai" target="_blank" rel="noopener" style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">Behance &nearr;</a>
-            <a href="projects.html" class="bento-tile-key" style="text-decoration: none;">[W] &rarr;</a>
-          </div>
+          <span class="bento-tile-key">[W]</span>
         </div>
-
-        <div class="bento-proj-bar">
-          <div class="bento-proj-tabs" role="tablist" aria-label="Preview featured project">
-            <button type="button" class="bento-proj-tab is-active" role="tab" aria-selected="true" data-bento-proj="factapp">01 FactApp</button>
-            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="community">02 Community</button>
-            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="quayo">03 Quayo</button>
-            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="edumanage">04 EduManage</button>
-            <button type="button" class="bento-proj-tab" role="tab" aria-selected="false" data-bento-proj="musafir">05 Musafir</button>
-          </div>
-          <a id="bentoProjLink" href="projects.html#factapp" style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">Open case study &rarr;</a>
-        </div>
-
-        <h2 id="bentoProjTitle" style="font-size: 17px; margin-bottom: 4px;">FactApp — AI-Powered JEE Learning Platform</h2>
-        <p id="bentoProjDesc" style="font-size: 13px; color: var(--ink-soft);">35% higher click-through, 25% higher learning hours, and 20% higher active usage at Edfora Infotech.</p>
+        <h2 style="font-size: 16.5px; margin-bottom: 4px;">FactApp, Community, Quayo Basket, EduManage &amp; Musafir</h2>
+        <p style="font-size: 13px; color: var(--ink-soft);">Case studies across AI EdTech, SaaS, mobile commerce, and travel.</p>
       </div>
-      <a id="bentoProjMediaLink" href="projects.html#factapp" class="bento-featured-media" style="display: block; margin-top: 12px;">
-        <img id="bentoProjImg" src="./assets/proj_community.png" alt="FactApp preview" loading="lazy" />
-      </a>
-    </div>
+      <div class="bento-featured-media" style="margin-top: 10px;">
+        <img src="./assets/proj_community.png" alt="Featured product design work" loading="lazy" />
+      </div>
+    </a>
 
     <!-- Tile 2: Experience Log & Resume [A] -->
     <a href="resume.html" class="bento-tile reveal-on-scroll">
       <div class="bento-tile-head">
-        <span class="bento-tile-label">02 &middot; Experience Log</span>
+        <span class="bento-tile-label">02 &middot; Experience</span>
         <span class="bento-tile-key">[A]</span>
       </div>
       <div class="exp-log-list">
@@ -250,7 +229,6 @@
           <span class="exp-log-yr">2019–21</span>
         </div>
       </div>
-      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 12px;">Full Resume &amp; PDF &rarr;</div>
     </a>
 
     <!-- Tile 3: Playground [P] -->
@@ -260,10 +238,9 @@
         <span class="bento-tile-key">[P]</span>
       </div>
       <div>
-        <h2 style="font-size: 16px; margin-bottom: 4px;">Experiments &amp; Studio Goods</h2>
-        <p style="font-size: 13px; color: var(--ink-soft);">AI terminal HUDs, watch concepts, hardware studies, and prints.</p>
+        <h2 style="font-size: 15.5px; margin-bottom: 4px;">Experiments &amp; Studio Goods</h2>
+        <p style="font-size: 13px; color: var(--ink-soft);">AI HUDs, watch concepts, hardware studies, and prints.</p>
       </div>
-      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 10px;">6 items &rarr;</div>
     </a>
 
     <!-- Tile 4: Digital Garden [G] (Fanned Note Stack) -->
@@ -279,7 +256,6 @@
             <span class="date">19.04.26</span>
           </div>
           <div style="font-size: 13px; font-weight: 600; color: var(--ink);">The Illusion of Productivity</div>
-          <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;">Why output is mistaken for outcome.</div>
         </div>
         <div class="garden-fan-card">
           <div class="garden-fan-meta">
@@ -287,7 +263,6 @@
             <span class="date">22.10.25</span>
           </div>
           <div style="font-size: 13px; font-weight: 600; color: var(--ink);">The Engagement Paradox</div>
-          <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;">Respecting attention over session time.</div>
         </div>
       </div>
     </a>
@@ -299,10 +274,9 @@
         <span class="bento-tile-key">[S]</span>
       </div>
       <div>
-        <h2 style="font-size: 16px; margin-bottom: 4px;">Three ways to collaborate</h2>
-        <p style="font-size: 13px; color: var(--ink-soft);">Available immediately for senior product roles or select studio sprints.</p>
+        <h2 style="font-size: 15.5px; margin-bottom: 4px;">Three ways to collaborate</h2>
+        <p style="font-size: 13px; color: var(--ink-soft);">Product design, design systems, and AI-augmented UX.</p>
       </div>
-      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 10px;">View 01 / 02 / 03 &rarr;</div>
     </a>
 
     <!-- Tile 6: Resources [R] -->
@@ -312,17 +286,17 @@
         <span class="bento-tile-key">[R]</span>
       </div>
       <div>
-        <p style="font-size: 13px; color: var(--ink-soft); margin-bottom: 10px;">12 curated books &amp; 6 desk setup essentials.</p>
+        <p style="font-size: 13px; color: var(--ink-soft); margin-bottom: 10px;">12 books &amp; 6 desk setup items.</p>
         <div class="mini-shelf-row" aria-hidden="true">
-          <span class="mini-spine" style="width: 16px; height: 44px; background: #4b3fa6; color: #f2f0ff; transform: rotate(-2deg);">UI</span>
-          <span class="mini-spine" style="width: 18px; height: 50px; background: #d9503a; color: #ffffff;">Aa</span>
-          <span class="mini-spine" style="width: 17px; height: 54px; background: #e7e1cf; color: #222222; transform: rotate(1deg);">§</span>
-          <span class="mini-spine" style="width: 15px; height: 42px; background: #1d2b3a; color: #8fb8d6;">SW</span>
-          <span class="mini-spine" style="width: 16px; height: 46px; background: #2d4a8a; color: #f1d34f; transform: rotate(-1deg);">125</span>
-          <span class="mini-spine" style="width: 15px; height: 40px; background: #e6552f; color: #ffffff;">6w</span>
-          <span class="mini-spine" style="width: 18px; height: 52px; background: #1f1f1d; color: #e2573f; border: 1px solid var(--line-strong);">IN</span>
-          <span class="mini-spine" style="width: 16px; height: 48px; background: #3a8f84; color: #f4e8a8; transform: rotate(1.5deg);">DB</span>
-          <span class="mini-spine" style="width: 17px; height: 52px; background: #efe9d8; color: #222222;">GS</span>
+          <span class="mini-spine" style="width: 16px; height: 42px; background: #4b3fa6; color: #f2f0ff; transform: rotate(-2deg);">UI</span>
+          <span class="mini-spine" style="width: 18px; height: 48px; background: #d9503a; color: #ffffff;">Aa</span>
+          <span class="mini-spine" style="width: 17px; height: 52px; background: #e7e1cf; color: #222222; transform: rotate(1deg);">§</span>
+          <span class="mini-spine" style="width: 15px; height: 40px; background: #1d2b3a; color: #8fb8d6;">SW</span>
+          <span class="mini-spine" style="width: 16px; height: 44px; background: #2d4a8a; color: #f1d34f; transform: rotate(-1deg);">125</span>
+          <span class="mini-spine" style="width: 15px; height: 38px; background: #e6552f; color: #ffffff;">6w</span>
+          <span class="mini-spine" style="width: 18px; height: 50px; background: #1f1f1d; color: #e2573f; border: 1px solid var(--line-strong);">IN</span>
+          <span class="mini-spine" style="width: 16px; height: 46px; background: #3a8f84; color: #f4e8a8; transform: rotate(1.5deg);">DB</span>
+          <span class="mini-spine" style="width: 17px; height: 50px; background: #efe9d8; color: #222222;">GS</span>
         </div>
       </div>
     </a>
@@ -334,10 +308,9 @@
         <span class="bento-tile-key">[B]</span>
       </div>
       <div>
-        <h2 style="font-size: 16px; margin-bottom: 4px;">Sumit Rai on Substack</h2>
-        <p style="font-size: 13px; color: var(--ink-soft);">Writing books, decoding design, dissecting human behaviour, and questioning the ideas we build our world around.</p>
+        <h2 style="font-size: 15.5px; margin-bottom: 4px;">Sumit Rai on Substack</h2>
+        <p style="font-size: 13px; color: var(--ink-soft);">Decoding design, human behaviour, and the ideas we build around.</p>
       </div>
-      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 10px;">@isumitrai &rarr;</div>
     </a>
 
   </section>
