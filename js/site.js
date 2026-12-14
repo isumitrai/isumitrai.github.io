@@ -9,9 +9,8 @@ window.SITE_CONFIG = {
   location: 'New Delhi, India',
   availability: 'Available to join immediately',
   email: 'sumitraiworks@gmail.com',
-  studioEmail: 'hello@raimagedesign.com',
   studioUrl: 'https://www.raimagedesign.com',
-  phone: '+91 88003 60899',
+  phone: '+91 81787 86462',
   website: 'https://isumitrai.github.io',
   handles: {
     linkedin: { label: 'LinkedIn', value: 'linkedin.com/in/isumitrai', url: 'https://www.linkedin.com/in/isumitrai/' },
@@ -90,8 +89,6 @@ window.SITE_CONFIG = {
             <span class="contact-direct-tag">Contact [C]</span>
             <div class="contact-direct-links">
               <a href="mailto:${cfg.email}">${cfg.email}</a>
-              <span style="color: var(--ink-faint);">&middot;</span>
-              <a href="mailto:${cfg.studioEmail}">${cfg.studioEmail}</a>
               <span style="color: var(--ink-faint);">&middot;</span>
               <a href="tel:${cfg.phone.replace(/\s+/g, '')}">${cfg.phone}</a>
             </div>
