@@ -14,22 +14,15 @@ const htmlPath = path.join(__dirname, '..', 'playground.html');
 
 const items = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
-// ── Build playground cards ────────────────────────────────────────────────────
+// ── Build playground cards (2x2 minimal 3:1 image-to-content) ─────────────────
 const cards = items.map((item, idx) => {
-  const entryNum = String(16 - idx).padStart(4, '0');
-  const dateStr = item.date || `01.01.${String(item.year).slice(-2)}`;
+  const entryNum = String(idx + 1).padStart(2, '0');
   const footer = item.shopItem
-    ? `<div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
-              <span class="shop-edition-badge">${item.shopEdition}</span>
-              <a href="${item.inquiryLink}" class="pg-shop-btn">
-                <span>Inquire Print</span>
-                <span class="shahi-arrow">&nearr;</span>
-              </a>
+    ? `<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--line-strong); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted);">${item.shopEdition}</span>
+              <a href="${item.inquiryLink}" style="font-family:var(--font-mono); font-size:11px; color:var(--accent);">Inquire &rarr;</a>
             </div>`
-    : `<div class="pg-foot">
-              <span>${item.studio}</span>
-              <span class="shahi-arrow">&nearr;</span>
-            </div>`;
+    : '';
 
   return `      <article class="pg-card-rich" data-category="${item.category}">
         <div class="pg-preview">
@@ -37,8 +30,8 @@ const cards = items.map((item, idx) => {
         </div>
         <div class="pg-meta-body">
           <div class="pg-cat-row">
-            <span class="entry-index">${entryNum} &middot; ${item.tags.join(' &middot; ')}</span>
-            <span class="pg-year entry-date">${dateStr}</span>
+            <span style="color:var(--accent); font-weight:600;">${entryNum}</span>
+            <span>${item.year}</span>
           </div>
           <h3>${item.title}</h3>
           <p>${item.description}</p>

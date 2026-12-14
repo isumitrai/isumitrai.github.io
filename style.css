@@ -7539,3 +7539,70 @@ html, body {
 .intro-copy-link:hover {
   opacity: 0.8;
 }
+
+/* ============================================================
+   PLAYGROUND 2x2 GRID (3:1 Image-to-Content Minimal Cards)
+   ============================================================ */
+.pg-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .pg-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pg-grid-2x2 .pg-card-rich {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.pg-grid-2x2 .pg-preview {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+
+.pg-grid-2x2 .pg-meta-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pg-grid-2x2 .pg-cat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.pg-grid-2x2 .pg-meta-body h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pg-grid-2x2 .pg-meta-body p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
