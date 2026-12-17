@@ -383,6 +383,29 @@ window.SITE_CONFIG = {
     }
   });
 
+  /* Command Palette Live Filter & Backdrop Close */
+  document.addEventListener('DOMContentLoaded', () => {
+    const cmdModal = document.getElementById('cmdModal');
+    const cmdInput = document.getElementById('cmdInput');
+    if (cmdModal) {
+      cmdModal.addEventListener('click', (e) => {
+        if (e.target === cmdModal) {
+          cmdModal.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+    if (cmdInput) {
+      cmdInput.addEventListener('input', () => {
+        const q = cmdInput.value.trim().toLowerCase();
+        document.querySelectorAll('#cmdList .cmd-item').forEach((item) => {
+          const match = item.textContent.toLowerCase().includes(q);
+          item.style.display = match ? '' : 'none';
+        });
+      });
+    }
+  });
+
   /* Command Palette & Global Keyboard Shortcuts */
   document.addEventListener('keydown', (e) => {
     const cmdModal = document.getElementById('cmdModal');

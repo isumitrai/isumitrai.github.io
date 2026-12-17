@@ -9094,3 +9094,105 @@ body[data-page="work-with-me"] .inner-main {
     padding-right: 18px;
   }
 }
+
+/* ============================================================
+   UI/UX, FONT HIERARCHY & ELEMENT POLISH
+   ============================================================ */
+.home-avatar-sq {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+}
+
+.home-intro-titles h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  letter-spacing: -0.025em;
+}
+
+.home-intro-subtitle {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.home-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  max-width: 68ch;
+}
+
+.home-intro-body {
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--ink);
+  margin: 0;
+}
+
+.home-bio-secondary,
+.home-bio-tertiary {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Improved Bento Tile Typography & Hierarchy */
+body[data-page="index"] .bento-lab-content h2,
+body[data-page="index"] .bento-writing-copy h2 {
+  font-size: 16.5px;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+body[data-page="index"] .bento-lab-content p {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+body[data-page="index"] .exp-log-row {
+  font-size: 13px;
+  padding-block: 7px;
+}
+
+body[data-page="index"] .bento-work-service {
+  font-size: 13.5px;
+  min-height: 36px;
+}
+
+body[data-page="index"] .garden-fan-title {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Work Showcase Pill with Index Counter */
+body[data-page="index"] .work-showcase-name {
+  font-size: 13.5px;
+  padding: 7px 12px;
+  backdrop-filter: blur(8px);
+}
+
+/* Accessible Focus Rings on Segmented Controls & Interactive Cards */
+.apple-seg-btn:focus-visible,
+.featured-proj-card:focus-visible,
+.plain-index-row:focus-visible,
+.note-card:focus-visible,
+.res-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .home-avatar-sq {
+    width: 46px;
+    height: 46px;
+  }
+  .home-intro-body {
+    font-size: 15.5px;
+  }
+  .home-bio-secondary,
+  .home-bio-tertiary {
+    font-size: 14px;
+  }
+}
