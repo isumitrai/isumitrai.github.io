@@ -9196,3 +9196,83 @@ body[data-page="index"] .work-showcase-name {
     font-size: 14px;
   }
 }
+
+/* ============================================================
+   VISUAL CARD ENHANCEMENT & THEME-AWARE SURFACE POLISH
+   ============================================================ */
+.bento-tile,
+.offer-card,
+.note-card,
+.res-card,
+.featured-proj-card,
+.pg-card-rich,
+.resume-sheet,
+.contact-block,
+.note-article-sheet {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color var(--dur-base) ease,
+              background-color var(--dur-base) ease,
+              transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) ease;
+}
+
+[data-theme="light"] .bento-tile,
+[data-theme="light"] .offer-card,
+[data-theme="light"] .note-card,
+[data-theme="light"] .res-card,
+[data-theme="light"] .featured-proj-card,
+[data-theme="light"] .pg-card-rich,
+[data-theme="light"] .resume-sheet,
+[data-theme="light"] .contact-block,
+[data-theme="light"] .note-article-sheet {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(20, 20, 19, 0.03);
+}
+
+.bento-tile:hover,
+.note-card:hover,
+.res-card:hover,
+.featured-proj-card:hover,
+.pg-card-rich:hover {
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .bento-tile:hover,
+[data-theme="light"] .note-card:hover,
+[data-theme="light"] .res-card:hover,
+[data-theme="light"] .featured-proj-card:hover,
+[data-theme="light"] .pg-card-rich:hover {
+  box-shadow: 0 8px 20px -10px rgba(20, 20, 19, 0.12);
+}
+
+.featured-proj-media img,
+.pg-preview img,
+.work-showcase-media img {
+  transition: transform 0.35s var(--ease-out), opacity 0.45s ease;
+}
+
+.featured-proj-card:hover .featured-proj-media img,
+.pg-card-rich:hover .pg-preview img,
+.work-showcase:hover .work-showcase-media img {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-proj-media img,
+  .pg-preview img,
+  .work-showcase-media img {
+    transition: none;
+  }
+  .featured-proj-card:hover .featured-proj-media img,
+  .pg-card-rich:hover .pg-preview img,
+  .work-showcase:hover .work-showcase-media img {
+    transform: none;
+  }
+}
+
+/* Consistent Footer on Inner Pages */
+.inner-main .home-footer,
+.note-reader-shell .home-footer {
+  margin-top: 28px;
+}

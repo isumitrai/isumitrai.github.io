@@ -206,6 +206,35 @@ window.SITE_CONFIG = {
       });
     }
 
+    /* Ensure consistent footer on all inner pages */
+    const page = document.body.dataset.page;
+    if (page && page !== 'index' && !document.querySelector('footer.home-footer')) {
+      const container = document.querySelector('.inner-main') || document.querySelector('.note-reader-shell');
+      if (container) {
+        const footer = document.createElement('footer');
+        footer.className = 'home-footer';
+        footer.innerHTML = `
+          <div class="home-footer-meta">
+            <span>&copy; 2026 Sumit Rai</span>
+            <span class="home-footer-dot" aria-hidden="true">&middot;</span>
+            <span>New Delhi</span>
+            <span class="home-footer-dot" aria-hidden="true">&middot;</span>
+            <time id="liveClockText">IST</time>
+          </div>
+          <nav class="home-footer-actions" aria-label="Footer navigation">
+            <a href="index.html" class="home-footer-contact">
+              <span>Home [Esc]</span>
+            </a>
+            <a href="contact.html" class="home-footer-contact">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3" width="12.5" height="10" rx="2"/><path d="m2.5 4 5.5 4.25L13.5 4"/></svg>
+              <span>Contact me</span>
+            </a>
+          </nav>
+        `;
+        container.appendChild(footer);
+      }
+    }
+
     /* Live Delhi Clock */
     function updateClock() {
       const el = document.getElementById('liveClockText');
