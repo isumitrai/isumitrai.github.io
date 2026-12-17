@@ -8924,3 +8924,173 @@ body[data-page="index"] .contact-direct-actions .copy-email-btn:focus-visible { 
   body[data-page="index"] .home-shelf-preview { min-height: 90px; padding: 10px; }
   body[data-page="index"] .bento-work-service { min-height: 30px; }
 }
+
+/* ============================================================
+   TYPOGRAPHY, KERNING & SPACING AUDIT PASS (All Pages)
+   ============================================================ */
+:root {
+  --track-display: -0.03em;
+  --track-heading: -0.02em;
+  --track-body: -0.005em;
+  --track-mono: 0.06em;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: var(--track-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: var(--track-heading);
+  line-height: 1.16;
+}
+
+/* Display & Hero Headings: balanced kerning (avoid -0.05em collision) */
+.home-intro-titles h1,
+.sidebar-page-title,
+.note-article-title,
+.resume-sheet-name {
+  font-family: var(--font-heading);
+  letter-spacing: var(--track-display);
+}
+
+.home-intro-titles h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.12;
+}
+
+.home-intro-subtitle {
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+
+.home-intro-body,
+.scissors-extra p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: var(--track-body);
+}
+
+/* Monospace Labels & Metadata: minimum 10.5px, clean tracking */
+.bento-tile-label,
+.bento-tile-key,
+.sidebar-shortcut-label,
+.note-card-meta,
+.note-cat-row,
+.offer-audience,
+.offer-foot-cell .label,
+.contact-direct-tag,
+.contact-direct-caption,
+.contact-strip-cell .cs-label,
+.resume-sec-label,
+.resume-job-date,
+.exp-log-yr {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--track-mono);
+}
+
+body[data-page="index"] .home-shelf-preview > span:not(.shelf-preview-mark),
+body[data-page="index"] .service-index {
+  font-size: 10.5px;
+  letter-spacing: var(--track-mono);
+}
+
+/* Consistent Page Shells & Vertical Rhythm */
+.home-shell {
+  max-width: var(--wrap-home);
+  padding: clamp(40px, 5vw, 56px) var(--page-gutter) clamp(56px, 7vw, 76px);
+}
+
+.inner-shell {
+  max-width: 1200px;
+  padding: clamp(24px, 3.5vw, 36px) var(--page-gutter) clamp(56px, 7vw, 80px);
+  gap: clamp(28px, 4vw, 48px);
+}
+
+body[data-page="contact"] .inner-shell {
+  padding-top: clamp(24px, 3.5vw, 36px);
+}
+
+body[data-page="contact"] .inner-main,
+body[data-page="work-with-me"] .inner-main {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+/* Consistent Card & Grid Spacing */
+.home-bento,
+.note-grid,
+.res-grid-3,
+.featured-work-grid,
+.pg-grid-2x2 {
+  gap: 14px;
+}
+
+.bento-tile {
+  padding: 18px 20px;
+}
+
+.note-card {
+  padding: 18px 20px;
+  gap: 12px;
+}
+
+.offer-stack {
+  gap: 18px;
+}
+
+.offer-card-top {
+  padding: 20px 24px 12px;
+}
+
+.offer-title {
+  padding: 0 24px 16px;
+  font-size: 21px;
+}
+
+.offer-body {
+  padding: 18px 24px;
+  gap: 20px;
+}
+
+.offer-foot-cell {
+  padding: 14px 24px;
+}
+
+.contact-block {
+  margin-top: 24px;
+}
+
+.contact-direct-row {
+  padding: 14px 18px;
+}
+
+.contact-strip-cell {
+  padding: 14px 16px;
+}
+
+@media (max-width: 680px) {
+  .home-shell {
+    padding: 60px 16px 52px;
+  }
+  .inner-shell {
+    padding: 20px 16px 56px;
+    gap: 24px;
+  }
+  .bento-tile,
+  .note-card {
+    padding: 16px;
+  }
+  .offer-card-top,
+  .offer-title,
+  .offer-body,
+  .offer-foot-cell {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
