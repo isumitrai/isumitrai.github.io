@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script src="./js/site.js" defer></script>
 </head>
@@ -17,10 +18,10 @@
 <div class="top-controls-bar">
   <div class="apple-segmented" role="group" aria-label="Color theme">
     <button type="button" class="apple-seg-btn" data-theme-set="light" aria-label="Light mode" title="Light mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
     <button type="button" class="apple-seg-btn is-active" data-theme-set="dark" aria-label="Dark mode" title="Dark mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </div>
 </div>
@@ -28,7 +29,7 @@
 <div class="inner-shell">
   <aside class="inner-sidebar">
     <a href="index.html" class="back-pill" title="Back to Home [Esc]">
-      <span aria-hidden="true">&larr;</span>
+      <svg class="back-pill-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
       <span>Back</span>
     </a>
 
@@ -44,58 +45,40 @@
     </div>
 
     <p class="sidebar-desc">
-      Senior Product Designer based in New Delhi, India. Available to join immediately.
+      Product designer, design lead, and art director working across product, brand, and systems.
     </p>
   </aside>
 
   <main class="inner-main">
-    <!-- Reused Scissors Intro -->
-    <section class="offer-card" style="padding: 28px;" data-scissors-root>
-      <div class="home-intro-header">
-        <img src="./assets/avatar.jpg" alt="Sumit Rai" class="home-avatar-sq" width="54" height="54" />
-        <div class="home-intro-titles">
-          <h2 style="font-size: 24px; margin: 0;">Hey there, I'm Sumit</h2>
-          <p class="home-intro-subtitle">10+ years in design &middot; 5+ years in digital product design</p>
+    <div class="about-page-content">
+      <section class="about-lead offer-card" aria-labelledby="about-lead-title">
+        <div class="about-kicker"><span>DESIGN PRACTICE</span><span>NEW DELHI · INDIA</span></div>
+        <h2 id="about-lead-title">I bring product, brand, and technology into one clear point of view.</h2>
+        <p class="about-lead-copy">I’m Sumit Rai: a product designer, design lead, and art director. At Raimage, I shape digital products and identities from the first question to the final details—bringing strategy, interaction, and visual craft into the same conversation.</p>
+        <p class="about-lead-copy about-lead-copy-muted">I’ve worked across education, finance, health, SaaS, commerce, and travel. The common thread is making complex systems feel useful, coherent, and distinctly human.</p>
+        <div class="about-facts" aria-label="Career highlights">
+          <div><strong>10+</strong><span>years in design</span></div>
+          <div><strong>7+</strong><span>products led at Edfora</span></div>
+          <div><strong>80+</strong><span>watch concepts</span></div>
         </div>
-      </div>
+      </section>
 
-      <p class="home-intro-body" style="font-size: 16px;">
-        Senior product designer with 10+ years of craft (5+ in digital products) across EdTech, FinTech, HealthTech, and SaaS. Currently founding <span class="pill-mark pill-accent">Raimage Design</span>; previously led <span class="pill-mark">FactApp</span> across 7+ products and an <span class="pill-mark">8-person team</span> at <span class="pill-mark">Edfora Infotech</span>.
-      </p>
-
-      <div class="scissors-wrap">
-        <button type="button" class="scissors-divider-btn" data-scissors-trigger aria-expanded="false" aria-controls="about-unfolded">
-          <span class="scissors-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
-              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
-              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
-              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
-            </svg>
-          </span>
-          <span class="scissors-dashed-line" aria-hidden="true"></span>
-          <span class="scissors-hint">Cut to read full story</span>
-        </button>
-
-        <div class="scissors-fold-panel" id="about-unfolded" data-scissors-extra aria-hidden="true">
-          <div class="scissors-fold-inner">
-            <div class="scissors-extra">
-              <p>
-                At Edfora Infotech<sup class="fn-ref">1</sup>, I led product design across 7+ products and launched FactApp — an AI-powered education platform for JEE students — driving 35% higher click-through, 25% higher learning hours, and 20% higher active usage through gamification alongside a reusable design system. Earlier at Matra Design Thinking &amp; AI<sup class="fn-ref">2</sup>, I shaped digital products for Modicare, Navtech, and Xalt, following freelance work designing 80+ watch concepts and brand systems contributing to a 47% sales increase. Today, I pair Figma and Framer with ChatGPT and the OpenAI API in daily workflows.
-              </p>
-              <ol class="footnotes-list">
-                <li>Edfora Infotech (Mar 2023 – Apr 2025): led 8 designers across 7+ products.</li>
-                <li>Matra Design Thinking &amp; AI (Apr 2022 – Feb 2023) &amp; Matra UI/UX Designer (Oct 2021 – Apr 2022).</li>
-              </ol>
-              <button type="button" class="fold-back-btn" data-scissors-fold>Fold it back &uarr;</button>
-            </div>
-          </div>
+      <section class="about-thinking" aria-labelledby="about-thinking-title">
+        <div class="about-section-head">
+          <span class="about-kicker-label">FIELD NOTES · 01</span>
+          <h2 id="about-thinking-title">What the work has taught me</h2>
         </div>
-      </div>
-    </section>
+        <div class="about-thinking-list">
+          <article><span>01</span><div><h3>Clarity is a design decision.</h3><p>Before polishing a screen, understand the decision a person is trying to make. Good hierarchy gives them a way through complexity.</p></div></article>
+          <article><span>02</span><div><h3>Systems make good work travel.</h3><p>A considered visual language helps teams move quickly without losing coherence across products, platforms, and moments.</p></div></article>
+          <article><span>03</span><div><h3>Tools need a point of view.</h3><p>AI can widen the space of possibilities. Design judgement still decides what deserves to exist and what should be left out.</p></div></article>
+        </div>
+        <div class="about-journal-links"><a href="garden.html">Read the design field notes <span>↗</span></a><a href="writing.html">Explore longer essays <span>↗</span></a></div>
+      </section>
+    </div>
 
     <!-- Career Timeline Cards -->
-    <section style="margin-top: 28px;" class="offer-stack">
+    <section class="offer-stack about-career" aria-label="Career timeline">
       <div class="offer-card" style="padding: 24px;">
         <div class="offer-card-top" style="padding: 0 0 12px;">
           <span class="offer-audience">Apr 2025 – Present</span>
@@ -111,7 +94,7 @@
           <span class="offer-number">02</span>
         </div>
         <h3 style="font-size: 19px; margin-bottom: 4px;">Senior Product Designer &mdash; Edfora Infotech</h3>
-        <p style="font-size: 14px; color: var(--ink-soft);">7+ products, FactApp (35% higher click-through, 25% higher learning hours, 20% higher active usage), reusable design system, led 8 designers.</p>
+        <p style="font-size: 14px; color: var(--ink-soft);">Led product design across 7+ products, launched FactApp, built a reusable design system, and mentored an 8-person team.</p>
       </div>
 
       <div class="offer-card" style="padding: 24px;">

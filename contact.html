@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script src="./js/site.js" defer></script>
 </head>
@@ -17,10 +18,10 @@
 <div class="top-controls-bar">
   <div class="apple-segmented" role="group" aria-label="Color theme">
     <button type="button" class="apple-seg-btn" data-theme-set="light" aria-label="Light mode" title="Light mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
     <button type="button" class="apple-seg-btn is-active" data-theme-set="dark" aria-label="Dark mode" title="Dark mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </div>
 </div>
@@ -28,7 +29,7 @@
 <div class="inner-shell">
   <aside class="inner-sidebar">
     <a href="index.html" class="back-pill" title="Back to Home [Esc]">
-      <span aria-hidden="true">&larr;</span>
+      <svg class="back-pill-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
       <span>Back</span>
     </a>
 
@@ -47,42 +48,49 @@
   </aside>
 
   <main class="inner-main">
-    <div class="offer-stack">
-      <div class="offer-card" style="padding: 28px;">
-        <div class="offer-card-top" style="padding: 0 0 12px;">
-          <span class="offer-audience">DIRECT</span>
+    <div class="offer-stack contact-page-stack">
+      <div class="offer-card contact-direct-card">
+        <div class="offer-card-top contact-card-top">
+          <span class="offer-audience">PERSONAL</span>
           <span class="offer-number">01</span>
         </div>
-        <h2 style="font-size: 24px; margin-bottom: 8px;">sumitraiworks@gmail.com</h2>
-        <p style="font-size: 14.5px; color: var(--ink-soft); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span>New Delhi, India</span>
-          <span style="color: var(--ink-faint);">&middot;</span>
-          <button type="button" class="copy-email-btn" data-phone-reveal aria-expanded="false" style="margin-left: 0;">Show number</button>
-        </p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="mailto:sumitraiworks@gmail.com" class="back-pill" style="background: var(--accent); color: #111111; border-color: var(--accent); font-weight: 600;">Send Email &nearr;</a>
-          <button type="button" class="back-pill" data-copy-email>Copy Email</button>
-          <a href="work-with-me.html" class="back-pill">Work With Me [S] &rarr;</a>
+        <div class="contact-personal-details">
+          <div class="contact-detail-row"><span>Email</span><a href="mailto:sumitraiworks@gmail.com">sumitraiworks@gmail.com</a></div>
+          <div class="contact-detail-row"><span>Mobile</span><a href="tel:+918178786462">8178786462</a></div>
+          <div class="contact-detail-row"><span>Location</span><span>New Delhi, India</span></div>
         </div>
       </div>
+
+      <section class="offer-card contact-business-card" aria-labelledby="business-contact-heading">
+        <div class="offer-card-top contact-card-top">
+          <span class="offer-audience">BUSINESS</span>
+          <span class="offer-number">02</span>
+        </div>
+        <h2 id="business-contact-heading" class="contact-business-title">Raimage Design</h2>
+        <p class="contact-business-copy">For product design, brand identity, and thoughtful digital experiences for your team or business.</p>
+        <div class="contact-business-details">
+          <div class="contact-business-email"><span>Email</span><a href="mailto:hello@raimagedesign.com">hello@raimagedesign.com</a></div>
+          <a href="https://www.raimagedesign.com" target="_blank" rel="noopener" class="back-pill contact-primary-cta contact-business-link">Visit Raimage Design &nearr;</a>
+        </div>
+      </section>
 
       <!-- Large Contact Cells -->
       <div class="contact-strip" style="margin-top: 0;">
         <a href="https://www.linkedin.com/in/isumitrai/" target="_blank" rel="noopener" class="contact-strip-cell">
           <span class="cs-label">LINKEDIN</span>
-          <span class="cs-val">linkedin.com/in/isumitrai &nearr;</span>
+          <span class="cs-val">isumitrai &nearr;</span>
         </a>
         <a href="https://www.behance.net/isumitrai" target="_blank" rel="noopener" class="contact-strip-cell">
           <span class="cs-label">BEHANCE</span>
-          <span class="cs-val">behance.net/isumitrai &nearr;</span>
+          <span class="cs-val">isumitrai &nearr;</span>
         </a>
         <a href="https://substack.com/@isumitrai" target="_blank" rel="noopener" class="contact-strip-cell">
           <span class="cs-label">SUBSTACK</span>
-          <span class="cs-val">substack.com/@isumitrai &nearr;</span>
+          <span class="cs-val">isumitrai &nearr;</span>
         </a>
         <a href="https://x.com/isumitrai" target="_blank" rel="noopener" class="contact-strip-cell">
           <span class="cs-label">X / TWITTER</span>
-          <span class="cs-val">x.com/isumitrai &nearr;</span>
+          <span class="cs-val">isumitrai &nearr;</span>
         </a>
       </div>
     </div>

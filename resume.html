@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script src="./js/site.js" defer></script>
 </head>
@@ -17,10 +18,10 @@
 <div class="top-controls-bar">
   <div class="apple-segmented" role="group" aria-label="Color theme">
     <button type="button" class="apple-seg-btn" data-theme-set="light" aria-label="Light mode" title="Light mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
     <button type="button" class="apple-seg-btn is-active" data-theme-set="dark" aria-label="Dark mode" title="Dark mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </div>
 </div>
@@ -28,52 +29,36 @@
 <div class="inner-shell">
   <aside class="inner-sidebar">
     <a href="index.html" class="back-pill" title="Back to Home [Esc]">
-      <span aria-hidden="true">&larr;</span>
+      <svg class="back-pill-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
       <span>Back</span>
     </a>
 
-    <div class="sidebar-preview-card">
-      <div class="sidebar-preview-thumb">[CV] RESUME</div>
-    </div>
-
-    <div class="sidebar-title-row">
-      <span class="sidebar-shortcut-label">[CV] Resume</span>
-      <h1 class="sidebar-page-title">Sumit Rai</h1>
-    </div>
-
-    <p class="sidebar-desc">
-      Senior Product Designer | UX Designer &middot; Delhi, India &middot; Available to join immediately.
-    </p>
-
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <a href="assets/Sumit_Rai_Resume.pdf" download class="back-pill" style="background: var(--accent); color: #111111; border-color: var(--accent); font-weight: 600;">
-        Download PDF &darr;
+    <div class="resume-tools-label">RESUME · EXPORT</div>
+    <div class="resume-tools">
+      <a href="assets/Sumit_Rai_Resume.pdf" download class="back-pill resume-download">
+        Download PDF <span aria-hidden="true">↓</span>
       </a>
       <button type="button" id="downloadWordBtn" class="back-pill">
-        Download Word (.doc) &darr;
+        Download Word <span aria-hidden="true">↓</span>
       </button>
       <button type="button" onclick="window.print()" class="back-pill">
-        Print Sheet
+        Print resume
       </button>
     </div>
   </aside>
 
   <main class="inner-main" id="resumeContent">
     <div class="resume-sheet">
-      <!-- Clean Resume.io-style Document Header -->
       <div class="resume-sheet-head">
         <div>
           <h2 class="resume-sheet-name">Sumit Rai</h2>
           <div class="resume-sheet-role">Senior Product Designer | UX Designer</div>
           <div class="resume-sheet-meta">
-            <span>Delhi, India</span>
-            <span>Available to join immediately</span>
+            <span>New Delhi, India</span>
             <span>sumitraiworks@gmail.com</span>
-            <span><button type="button" class="copy-email-btn" data-phone-reveal aria-expanded="false" style="margin-left: 0;">Show number</button></span>
+            <span>+91 81787 86462</span>
+            <span>Available to join immediately</span>
           </div>
-        </div>
-        <div class="resume-sheet-actions">
-          <a href="assets/Sumit_Rai_Resume.pdf" download class="back-pill" style="font-size: 11px;">PDF &darr;</a>
         </div>
       </div>
 
@@ -83,8 +68,8 @@
         <div class="resume-col-main">
           <section>
             <h3 class="resume-sec-label">Profile</h3>
-            <p style="font-size: 14px; line-height: 1.65; color: var(--ink-soft);">
-              10+ years in design and 5+ years in digital product design across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps. Designed and launched FactApp (AI-powered education platform for JEE students), led product design across 7+ products at Edfora Infotech, and mentored an 8-member team. Integrates ChatGPT and the OpenAI API into design workflows.
+            <p class="resume-profile-copy">
+              Senior Product Designer with 10+ years in design and 5+ years in digital products across EdTech, FinTech, HealthTech, SaaS, e-commerce, and consumer apps. Led design across 7+ products at Edfora, launched FactApp, and mentored an 8-person team. Uses AI to improve product discovery and design workflows.
             </p>
           </section>
 
@@ -153,7 +138,6 @@
           <section>
             <h3 class="resume-sec-label">Selected Projects</h3>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <a href="projects.html#factapp" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">FactApp &nearr;</a>
               <a href="projects.html#community" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">Community &nearr;</a>
               <a href="projects.html#quayo" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">Quayo Basket &nearr;</a>
               <a href="projects.html#edumanage" class="resume-skill-chip" style="color: var(--ink); border-color: var(--line-strong);">EduManage &nearr;</a>
@@ -167,21 +151,18 @@
           <section>
             <h3 class="resume-sec-label">Skills &amp; Tools</h3>
             <div class="resume-skill-chips">
+              <span class="resume-skill-chip">Product strategy</span>
+              <span class="resume-skill-chip">UX &amp; information architecture</span>
+              <span class="resume-skill-chip">User research</span>
+              <span class="resume-skill-chip">Prototyping</span>
+              <span class="resume-skill-chip">Design systems</span>
+              <span class="resume-skill-chip">Design leadership</span>
               <span class="resume-skill-chip">Figma</span>
               <span class="resume-skill-chip">Framer</span>
               <span class="resume-skill-chip">Webflow</span>
-              <span class="resume-skill-chip">Adobe XD</span>
               <span class="resume-skill-chip">Adobe CC</span>
-              <span class="resume-skill-chip">Design Systems</span>
-              <span class="resume-skill-chip">Prototyping</span>
-              <span class="resume-skill-chip">Product Strategy</span>
-              <span class="resume-skill-chip">UX/UI &amp; IA</span>
-              <span class="resume-skill-chip">User Research</span>
-              <span class="resume-skill-chip">Usability Testing</span>
-              <span class="resume-skill-chip">Design Leadership</span>
-              <span class="resume-skill-chip">Jira &amp; Notion</span>
-              <span class="resume-skill-chip">ChatGPT</span>
-              <span class="resume-skill-chip">OpenAI API</span>
+              <span class="resume-skill-chip">Jira · Notion</span>
+              <span class="resume-skill-chip">ChatGPT · OpenAI API</span>
             </div>
           </section>
 
@@ -229,7 +210,6 @@
       </div>
     </div>
 
-    <div class="contact-strip" data-contact-strip></div>
   </main>
 </div>
 

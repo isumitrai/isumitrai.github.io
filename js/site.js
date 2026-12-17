@@ -82,19 +82,34 @@ window.SITE_CONFIG = {
     /* Hydrate Contact + Social Handles block if present */
     document.querySelectorAll('[data-contact-strip]').forEach((el) => {
       const cfg = window.SITE_CONFIG;
-      el.className = 'contact-block';
+      const isProjectsPage = document.body.dataset.page === 'projects';
+      el.className = `contact-block${document.body.dataset.page === 'index' ? ' is-home-contact' : ''}`;
       el.innerHTML = `
-        <div class="contact-direct-row">
+        ${isProjectsPage ? '' : `<div class="contact-direct-row">
           <div class="contact-direct-left">
             <span class="contact-direct-tag">Contact [C]</span>
             <div class="contact-direct-links">
-              <a href="mailto:${cfg.email}">${cfg.email}</a>
-              <span style="color: var(--ink-faint);">&middot;</span>
-              <button type="button" class="copy-email-btn" data-phone-reveal aria-expanded="false" style="margin-left: 0;">Show number</button>
+              <div class="contact-direct-item">
+                <span class="contact-direct-caption">Email</span>
+                <a class="contact-email-address" href="mailto:${cfg.email}">${cfg.email}</a>
+              </div>
+              <div class="contact-direct-item">
+                <span class="contact-direct-caption">Phone</span>
+                <a class="contact-phone-address" href="tel:${cfg.phone.replace(/\s+/g, '')}">${cfg.phone}</a>
+              </div>
             </div>
           </div>
-          <button type="button" class="copy-email-btn" data-copy-email aria-label="Copy email address" style="margin-left: 0;">Copy email</button>
-        </div>
+          <div class="contact-direct-actions">
+            <button type="button" class="copy-email-btn" data-copy-email aria-label="Copy email address">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2.5" width="8" height="10" rx="1.5"/><path d="M3 5.5v7A1.5 1.5 0 0 0 4.5 14H10"/></svg>
+              <span class="copy-action-label">Copy email</span>
+            </button>
+            <button type="button" class="copy-email-btn" data-copy-phone aria-label="Copy phone number">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2.5" width="8" height="10" rx="1.5"/><path d="M3 5.5v7A1.5 1.5 0 0 0 4.5 14H10"/></svg>
+              <span class="copy-action-label">Copy phone</span>
+            </button>
+          </div>
+        </div>`}
         <div class="contact-strip">
           <a href="${cfg.handles.linkedin.url}" target="_blank" rel="noopener" class="contact-strip-cell">
             <span class="cs-label">LINKEDIN</span>
@@ -106,11 +121,11 @@ window.SITE_CONFIG = {
           </a>
           <a href="${cfg.handles.substack.url}" target="_blank" rel="noopener" class="contact-strip-cell">
             <span class="cs-label">SUBSTACK</span>
-            <span class="cs-val">@isumitrai <span>&nearr;</span></span>
+            <span class="cs-val">isumitrai <span>&nearr;</span></span>
           </a>
           <a href="${cfg.handles.x.url}" target="_blank" rel="noopener" class="contact-strip-cell">
             <span class="cs-label">X / TWITTER</span>
-            <span class="cs-val">@isumitrai <span>&nearr;</span></span>
+            <span class="cs-val">isumitrai <span>&nearr;</span></span>
           </a>
         </div>
       `;
@@ -209,13 +224,24 @@ window.SITE_CONFIG = {
     updateClock();
     setInterval(updateClock, 30000);
 
-    /* Copy Email Buttons */
-    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        navigator.clipboard?.writeText(window.SITE_CONFIG.email);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
+    /* Copy contact details */
+    document.querySelectorAll('[data-copy-email], [data-copy-phone]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.hasAttribute('data-copy-phone') ? window.SITE_CONFIG.phone : window.SITE_CONFIG.email;
+        const label = btn.querySelector('.copy-action-label');
+        if (!label) return;
+        const original = label.textContent;
+        try {
+          await navigator.clipboard.writeText(value);
+          label.textContent = 'Copied ✓';
+          btn.setAttribute('aria-label', btn.hasAttribute('data-copy-phone') ? 'Phone number copied' : 'Email address copied');
+        } catch {
+          label.textContent = 'Copy unavailable';
+        }
+        window.setTimeout(() => {
+          label.textContent = original;
+          btn.setAttribute('aria-label', btn.hasAttribute('data-copy-phone') ? 'Copy phone number' : 'Copy email address');
+        }, 1800);
       });
     });
 
@@ -235,12 +261,6 @@ window.SITE_CONFIG = {
 
     /* Interactive Featured Work Switcher inside Home Bento Tile */
     const bentoProjects = {
-      factapp: {
-        title: 'FactApp — AI-Powered JEE Learning Platform',
-        desc: '35% higher click-through, 25% higher learning hours, and 20% higher active usage at Edfora Infotech.',
-        img: './assets/proj_community.png',
-        href: 'projects.html#factapp'
-      },
       community: {
         title: 'Community — Peer Learning & Engagement',
         desc: 'Student learning hub built around peer Q&A, shared course resources, and engagement.',
@@ -289,6 +309,62 @@ window.SITE_CONFIG = {
         if (mediaLink) mediaLink.href = p.href;
       });
     });
+
+    const workShowcase = document.querySelector('[data-work-showcase]');
+    if (workShowcase) {
+      const slides = [
+        { name: 'Healthcare & AI', image: './assets/proj_healthcare.svg', href: 'projects.html#healthcare', alt: 'Healthcare and AI digital brand experience' },
+        { name: 'myPAT', image: './assets/proj_mypat.svg', href: 'projects.html#mypat', alt: 'myPAT student landing page redesign' },
+        { name: 'Musafir', image: './assets/proj_musafir.png', href: 'projects.html#musafir', alt: 'Musafir travel marketplace redesign' },
+        { name: 'Community', image: './assets/proj_community.png', href: 'projects.html#community', alt: 'Community student learning platform' },
+        { name: 'EduManage', image: './assets/proj_edumanage.png', href: 'projects.html#edumanage', alt: 'EduManage institution dashboard' },
+        { name: 'Quayo Basket', image: './assets/proj_quayo.png', href: 'projects.html#quayo', alt: 'Quayo Basket grocery app' }
+      ];
+      let current = 0;
+      const image = workShowcase.querySelector('[data-work-image]');
+      const name = workShowcase.querySelector('[data-work-name]');
+      setInterval(() => {
+        current = (current + 1) % slides.length;
+        const slide = slides[current];
+        image.src = slide.image;
+        image.alt = slide.alt;
+        name.textContent = slide.name;
+        workShowcase.href = slide.href;
+      }, 3200);
+    }
+
+    const projectLinks = document.querySelectorAll('.project-jump-list a');
+    const projectSections = Array.from(projectLinks, (link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    if (projectLinks.length && projectSections.length) {
+      const allProjectsLink = document.querySelector('[data-project-select="all"]');
+      const setCurrentProject = (id, updateUrl = false) => {
+        const showAll = id === 'all';
+        projectSections.forEach((section) => {
+          const selected = section.id === id;
+          section.hidden = !showAll && !selected;
+          section.classList.toggle('is-selected-project', selected && !showAll);
+        });
+        projectLinks.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('is-current', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        if (allProjectsLink) allProjectsLink.classList.toggle('is-current', showAll);
+        if (updateUrl) history.replaceState(null, '', showAll ? location.pathname : `#${id}`);
+        if (!showAll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      projectLinks.forEach((link) => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        setCurrentProject(link.hash.slice(1), true);
+      }));
+      allProjectsLink?.addEventListener('click', (event) => {
+        event.preventDefault();
+        setCurrentProject('all', true);
+      });
+      const initialId = window.location.hash.slice(1);
+      setCurrentProject(projectSections.some((section) => section.id === initialId) ? initialId : 'all');
+    }
 
     /* Subtle Scroll Reveal */
     const reveals = document.querySelectorAll('.reveal-on-scroll');
@@ -368,7 +444,7 @@ window.SITE_CONFIG = {
         <span class="mono-muted">${note.date || ''} ${note.read ? '&middot; ' + note.read : ''}</span>
       </div>
       <h2 class="modal-title">${note.title}</h2>
-      <div class="modal-prose">${note.content || '<p>[WRITE YOUR OWN]</p>'}</div>
+      <div class="modal-prose">${note.content || '<p>This note is still taking shape.</p>'}</div>
     `;
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';

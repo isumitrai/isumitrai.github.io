@@ -10,12 +10,6 @@
   "pdfPath": "assets/Sumit_Rai_Resume.pdf",
   "selectedProjects": [
     {
-      "name": "FactApp",
-      "category": "AI-Powered EdTech Platform",
-      "summary": "AI-powered education platform for JEE students; 35% higher click-through, 25% higher learning hours, and 20% higher active usage through gamification.",
-      "url": "projects.html#factapp"
-    },
-    {
       "name": "Community",
       "category": "Student Learning Hub",
       "summary": "Peer learning workflows, engagement channels & resource sharing.",

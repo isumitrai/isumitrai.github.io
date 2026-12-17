@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script src="./js/site.js" defer></script>
 </head>
@@ -17,10 +18,10 @@
 <div class="top-controls-bar">
   <div class="apple-segmented" role="group" aria-label="Color theme">
     <button type="button" class="apple-seg-btn" data-theme-set="light" aria-label="Light mode" title="Light mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
     <button type="button" class="apple-seg-btn is-active" data-theme-set="dark" aria-label="Dark mode" title="Dark mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </div>
 </div>
@@ -28,7 +29,7 @@
 <div class="inner-shell">
   <aside class="inner-sidebar">
     <a href="index.html" class="back-pill" title="Back to Home [Esc]">
-      <span aria-hidden="true">&larr;</span>
+      <svg class="back-pill-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
       <span>Back</span>
     </a>
 
@@ -62,10 +63,10 @@
 
 <script>
 window.GARDEN_DATA = [
-  { id: 'g-1', serial: '0006', title: '[WRITE YOUR OWN — Note 0006 Title]', topic: 'Design', date: '26.05.26', read: '3 min read', hook: '[WRITE YOUR OWN — Short 1–2 line summary for your own digital garden note.]', content: '<p>[WRITE YOUR OWN — Full note content.]</p>' },
-  { id: 'g-2', serial: '0005', title: '[WRITE YOUR OWN — Note 0005 Title]', topic: 'Systems', date: '12.10.25', read: '4 min read', hook: '[WRITE YOUR OWN — Short 1–2 line summary for your own digital garden note.]', content: '<p>[WRITE YOUR OWN — Full note content.]</p>' },
-  { id: 'g-3', serial: '0004', title: 'The Illusion of Productivity', topic: 'Strategy', date: '19.04.26', read: '5 min read', hook: 'Why high-velocity output is often mistaken for verified customer outcome.', content: '<p>In high-growth tech teams, busyness is routinely conflated with progress. True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome.</p>' },
-  { id: 'g-4', serial: '0003', title: 'The Engagement Paradox', topic: 'Psychology', date: '22.10.25', read: '4 min read', hook: 'Separating efficiency from effectiveness in user interaction models.', content: '<p>Great software respects human attention: it enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way.</p>' },
+  { id: 'g-1', serial: '0006', title: 'Make the decision before the screen', topic: 'Design', date: '26.05.26', read: '3 min read', hook: 'The first act of design is framing what needs to change for someone.', content: '<p>When a project starts with screens, the team can move quickly and still be solving the wrong problem. I try to begin one step earlier: what is the person trying to do, what is getting in their way, and what should be easier after this work ships?</p><p>That framing gives the interface a job. It helps us choose what to keep, what to simplify, and how to tell whether the result helped. The visual work matters, but it gets stronger when it is answering a clear question.</p>' },
+  { id: 'g-2', serial: '0005', title: 'The Illusion of Productivity', topic: 'Strategy', date: '19.04.26', read: '5 min read', hook: 'Why high-velocity output is often mistaken for verified customer outcome.', content: '<p>In high-growth tech teams, busyness is routinely conflated with progress. Velocity charts tick upward, PRs merge daily, and design files fill up with dozens of polished flows. Yet, month after month, customer churn remains stagnant.</p><p>True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome.</p>' },
+  { id: 'g-3', serial: '0004', title: 'The Engagement Paradox', topic: 'Psychology', date: '22.10.25', read: '4 min read', hook: 'Separating efficiency from effectiveness in user interaction models.', content: '<p>When a product team measures health exclusively through session duration and daily opens, the user experience invariably deteriorates. Great software respects human attention: it enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way.</p>' },
+  { id: 'g-4', serial: '0003', title: 'A system is how good work travels', topic: 'Systems', date: '12.10.25', read: '4 min read', hook: 'Shared design rules help teams move faster without flattening the work.', content: '<p>A design system is more than a library of components. It is a set of decisions a team can reuse: how information is ordered, how states behave, and which details make an experience feel like itself.</p><p>The best systems leave room for judgement. They make the common path easier, keep quality consistent, and let the team spend its attention on the parts that are genuinely new.</p>' },
   { id: 'g-5', serial: '0002', title: 'Dogfooding: You Can\'t Outsource Empathy', topic: 'Design', date: '15.06.25', read: '3 min read', hook: 'User research shows what users say; using your own software shows where it actually hurts.', content: '<p>To understand software at an instinctual level, designers must live inside their own systems under genuine pressure.</p>' },
   { id: 'g-6', serial: '0001', title: 'Interface Clarity Is Subtracted Decisions', topic: 'Systems', date: '12.04.25', read: '4 min read', hook: 'Great software is not made of features added, but cognitive friction removed before the user notices.', content: '<p>Every redundant configuration dropdown is an outsourced decision. Solve complexity internally rather than offloading it to the user.</p>' }
 ];

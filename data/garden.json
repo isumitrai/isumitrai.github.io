@@ -2,26 +2,16 @@
   {
     "id": "g-1",
     "serial": "0006",
-    "title": "[WRITE YOUR OWN — Note 0006 Title]",
+    "title": "Make the decision before the screen",
     "topic": "Design",
     "date": "26.05.26",
     "read": "3 min read",
-    "hook": "[WRITE YOUR OWN — Short 1–2 line summary for your own digital garden note.]",
-    "content": "<p>[WRITE YOUR OWN — Full note content.]</p>"
+    "hook": "The first act of design is framing what needs to change for someone.",
+    "content": "<p>When a project starts with screens, the team can move quickly and still be solving the wrong problem. I try to begin one step earlier: what is the person trying to do, what is getting in their way, and what should be easier after this work ships?</p><p>That framing gives the interface a job. It helps us choose what to keep, what to simplify, and how to tell whether the result helped. The visual work matters, but it gets stronger when it is answering a clear question.</p>"
   },
   {
     "id": "g-2",
     "serial": "0005",
-    "title": "[WRITE YOUR OWN — Note 0005 Title]",
-    "topic": "Systems",
-    "date": "12.10.25",
-    "read": "4 min read",
-    "hook": "[WRITE YOUR OWN — Short 1–2 line summary for your own digital garden note.]",
-    "content": "<p>[WRITE YOUR OWN — Full note content.]</p>"
-  },
-  {
-    "id": "g-3",
-    "serial": "0004",
     "title": "The Illusion of Productivity",
     "topic": "Strategy",
     "date": "19.04.26",
@@ -30,14 +20,24 @@
     "content": "<p>In high-growth tech teams, busyness is routinely conflated with progress. Velocity charts tick upward, PRs merge daily, and design files fill up with dozens of polished flows. Yet, month after month, customer churn remains stagnant.</p><p>True product velocity is measured in the cycle time between an unvalidated assumption and a verified customer outcome.</p>"
   },
   {
-    "id": "g-4",
-    "serial": "0003",
+    "id": "g-3",
+    "serial": "0004",
     "title": "The Engagement Paradox",
     "topic": "Psychology",
     "date": "22.10.25",
     "read": "4 min read",
     "hook": "Separating efficiency from effectiveness in user interaction models.",
     "content": "<p>When a product team measures health exclusively through session duration and daily opens, the user experience invariably deteriorates. Great software respects human attention: it enables users to accomplish their core intent in minimal steps, then gracefully gets out of the way.</p>"
+  },
+  {
+    "id": "g-4",
+    "serial": "0003",
+    "title": "A system is how good work travels",
+    "topic": "Systems",
+    "date": "12.10.25",
+    "read": "4 min read",
+    "hook": "Shared design rules help teams move faster without flattening the work.",
+    "content": "<p>A design system is more than a library of components. It is a set of decisions a team can reuse: how information is ordered, how states behave, and which details make an experience feel like itself.</p><p>The best systems leave room for judgement. They make the common path easier, keep quality consistent, and let the team spend its attention on the parts that are genuinely new.</p>"
   },
   {
     "id": "g-5",
