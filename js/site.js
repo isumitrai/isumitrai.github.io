@@ -270,7 +270,7 @@ window.SITE_CONFIG = {
       quayo: {
         title: 'Quayo Basket — Grocery App & Brand Identity',
         desc: 'Grocery mobile application paired with a brand identity system for rapid checkout.',
-        img: './assets/proj_quayo.png',
+        img: './assets/proj_quayo.jpg',
         href: 'projects.html#quayo'
       },
       edumanage: {
@@ -313,12 +313,12 @@ window.SITE_CONFIG = {
     const workShowcase = document.querySelector('[data-work-showcase]');
     if (workShowcase) {
       const slides = [
-        { name: 'Healthcare & AI', image: './assets/proj_healthcare.svg', href: 'projects.html#healthcare', alt: 'Healthcare and AI digital brand experience' },
-        { name: 'myPAT', image: './assets/proj_mypat.svg', href: 'projects.html#mypat', alt: 'myPAT student landing page redesign' },
+        { name: 'Healthcare & AI', image: './assets/proj_healthcare.png', href: 'projects.html#healthcare', alt: 'Healthcare and AI digital brand experience' },
+        { name: 'myPAT', image: './assets/proj_mypat.jpg', href: 'projects.html#mypat', alt: 'myPAT student landing page redesign' },
         { name: 'Musafir', image: './assets/proj_musafir.png', href: 'projects.html#musafir', alt: 'Musafir travel marketplace redesign' },
         { name: 'Community', image: './assets/proj_community.png', href: 'projects.html#community', alt: 'Community student learning platform' },
         { name: 'EduManage', image: './assets/proj_edumanage.png', href: 'projects.html#edumanage', alt: 'EduManage institution dashboard' },
-        { name: 'Quayo Basket', image: './assets/proj_quayo.png', href: 'projects.html#quayo', alt: 'Quayo Basket grocery app' }
+        { name: 'Quayo Basket', image: './assets/proj_quayo.jpg', href: 'projects.html#quayo', alt: 'Quayo Basket grocery app' }
       ];
       let current = 0;
       const image = workShowcase.querySelector('[data-work-image]');
