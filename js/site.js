@@ -82,10 +82,9 @@ window.SITE_CONFIG = {
     /* Hydrate Contact + Social Handles block if present */
     document.querySelectorAll('[data-contact-strip]').forEach((el) => {
       const cfg = window.SITE_CONFIG;
-      const isProjectsPage = document.body.dataset.page === 'projects';
       el.className = `contact-block${document.body.dataset.page === 'index' ? ' is-home-contact' : ''}`;
       el.innerHTML = `
-        ${isProjectsPage ? '' : `<div class="contact-direct-row">
+        <div class="contact-direct-row">
           <div class="contact-direct-left">
             <span class="contact-direct-tag">Contact [C]</span>
             <div class="contact-direct-links">
@@ -109,7 +108,7 @@ window.SITE_CONFIG = {
               <span class="copy-action-label">Copy phone</span>
             </button>
           </div>
-        </div>`}
+        </div>
         <div class="contact-strip">
           <a href="${cfg.handles.linkedin.url}" target="_blank" rel="noopener" class="contact-strip-cell">
             <span class="cs-label">LINKEDIN</span>
