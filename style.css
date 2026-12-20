@@ -9276,3 +9276,26 @@ body[data-page="index"] .work-showcase-name {
 .note-reader-shell .home-footer {
   margin-top: 28px;
 }
+
+/* ============================================================
+   CLEAN BACKGROUND & FULL-CONTAINER HERO COPY ALIGNMENT
+   ============================================================ */
+body {
+  background-image: none;
+}
+
+.home-bio {
+  max-width: 100%;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.home-bio .home-intro-body,
+.home-bio-secondary,
+.home-bio-tertiary {
+  max-width: 100%;
+}
+
+.home-footer {
+  border-top: none;
+}
